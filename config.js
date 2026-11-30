@@ -1,2 +1,1 @@
-// The Apps Script web app link. The deploy workflow rewrites this file from the API_URL variable.
-window.ADLT_API = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+window.ADLT_API = 'https://script.google.com/macros/s/AKfycbypnINGmYp5jb494NX-XEFDqKEHifafPH_i2BKxk60Nau8wMm3Fjiz0t3UZ5IXELIg/exec';
