@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.8.1 · built 2026-12-01 07:58 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.9.1 · built 2026-12-01 07:59 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.2.0";
+  --styles-build:"2.9.1";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -453,7 +453,7 @@ html[data-dark="1"] .st-outline{background:transparent}
 .phone-bar{display:none}
 @media (max-width:719px){
   .spa-title p{display:none}
-  .spa-tools>*:not(#spaMore){display:none!important}
+  .spa-tools>*:not(#spaMore):not(#spaReload){display:none!important}
   .page .spa-head{flex-wrap:nowrap;align-items:center;margin-bottom:10px}
   .page .spa-head .spa-tools{width:auto;margin-left:auto;flex:none}
   .dt-foot .party-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -802,6 +802,8 @@ ul.plain{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
 .spa-title p{margin:2px 0 10px;color:var(--muted);font-size:14px}
 .spa-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .spa-tools .date-btn{width:auto;min-width:190px;height:42px;border-radius:999px}
+.icon-btn.is-spin svg{animation:spin .8s linear infinite}
+.sitem .nomenu-note{display:flex;align-items:center;font-size:12.5px;line-height:1.35;color:var(--muted);padding:4px 2px}
 .spa-tools .mode-dd{width:120px}
 .spa-tools .mode-dd .dd-btn{height:42px;border-radius:999px}
 .spa-main{padding:16px 18px}
@@ -998,7 +1000,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.8.1';
+var UI_VER = '2.9.1';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1028,6 +1030,7 @@ var IC = (function () {
     door2: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/>', moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
     seat: '<path d="M6 4v9h12M6 13v7M18 13v7M9 9h8v4"/>', crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>', home: '<path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
     dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', zones: '<path d="M3 4h18v16H3zM12 4v16M3 12h9"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>', gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.5-3-5-4-5.5-1.5S9 8 12 8zM12 8c1.5-3 5-4 5.5-1.5S15 8 12 8z"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'
   };
@@ -1079,11 +1082,11 @@ var ERR = {
   E_TABLE_LABEL: 'Every table needs a number.', E_NO_MODULE: 'This module is not switched on for you. Ask an admin (Admin > People).',
   E_SPA_PAY: 'Choose how the guest pays: CTR, CAS or FOC.', E_SPA_ITEMS: 'Add at least one guest.', E_SPA_MENU: 'Choose a treatment.',
   E_SPA_PRICE: 'Check the price.', E_SPA_REASON: 'Choose or type the reason for cancelling.', E_SPA_CAP: 'Guests at the same time must be 1 to 20.',
-  E_SPA_HOLD: 'Hold time must be 5 to 240 minutes.', E_SPA_RATE: 'Check the commission and tax numbers.', E_SPA_CODE: 'Enter a short code, e.g. GT.',
+  E_SPA_HOLD: 'Grace period: type 0 to 120 minutes before the treatment.', E_SPA_RATE: 'Check the commission and tax numbers.', E_SPA_CODE: 'Enter a short code, e.g. GT.',
   E_SPA_NAMES: 'Enter both the English and the Thai name.', E_SPA_LENGTH: 'Choose one of the lengths sold (e.g. 30, 60, 90, 120 minutes). 15 minutes is only for the complimentary treatments.', E_SPA_VOIDNO: 'Enter the POS void (cancellation voucher) number.', E_SPA_COMP: 'Write it like GT,RT:15:50 (codes : minutes : commission).', E_SPA_POSTOTAL: 'Type the POS / PMS total for this period.', E_PMS_EMPTY: 'No bills found in this file. Use the PMS spa report (outlet reservation) as Excel or CSV.', E_SPA_CODE_TAKEN: 'That code is already used.'
 };
 /* These errors carry a specific sentence from the server (which table, how many seats). */
-var SERVER_MSG = /^E_(SPA_REBOOK|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
+var SERVER_MSG = /^E_(SPA_REBOOK|SPA_HOLD_LATE|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
 var pending = 0, progTimer = null;
 function progress(d) {
   pending = Math.max(0, pending + d);
@@ -1608,8 +1611,21 @@ function enterApp() {
   $('meBtn').setAttribute('data-tip', state.user.userName + ' · ' + roleName(state.user.role));
   drawNav();
   tickClock();
-  go(state.view || 'home');
+  // 2.9: a page reload opens the same view again (and the same spa day and Day / Week / Month)
+  var sv = savedView(), opts = {};
+  if (sv && sv.v === 'spa') { opts.date = sv.date && sv.date !== sv.today ? sv.date : state.boot.today; if (sv.mode) opts.mode = sv.mode; }
+  go((sv && sv.v) || state.view || 'home', opts);
 }
+
+/* 2.9: remember where the person is (this browser tab only), so reloading the page does not go back to Home.
+   Kept in sessionStorage like the sign-in, because the Apps Script page cannot keep a #link on reload.
+   A spa day that was "today" comes back as the new today. */
+function rememberView() {
+  var o = { v: state.view };
+  if (state.view === 'spa' && typeof SP !== 'undefined' && SP) { o.date = SP.date; o.mode = SP.mode; o.today = state.boot && state.boot.today; }
+  store.set('adlt_view', JSON.stringify(o));
+}
+function savedView() { try { return JSON.parse(store.get('adlt_view') || 'null'); } catch (e) { return null; } }
 
 /* Top navigation pills (like the Meeting Room system) */
 var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION'], ['admin', 'Admin', 'MANAGER', '']];
@@ -1643,7 +1659,7 @@ function meMenu(anchor) {
 function signOutNow() {
   loading('Signing out', 'logout');
   var t = state.token;
-  state.token = null; store.del('adlt_token'); state.floors = {}; state.view = 'home';
+  state.token = null; store.del('adlt_token'); store.del('adlt_view'); state.floors = {}; state.view = 'home';
   run('signOut', [t], true).catch(function () {}).then(function () { return wait(400); }).then(function () { showLogin(); });
 }
 
@@ -1673,6 +1689,7 @@ function go(view, opts) {
   if (view === 'admin' && !can('MANAGER')) view = 'home';
   if (view === 'gala' && !hasMod('GALA')) view = 'home';
   state.view = view;
+  rememberView();
   markNav();
   var v = $('view');
   v.innerHTML = '';
@@ -1841,7 +1858,7 @@ ADMIN.spa = function (box) {
   function inp(id, label, val, help, w) { return '<label class="field"><span>' + label + '</span><input class="input" id="' + id + '" value="' + esc(val) + '"' + (w ? ' style="max-width:' + w + 'px"' : '') + '>' + (help ? '<small>' + help + '</small>' : '') + '</label>'; }
   box.innerHTML = '<section class="glass panel"><h2 class="ph">Opening hours and places</h2><div class="set-grid">' +
     inp('ssOpen', 'Opens', c.open, '', 120) + inp('ssClose', 'Closes', c.close, '', 120) + inp('ssBreaks', 'Breaks (every day)', c.breaks, 'e.g. 12:00-13:00. Several: 12:00-13:00, 17:00-17:15') +
-    inp('ssCap', 'Guests at the same time', c.cap, 'Number of masseuses / beds', 120) + inp('ssHold', 'Hold time (minutes)', c.hold, 'How long a held time stays before it frees itself', 120) +
+    inp('ssCap', 'Guests at the same time', c.cap, 'Number of masseuses / beds', 120) + inp('ssHold', 'Grace period (minutes before)', c.hold, 'A held time stays until this many minutes before the treatment, then frees itself', 120) +
     inp('ssRate', 'Commission %', c.rate, 'Of the price before 10% service and 7% VAT', 120) + inp('ssWht', 'Withholding tax %', c.wht, '', 120) +
     inp('ssLen', 'Lengths sold (minutes)', (c.lengths || []).join(', '), 'Price follows the length: 30 min = half the menu price', 200) +
     inp('ssComp', 'Complimentary option', (c.comp ? c.comp.codes.join(',') + ':' + c.comp.minutes + ':' + c.comp.commission : 'GT,RT:15:50'), 'Treatment codes : minutes : fixed commission (THB). Free for the guest.', 220) +
@@ -2684,10 +2701,15 @@ function breaksOf() {
 function menuItem(code) { return spa().menu.filter(function (m) { return m.code === code; })[0]; }
 function spaPill(s) { var x = SPA_STATUS[s] || ['done', s]; return '<span class="pill ' + x[0] + '">' + x[1] + '</span>'; }
 function serverNow() { return SP && SP.skew ? Date.now() + SP.skew : Date.now(); }
-function holdLeft(r) {   // minutes left on a hold, 0 = expired
+/** 2.9.1 grace period: a hold lasts until cfg().hold minutes (10) before the treatment. */
+function holdEndM(r) { return t2m(r.start) - cfg().hold; }
+function holdEndsAt(date, start) { return Date.parse(date + 'T' + m2t(t2m(start)) + ':00+07:00') - cfg().hold * 60000; }
+function holdUntil(r) { return m2t(holdEndM(r)); }
+function noMenu(r) { return !r.menuCode; }
+function holdLeft(r) {   // minutes left on a hold, 0 = expired (released)
   if (r.status !== 'HELD') return 0;
-  var t = Date.parse(String(r.heldAt) + '+07:00');
-  return isNaN(t) ? 0 : Math.max(0, Math.ceil((t + cfg().hold * 60000 - serverNow()) / 60000));
+  var t = holdEndsAt(r.date, r.start);
+  return isNaN(t) ? 0 : Math.max(0, Math.ceil((t - serverNow()) / 60000));
 }
 function occupies(r) { return r.status === 'BOOKED' || r.status === 'DONE' || (r.status === 'HELD' && holdLeft(r) > 0); }
 /** Spa senior: Senior GSA (module), Front Desk Manager (role Manager) or Admin. */
@@ -2726,6 +2748,7 @@ function loadRange(cb) {
   var saved = SP.cache[key];
   if (saved) { SP.rows = saved.rows; SP.blocks = saved.blocks; cb(); }
   var done = saved ? function () {} : secLoad($('spaMain'), 'load', 'Loading bookings');
+  SP.loadedAt = Date.now();
   (saved ? apiQuiet : api)('getSpaRange', rg[0], rg[1]).then(function (r) {
     SP.skew = Date.parse(r.now + '+07:00') - Date.now();
     var fresh = { rows: r.rows, blocks: r.blocks || [] };
@@ -2734,6 +2757,43 @@ function loadRange(cb) {
     if (SP.key === key && state.view === 'spa' && (!saved || changed)) { SP.rows = fresh.rows; SP.blocks = fresh.blocks; cb(); }
   }).catch(function (e) { if (!e.handled) toast(e.message, true); }).then(done);
 }
+/* 2.9: Refresh. Reads the shown dates (and yesterday + today for the reminders) again, quietly,
+   and redraws only if another GSA changed something. Automatic: every 30 seconds and when the
+   tab comes back, but never while a window, menu or date picker is open (nothing typed is lost). */
+function spaReload(btn) {
+  if (state.view !== 'spa' || !SP || !$('spaMain') || $('screenApp').hidden || !state.token) return Promise.resolve(false);
+  if (!btn && (document.hidden || modalStack.length || document.querySelector('.menu'))) return Promise.resolve(false);
+  if (SP.reloading) return SP.reloading;
+  var rg = rangeFor(SP.mode, SP.date), key = rg.join('|'), T = state.boot.today, Y = addDays(T, -1);
+  var ytOut = !(Y >= rg[0] && T <= rg[1]);   // yesterday/today not inside the shown dates: read them too
+  if (btn) btn.classList.add('is-spin');
+  SP.loadedAt = Date.now();
+  var before = JSON.stringify([SP.cache[key], ytOut ? [SP.cache[Y + '|' + Y], SP.cache[T + '|' + T]] : null]);
+  SP.reloading = Promise.all([apiQuiet('getSpaRange', rg[0], rg[1]), ytOut ? apiQuiet('getSpaRange', Y, T) : null]).then(function (res) {
+    var r = res[0], yt = res[1], cache = {};
+    SP.skew = Date.parse(r.now + '+07:00') - Date.now();
+    cache[key] = { rows: r.rows, blocks: r.blocks || [] };
+    if (yt) [Y, T].forEach(function (d) {
+      cache[d + '|' + d] = { rows: yt.rows.filter(function (x) { return x.date === d; }), blocks: (yt.blocks || []).filter(function (x) { return x.date === d; }) };
+    });
+    var changed = JSON.stringify([cache[key], ytOut ? [cache[Y + '|' + Y], cache[T + '|' + T]] : null]) !== before;
+    if (SP.key !== key || state.view !== 'spa') return false;   // the person moved on meanwhile
+    SP.cache = cache;   // other dates are read fresh when opened
+    if (changed && (btn || !(modalStack.length || document.querySelector('.menu')))) {
+      SP.rows = cache[key].rows.concat(yt ? yt.rows.filter(function (x) { return x.date < rg[0] || x.date > rg[1]; }) : []);
+      SP.blocks = cache[key].blocks.concat(yt ? (yt.blocks || []).filter(function (x) { return x.date < rg[0] || x.date > rg[1]; }) : []);
+      drawSpa();
+    }
+    if (btn) toast(changed ? 'Bookings updated.' : 'Bookings are up to date.');
+    return changed;
+  }).catch(function (e) { if (btn && !e.handled) toast(e.message, true); return false; }).then(function (x) {
+    SP.reloading = null; if (btn) btn.classList.remove('is-spin'); return x;
+  });
+  return SP.reloading;
+}
+setInterval(function () { if (SP && Date.now() - (SP.loadedAt || 0) > 25000) spaReload(); }, 30000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden && SP && Date.now() - (SP.loadedAt || 0) > 5000) spaReload(); });
+
 function afterChange(dayRows, date) {
   Object.keys(SP.cache).forEach(function (k) { var p = k.split('|'); if (date >= p[0] && date <= p[1]) delete SP.cache[k]; });
   if (dayRows) SP.rows = (SP.rows || []).filter(function (r) { return r.date !== date; }).concat(dayRows);
@@ -2772,9 +2832,11 @@ VIEWS.spa = function (v, opts) {
     '<div id="modeDD" class="mode-dd"></div>' +
     '<button class="btn sm" id="spaFind">' + IC('search') + 'Find a free time</button>' +
     (can('STAFF') ? '<button class="btn sm primary" id="spaNew">' + IC('plus') + 'Book spa</button>' : '') +
+    '<button class="icon-btn" id="spaReload" aria-label="Refresh bookings" data-tip="Refresh bookings (also by itself every 30 seconds)">' + IC('refresh') + '</button>' +
     '<button class="icon-btn" id="spaMore" aria-haspopup="menu" aria-label="More" data-tip="More: day sheet, time off">' + IC('dots') + '</button>';
   dd($('modeDD'), { value: SP.mode, options: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }], onChange: function (m) { SP.mode = m; refresh(); } });
   $('spaFind').onclick = function () { findModal(); };
+  $('spaReload').onclick = function () { spaReload(this); };
   $('spaMore').onclick = function () {
     var items = [{ icon: 'list', label: 'Print day sheet (Thai)', run: printDaySheet }];
     if (can('MANAGER')) items.push({ icon: 'clock', label: 'Time off (holiday, extra break)', run: function () { offForm(); } });
@@ -2795,7 +2857,7 @@ VIEWS.spa = function (v, opts) {
     if (SP.mode === 'day') d.setDate(d.getDate() + n); else if (SP.mode === 'week') d.setDate(d.getDate() + 7 * n); else d.setMonth(d.getMonth() + n, 1);
     SP.date = isoD(d); refresh();
   }
-  function refresh() { drawDateLabel(); loadRange(drawSpa); }
+  function refresh() { drawDateLabel(); rememberView(); loadRange(drawSpa); }
   refresh();
 };
 
@@ -2924,8 +2986,12 @@ function drawNotes() {
   var cancelled = SP.mode === 'day' ? day.filter(function (r) { return r.status === 'CANCELLED'; }) : [];
   $('spaRemind').innerHTML = remind;
   $('spaRemind').onclick = function (e) { if (e.target.closest('#fillNow')) quickFill(); if (e.target.closest('#voidNow')) voidList(); };
-  $('spaNotes').innerHTML = cancelled.length ? '<p class="th" style="margin:10px 2px 0;font-size:13px">Cancelled this day: ' + cancelled.map(function (r) {
-      return '<button type="button" class="linkish" data-id="' + esc(r.spaId) + '">' + esc(r.start + ' ' + (r.roomNo ? 'Room ' + r.roomNo : r.guestName)) + (needsVoid(r) ? ' (void no. missing)' : '') + '</button>'; }).join(', ') + '</p>' : '';
+  // 2.9.1: holds whose grace period ended are freed on the chart; listed here so a late guest can still be confirmed if the time is free
+  var released = SP.mode === 'day' && !isPhone() ? day.filter(function (r) { return r.status === 'HELD' && !holdLeft(r); }) : [];
+  $('spaNotes').innerHTML = (cancelled.length ? '<p class="th" style="margin:10px 2px 0;font-size:13px">Cancelled this day: ' + cancelled.map(function (r) {
+      return '<button type="button" class="linkish" data-id="' + esc(r.spaId) + '">' + esc(r.start + ' ' + (r.roomNo ? 'Room ' + r.roomNo : r.guestName)) + (needsVoid(r) ? ' (void no. missing)' : '') + '</button>'; }).join(', ') + '</p>' : '') +
+    (released.length ? '<p class="th" id="spaReleased" style="margin:6px 2px 0;font-size:13px">Holds released (guest did not come back ' + cfg().hold + ' min before): ' + released.map(function (r) {
+      return '<button type="button" class="linkish" data-id="' + esc(r.spaId) + '">' + esc(r.start + ' ' + (r.roomNo ? 'Room ' + r.roomNo : r.guestName)) + '</button>'; }).join(', ') + '</p>' : '');
   $('spaNotes').onclick = function (e) {
     var b = e.target.closest('[data-id]'); if (b) spaDetails(b.dataset.id);
   };
@@ -2991,8 +3057,8 @@ function drawDay() {
     });
     rowsHtml += '<div class="pl-lab">Place ' + (i + 1) + '</div><div class="pl-row" data-lane="' + i + '">' + grid + shade + nowL + offHtml + mine.map(function (r) {
       var st = r.status === 'HELD' ? (holdLeft(r) ? 'HELD' : 'EXPIRED') : r.status;
-      var who = r.roomNo ? 'Room ' + r.roomNo : r.guestName, held = r.status === 'HELD' ? (holdLeft(r) ? 'held ' + holdLeft(r) + ' min' : 'hold expired') : '';
-      var tip = r.start + '–' + r.end + ' · ' + who + (r.isChild ? ' (child)' : '') + '\n' + r.serviceEn + ' · ' + r.serviceTh + ' · ' + PAY_SHORT[r.payment] + (held ? '\n' + held : '') + (noVoucher(r) ? '\nNo voucher / POS bill number yet' : '');
+      var who = r.roomNo ? 'Room ' + r.roomNo : r.guestName, held = r.status === 'HELD' ? (holdLeft(r) ? 'held until ' + holdUntil(r) : 'released') : '';
+      var tip = r.start + '–' + r.end + ' · ' + who + (r.isChild ? ' (child)' : '') + '\n' + r.serviceEn + ' · ' + r.serviceTh + (r.payment ? ' · ' + PAY_SHORT[r.payment] : '') + (held ? '\nGrace period: ' + held + (holdLeft(r) ? ' (' + cfg().hold + ' min before)' : ', the guest did not come back in time') : '') + (noVoucher(r) ? '\nNo voucher / POS bill number yet' : '');
       return '<button type="button" class="hb ' + st + (noVoucher(r) ? (startedYet(r) ? ' nov late' : ' nov') : '') + '" data-id="' + esc(r.spaId) + '" data-tip="' + esc(tip) + '" style="left:' + pct(t2m(r.start)) + ';width:calc(' + (r.minutes / span * 100).toFixed(3) + '% - 3px)">' +
         '<span class="t">' + esc(r.start) + ' ' + esc(who) + (r.isChild ? ' · child' : '') + '</span><span class="s">' + esc(r.serviceEn) + (held ? ' · ' + held : '') + '</span>' +
         (noVoucher(r) ? '<span class="vtag' + (startedYet(r) ? ' late' : '') + '" aria-label="' + (startedYet(r) ? 'Voucher missing' : 'No voucher yet') + '">!</span>' : '') + '</button>';
@@ -3000,7 +3066,7 @@ function drawDay() {
   }
   var booked = day.filter(occupies).length, done = day.filter(function (r) { return r.status === 'DONE'; }).length;
   $('spaMain').innerHTML = '<div class="day-head"><b>' + fmtDate(SP.date, true) + '</b><span class="th">' + booked + ' treatment' + (booked === 1 ? '' : 's') + (done ? ' · ' + done + ' done' : '') + '</span>' +
-    '<span class="legend spa-legend"><span><i class="dot rs"></i>Booked</span><span><i class="dot hold"></i>Held</span><span><i class="dot dn"></i>Done</span><span><i class="dot offk"></i>Time off</span><span><i class="vtag-key">!</i>No voucher</span><span><i class="nowkey"></i>Now</span></span></div>' +
+    '<span class="legend spa-legend"><span><i class="dot rs"></i>Booked</span><span><i class="dot hold"></i>Held (grace period)</span><span><i class="dot dn"></i>Done</span><span><i class="dot offk"></i>Time off</span><span><i class="vtag-key">!</i>No voucher</span><span><i class="nowkey"></i>Now</span></span></div>' +
     '<div class="hchart-wrap"><div class="hchart"><div class="pl-lab head"></div><div class="hrs">' + hours.join('') + '</div>' +
     '<div class="pl-lab head sm">Free places</div><div class="frees">' + free.join('') + '</div>' + rowsHtml + '</div></div>' +
     (can('STAFF') && hasMod('SPA') ? '<p class="th hint">Tap an empty spot to book that time. Tap a booking to see it.</p>' : '');
@@ -3036,7 +3102,7 @@ function drawDayPhone() {
     if (x.b) return '<button type="button" class="pcard off" data-block="' + esc(x.b.blockId) + '"><span class="pt"><b>' + esc(x.b.start) + '</b><small>' + esc(x.b.end) + '</small></span><span class="pm"><b>Time off' + (x.b.places > 1 ? ' · ' + x.b.places + ' places' : '') + '</b><small>' + esc((x.b.masseuseName ? x.b.masseuseName + ' · ' : '') + x.b.reason) + '</small></span></button>';
     var r = x.r, st = r.status === 'HELD' ? (holdLeft(r) ? 'HELD' : 'EXPIRED') : r.status;
     return '<button type="button" class="pcard ' + st + (noVoucher(r) ? ' nov' : '') + '" data-id="' + esc(r.spaId) + '"><span class="pt"><b>' + esc(r.start) + '</b><small>' + esc(r.end) + '</small></span>' +
-      '<span class="pm"><b>' + esc(r.roomNo ? 'Room ' + r.roomNo : r.guestName) + (r.isChild ? ' · child' : '') + '</b><small>' + esc(r.serviceEn) + ' · ' + r.minutes + ' min · ' + PAY_SHORT[r.payment] + '</small>' +
+      '<span class="pm"><b>' + esc(r.roomNo ? 'Room ' + r.roomNo : r.guestName) + (r.isChild ? ' · child' : '') + '</b><small>' + esc(r.serviceEn) + ' · ' + r.minutes + ' min' + (r.payment ? ' · ' + PAY_SHORT[r.payment] : '') + (r.status === 'HELD' ? ' · ' + (holdLeft(r) ? 'held until ' + holdUntil(r) : 'released') : '') + '</small>' +
       (r.note ? '<small class="pn">' + esc(r.note) + '</small>' : '') + '</span><span class="ps">' + spaPill(r.status) + (noVoucher(r) ? '<span class="vtag' + (startedYet(r) ? ' late' : '') + '" aria-label="No voucher">!</span>' : '') + '</span></button>';
   }).join('');
   $('spaMain').innerHTML = '<div class="pstrip-wrap"><div class="pstrip" id="pStrip">' + strip + '</div><button type="button" class="icon-btn" id="pCal" aria-label="Other date">' + IC('cal') + '</button></div>' +
@@ -3174,13 +3240,13 @@ function spaDetails(id) {
       (group.length ? '<span>Same booking</span><b>' + group.length + ' more: ' + group.map(function (x) { return esc(x.serviceEn) + (x.isChild ? ' (child)' : ''); }).join(', ') + '</b>' : '') +
       '<span>Note</span><b class="note">' + esc(r.note || '–') + '</b>' +
     '</div><div class="kv">' +
-      '<span>Payment</span><b>' + payBadge(r.payment) + ' ' + money(r.price) + ' THB' + (r.payment === 'FOC' ? ' (value)' : '') + '</b>' +
+      '<span>Payment</span><b>' + (r.payment ? payBadge(r.payment) + ' ' + (noMenu(r) ? '' : money(r.price) + ' THB' + (r.payment === 'FOC' ? ' (value)' : '')) : 'chosen when the guest confirms') + '</b>' +
       '<span>Voucher / POS</span><b' + (noVoucher(r) ? ' class="vmiss"' : '') + '>' + vfield + '</b>' +
       (promo ? '<span>Promotion</span><b>' + esc(promo) + '</b>' : '') +
       '<span>Booked by</span><b>' + esc(r.staffUser) + ' · ' + esc(String(r.createdAt).replace('T', ' ').slice(5, 16)) + '</b>' +
       (r.masseuseName ? '<span>Masseuse</span><b>' + esc(r.masseuseName) + '</b>' : '') +
       (r.status === 'CANCELLED' ? '<span>Cancelled</span><b>' + esc(r.cancelReason) + ' · by ' + esc(r.cancelBy) + '</b><span>POS void</span><b>' + voidHtml + '</b>' : '') +
-      (r.status === 'HELD' ? '<span>Hold</span><b>' + (holdLeft(r) ? holdLeft(r) + ' minutes left' : 'expired: confirm again if the time is still free') + '</b>' : '') +
+      (r.status === 'HELD' ? '<span>Grace period</span><b>' + (holdLeft(r) ? 'held until ' + holdUntil(r) + (r.date !== state.boot.today ? ' on ' + fmtDate(r.date) : holdLeft(r) <= 120 ? ' (' + holdLeft(r) + ' min left)' : '') : 'released at ' + holdUntil(r) + ': confirm only if the time is still free') + '</b>' : '') +
     '</div></div>' + lock + '<div class="hist" id="hist"></div>' +
     '<div class="foot dt-foot"><span class="party-acts">' + acts + '<button class="btn sm" data-a="hist">' + IC('list') + 'History</button></span><button class="btn" data-close>Close</button></div>', { wide: true });
   var vd = m.box.querySelector('#voidSave');
@@ -3278,11 +3344,13 @@ function ddmy(iso) { var p = String(iso).split('-'); return p[2] + '/' + p[1]; }
 
 /* ---------- booking form: price follows the length, one voucher / POS no. ---------- */
 /** r = existing row (change / confirm one treatment), or null. pre = {date, start, items:[{menuCode, minutes}]} */
+/** 2.9.1 grace period: what the Hold button does, in plain words. */
+function HOLD_TIP() { return 'For a guest who is still deciding: keeps the place until ' + cfg().hold + ' minutes before the treatment. No menu, payment or voucher needed (treatment can stay "Not chosen yet"). If the guest has not come back by then, the time is freed.'; }
 function spaForm(r, pre) {
   pre = pre || {};
   var menu = spa().menu.filter(function (m) { return m.active || (r && m.code === r.menuCode); });
   var promos = spa().promos.filter(function (p) { return p.active || (r && p.promoId === r.promoId); });
-  var date = r ? r.date : (pre.date || SP.date), payment = r ? r.payment : 'CTR';
+  var date = r ? r.date : (pre.date || SP.date), payment = r ? (r.payment || '') : 'CTR';
   var items = r ? [{ menuCode: r.menuCode, isChild: r.isChild, minutes: r.minutes, voucherNo: r.voucherNo }]
     : (pre.items || [{ menuCode: (menu[0] || {}).code }]).map(function (x) { var mi = menuItem(x.menuCode) || menu[0]; return { menuCode: mi.code, isChild: false, minutes: x.minutes || mi.minutes, voucherNo: '' }; });
   var title = r ? (r.status === 'HELD' ? 'Confirm booking' : 'Change booking') : 'Book spa';
@@ -3305,7 +3373,7 @@ function spaForm(r, pre) {
       NOTE_CHIPS.map(function (c) { return '<button type="button" class="chip-btn" data-tip="' + c[1] + '">' + c[0] + '</button>'; }).join('') +
       '</div><textarea class="input" id="sfNote" maxlength="600" rows="2" placeholder="ปวดหลัง ห้ามกดแรงที่เข่าขวา">' + esc(r ? r.note : '') + '</textarea></div>' +
     '</div></div><p class="err" id="sfErr" role="alert"></p>' +
-    '<div class="foot">' + (r && r.status === 'BOOKED' ? '' : '<button class="btn" id="sfHold" data-tip="Keeps the time for ' + cfg().hold + ' minutes for a guest who is still deciding; it frees itself after that">' + IC('clock') + (r ? 'Keep holding' : 'Hold the time (' + cfg().hold + ' min)') + '</button>') +
+    '<div class="foot">' + (r && r.status === 'BOOKED' ? '' : '<button class="btn" id="sfHold" data-tip="' + esc(HOLD_TIP()) + '">' + IC('clock') + (r ? 'Keep holding' : 'Hold the time (grace period)') + '</button>') +
     '<button class="btn primary" id="sfSave">' + (r ? (r.status === 'HELD' ? 'Confirm booking' : 'Save changes') : 'Book') + '</button></div>', { wide: true, cls: 'sf' });
   var q = function (s) { return m.box.querySelector(s); };
   var promo = dd(q('#sfPromo'), { value: r ? (r.promoId || '') : '', options: [{ value: '', label: 'None (' + cfg().rate + '% commission)' }].concat(promos.map(function (p) { return { value: p.promoId, label: p.name, sub: money(p.commission) + ' THB commission' }; })) });
@@ -3327,25 +3395,32 @@ function spaForm(r, pre) {
 
   function drawItems() {
     q('#sfItems').innerHTML = items.map(function (it, i) {
-      var mi = menuItem(it.menuCode) || menu[0];
-      return '<div class="sitem" data-i="' + i + '"><div class="sitem-top"><b>Guest ' + (i + 1) + '</b><div class="seg sm" data-k="child"><button type="button" data-v="0" class="' + (!it.isChild ? 'on' : '') + '">Adult</button><button type="button" data-v="1" class="' + (it.isChild ? 'on' : '') + '">Child</button></div>' +
+      var mi = it.menuCode ? (menuItem(it.menuCode) || menu[0]) : null;   // null = "Not chosen yet" (hold only)
+      var lens = mi ? lengthsFor(mi) : (cfg().lengths || [30, 60, 90, 120]);
+      return '<div class="sitem' + (mi ? '' : ' nomenu') + '" data-i="' + i + '"><div class="sitem-top"><b>Guest ' + (i + 1) + '</b><div class="seg sm" data-k="child"><button type="button" data-v="0" class="' + (!it.isChild ? 'on' : '') + '">Adult</button><button type="button" data-v="1" class="' + (it.isChild ? 'on' : '') + '">Child</button></div>' +
         (items.length > 1 ? '<button type="button" class="icon-btn sm-x" data-k="rm" aria-label="Remove guest">' + IC('x') + '</button>' : '') + '</div>' +
         '<div class="sitem-row">' + (locked ? '<div class="input ro">' + esc(mi.nameEn) + '</div>' : '<div data-k="menu" class="sitem-menu" aria-label="Treatment"></div>') +
-        vbox('data-k="voucher" aria-label="Voucher / POS bill no. (later is fine)" title="Bill no.: the 5 digits, later is fine"' +
-          (r && r.voucherNo && !isSpaSenior() ? ' readonly data-tip="Only a Senior GSA or the Front Desk Manager can correct a voucher number"' : ''), it.voucherNo) + '</div>' +
+        (mi ? vbox('data-k="voucher" aria-label="Voucher / POS bill no. (later is fine)" title="Bill no.: the 5 digits, later is fine"' +
+          (r && r.voucherNo && !isSpaSenior() ? ' readonly data-tip="Only a Senior GSA or the Front Desk Manager can correct a voucher number"' : ''), it.voucherNo)
+          : '<span class="nomenu-note">Hold only · menu, payment and voucher when the guest comes back</span>') + '</div>' +
         (locked ? '<div class="locked-note">' + IC('key') + '<span>' + esc(mi.nameEn) + ' · ' + fmtLen(it.minutes) + ' · ' + (isComp(mi.code, it.minutes) ? 'Complimentary' : money(priceOf(mi, it.minutes)) + ' THB') +
           '<small>To change the treatment, length or payment: cancel this booking (with the reason) and book again.</small></span></div>'
-          : '<div class="len-chips sm" data-k="len">' + lengthsFor(mi).map(function (n) { return lenChip(mi, n, n === it.minutes); }).join('') + '</div>') + '</div>';
+          : '<div class="len-chips sm" data-k="len">' + lens.map(function (n) { return mi ? lenChip(mi, n, n === it.minutes) : '<button type="button" data-n="' + n + '" class="' + (n === it.minutes ? 'on' : '') + '">' + fmtLen(n) + '<small>price later</small></button>'; }).join('') + '</div>') + '</div>';
     }).join('');
     q('#sfItems').querySelectorAll('.sitem').forEach(function (row) {
       var it = items[+row.dataset.i];
       if (locked) { row.querySelector('[data-k="voucher"]').addEventListener('input', function () { it.voucherNo = this.value; }); return; }
-      dd(row.querySelector('[data-k="menu"]'), { value: it.menuCode, options: menu.map(function (x) { return { value: x.code, label: x.nameEn, sub: x.nameTh }; }),
-        onChange: function (v) { it.menuCode = v; var mi = menuItem(v); if (lengthsFor(mi).indexOf(it.minutes) < 0) it.minutes = mi.minutes; drawItems(); } });
+      dd(row.querySelector('[data-k="menu"]'), { value: it.menuCode || '', options: [{ value: '', label: 'Not chosen yet', sub: 'Hold the time only (grace period)' }].concat(menu.map(function (x) { return { value: x.code, label: x.nameEn, sub: x.nameTh }; })),
+        onChange: function (v) {
+          it.menuCode = v;
+          if (!v) { it.voucherNo = ''; if ((cfg().lengths || []).indexOf(it.minutes) < 0) it.minutes = 60; }
+          else { var mi = menuItem(v); if (lengthsFor(mi).indexOf(it.minutes) < 0) it.minutes = mi.minutes; }
+          drawItems();
+        } });
       row.querySelector('[data-k="child"]').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; it.isChild = b.dataset.v === '1'; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); };
       row.querySelector('[data-k="len"]').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; it.minutes = +b.dataset.n; drawItems(); };
       var rm = row.querySelector('[data-k="rm"]'); if (rm) rm.onclick = function () { items.splice(+row.dataset.i, 1); drawItems(); };
-      row.querySelector('[data-k="voucher"]').addEventListener('input', function () { it.voucherNo = this.value; });
+      var vin = row.querySelector('[data-k="voucher"]'); if (vin) vin.addEventListener('input', function () { it.voucherNo = this.value; });
     });
     if (q('#sfAdd')) q('#sfAdd').hidden = items.length >= cfg().cap;
     avail();
@@ -3359,8 +3434,17 @@ function spaForm(r, pre) {
     var nowM = date === state.boot.today ? nowMinutes() : (date < state.boot.today ? 99999 : -1);
     var longest = Math.max.apply(null, items.map(function (it) { return it.minutes; }));
     var why = whyNot(s, longest, items.length, busy, breaksOf(), nowM);
+    var canHold = serverNow() < holdEndsAt(date, t);
+    holdState(canHold, t);
     box.className = 'sub ' + (why ? 'form-warn' : 'ok-line');
-    box.innerHTML = why ? '✗ Not possible at ' + t + ': ' + why + '.' : '✓ Free: ' + t + '–' + m2t(s + longest) + ' for ' + items.length + ' guest' + (items.length > 1 ? 's' : '') + ' · ' + fmtDate(date);
+    box.innerHTML = why ? '✗ Not possible at ' + t + ': ' + why + '.' : '✓ Free: ' + t + '–' + m2t(s + longest) + ' for ' + items.length + ' guest' + (items.length > 1 ? 's' : '') + ' · ' + fmtDate(date) +
+      (canHold ? ' · can be held until ' + m2t(s - cfg().hold) : '');
+  }
+  /** Hold is only possible until the grace period starts (10 min before). */
+  function holdState(ok, t) {
+    var b = q('#sfHold'); if (!b) return;
+    b.disabled = !ok;
+    b.setAttribute('data-tip', ok ? HOLD_TIP() : 'Less than ' + cfg().hold + ' minutes before ' + t + ': this time cannot be held. Choose the treatment and book it now.');
   }
   function collect(hold) {
     return { spaId: r && r.spaId, date: date, start: normTime(q('#sfStart').value.trim()), guestName: q('#sfName').value, roomNo: q('#sfRoom').value, phone: q('#sfPhone').value,
@@ -3370,10 +3454,12 @@ function spaForm(r, pre) {
   function save(hold, btn) {
     var p = collect(hold);
     if (!p.roomNo.trim() && !p.guestName.trim()) { q('#sfErr').textContent = 'Enter the room number or the guest’s name.'; return; }
+    if (!hold && p.items.some(function (it) { return !it.menuCode; })) { q('#sfErr').textContent = 'Choose the treatment for every guest. If the guest is still deciding, press Hold the time.'; return; }
+    if (!hold && !p.payment) { q('#sfErr').textContent = 'Choose how the guest pays: Room, Cash or Free.'; return; }
     act(function () { return api('saveSpaBooking', p); }, btn, hold ? 'Holding...' : 'Saving...').then(function (res) {
       m.close();
       var missing = !hold && p.items.some(function (it) { return !String(it.voucherNo || '').trim(); });
-      toast(hold ? 'Time held for ' + cfg().hold + ' minutes. Open the booking and confirm it when the guest decides.' : (r ? 'Booking saved.' : 'Booked ' + p.items.length + ' treatment' + (p.items.length > 1 ? 's' : '') + ' at ' + p.start + '.') + (missing ? ' Add the voucher / POS bill no. once the bill is posted.' : ''));
+      toast(hold ? 'Time held until ' + m2t(t2m(p.start) - cfg().hold) + ' (' + cfg().hold + ' minutes before). When the guest comes back, open it and press Confirm booking.' : (r ? 'Booking saved.' : 'Booked ' + p.items.length + ' treatment' + (p.items.length > 1 ? 's' : '') + ' at ' + p.start + '.') + (missing ? ' Add the voucher / POS bill no. once the bill is posted.' : ''));
       setMissing(res.missingToday);
       SP.date = date; afterChange(res.rows, date);
     }).catch(function (e) { q('#sfErr').textContent = e.message; });
@@ -3412,7 +3498,7 @@ function printSlips(rows) {
       '<div class="slip-svc">' + esc(r.serviceTh) + '</div><div class="slip-en">' + esc(r.serviceEn) + '</div>' +
       '<table><tr><th>วันที่</th><td>' + fmtThaiDate(r.date) + '</td></tr><tr><th>เวลา</th><td><b>' + esc(r.start) + ' – ' + esc(r.end) + '</b> (' + r.minutes + ' นาที)</td></tr>' +
       '<tr><th>ห้อง</th><td><b>' + esc(r.roomNo || '-') + '</b> ' + esc(r.guestName) + '</td></tr><tr><th>ลูกค้า</th><td>' + (r.isChild ? 'เด็ก' : 'ผู้ใหญ่') + '</td></tr>' +
-      '<tr><th>ชำระ</th><td>' + PAY_TH[r.payment] + '</td></tr><tr><th>เลขที่บิล/วอเชอร์</th><td>' + esc(r.voucherNo || '-') + '</td></tr>' +
+      '<tr><th>ชำระ</th><td>' + (PAY_TH[r.payment] || 'รอ') + '</td></tr><tr><th>เลขที่บิล/วอเชอร์</th><td>' + esc(r.voucherNo || '-') + '</td></tr>' +
       (r.note ? '<tr><th>หมายเหตุ</th><td class="slip-note">' + esc(r.note) + '</td></tr>' : '') + '</table>' +
       '<div class="slip-sign">ผู้นวด: ______________________</div></div>';
   }).join(''), 'slips');
