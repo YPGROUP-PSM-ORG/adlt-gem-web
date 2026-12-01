@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.9.1 · built 2026-12-01 07:59 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.9.2 · built 2026-12-01 10:42 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.9.1";
+  --styles-build:"2.9.2";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -264,6 +264,7 @@ html[data-dark="1"] .st-outline{background:transparent}
 .sr-row .t{font-weight:600;overflow-wrap:anywhere}.sr-row .s{font-size:14px;color:var(--muted);grid-column:1}
 .services{padding:clamp(18px,4vw,48px)}
 .grid-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid-cards.big{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
 .grid-cards.big .card{min-height:190px;padding:20px}
 .grid-cards.big .card .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent2)}
 .grid-cards.big .card .name{font-size:18px}
@@ -276,6 +277,21 @@ html[data-dark="1"] .st-outline{background:transparent}
 .card .sub{font-size:13px;color:var(--muted);line-height:1.4}
 .card .tag{position:absolute;right:12px;top:12px}
 .card.soon{cursor:default;opacity:.72}
+/* 2.9.2 Home: greeting line, To do strip (the only colour), Book button on the card, coming-soon line */
+.greet{margin:0 46px 6px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.greet b{color:var(--text);font-weight:600}.dot-sep{color:var(--faint)}
+.home-todo{margin:0 46px 18px;padding:6px 8px;border-radius:18px;background:var(--surface-2);border:1px solid var(--glass-edge);box-shadow:0 10px 26px -20px rgba(52,76,110,.5)}
+.todo-row{display:flex;align-items:center;gap:12px;padding:8px 8px;border-radius:12px;font-size:14px;line-height:1.35}
+.todo-row+.todo-row{border-top:1px solid var(--line)}
+.todo-row .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:#FCE7CC;color:#B45F06}
+.todo-row .ti svg{width:17px;height:17px}.todo-row .tx{flex:1;min-width:0}.todo-row .tx small{display:block;color:var(--muted);font-size:12.5px}
+.todo-row .btn{flex:none}
+.home-todo.done{background:transparent;border-color:transparent;box-shadow:none;padding:0 8px}
+.home-todo.done .todo-row{color:var(--muted);font-size:13.5px;padding:2px 0}.home-todo.done .ti{background:var(--accent-soft);color:var(--accent2);width:24px;height:24px}
+.card .card-book{position:absolute;right:12px;top:12px;height:34px;padding:0 12px;gap:4px}
+.card .card-book svg{width:16px;height:16px}
+.soon-line{margin:16px 2px 0;font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.soon-line span small{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:2px}
 .card.soon:hover{transform:none;box-shadow:none}
 .home-foot{display:flex;gap:14px;flex-wrap:wrap;margin:22px 46px 0;color:var(--muted);font-size:14px}
 .gala-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0 0}
@@ -621,6 +637,7 @@ details.marked[open] summary{margin-bottom:10px}
   .ask{margin-bottom:18px}
   .services{padding:22px 28px}
   .card{min-height:98px;padding:12px 14px}
+  .grid-cards.big .card{min-height:148px;padding:16px}.home-todo{margin-bottom:14px}.soon-line{margin-top:12px}
   .page-head{margin-bottom:10px}
   .topbar{padding-top:10px;padding-bottom:10px}
   .side{top:70px;max-height:calc(100vh - 82px)}
@@ -637,6 +654,8 @@ details.marked[open] summary{margin-bottom:10px}
   body{font-size:15px}
   .grid-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ask{margin:0 4px 18px}.search-results{margin:-10px 0 16px}.home-foot{margin:18px 4px 0}
+  .greet{margin:0 4px 6px;font-size:13px}.home-todo{margin:0 0 14px}.todo-row{flex-wrap:wrap}.todo-row .btn{margin-left:42px}
+  .card .card-book{position:static;order:9;align-self:stretch;justify-content:center;margin-top:8px}
   .ask .hint{display:none}
   .ask input{font-size:20px}
   .services{padding:14px}
@@ -803,6 +822,8 @@ ul.plain{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
 .spa-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .spa-tools .date-btn{width:auto;min-width:190px;height:42px;border-radius:999px}
 .icon-btn.is-spin svg{animation:spin .8s linear infinite}
+.cf-price{margin-top:6px;font-size:14px;color:var(--muted)}.cf-price b{color:var(--ink,inherit)}
+.pill.tag.fixed{background:#E7E1FA;color:#5B4A9E}
 .sitem .nomenu-note{display:flex;align-items:center;font-size:12.5px;line-height:1.35;color:var(--muted);padding:4px 2px}
 .spa-tools .mode-dd{width:120px}
 .spa-tools .mode-dd .dd-btn{height:42px;border-radius:999px}
@@ -1000,7 +1021,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.9.1';
+var UI_VER = '2.9.2';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1082,7 +1103,7 @@ var ERR = {
   E_TABLE_LABEL: 'Every table needs a number.', E_NO_MODULE: 'This module is not switched on for you. Ask an admin (Admin > People).',
   E_SPA_PAY: 'Choose how the guest pays: CTR, CAS or FOC.', E_SPA_ITEMS: 'Add at least one guest.', E_SPA_MENU: 'Choose a treatment.',
   E_SPA_PRICE: 'Check the price.', E_SPA_REASON: 'Choose or type the reason for cancelling.', E_SPA_CAP: 'Guests at the same time must be 1 to 20.',
-  E_SPA_HOLD: 'Grace period: type 0 to 120 minutes before the treatment.', E_SPA_RATE: 'Check the commission and tax numbers.', E_SPA_CODE: 'Enter a short code, e.g. GT.',
+  E_SPA_HOLD: 'Grace period: type 0 to 60 minutes after the start time.', E_SPA_FIXREASON: 'Choose or type why you are correcting this booking.', E_SPA_NOCHANGE: 'Nothing was changed.', E_SPA_RATE: 'Check the commission and tax numbers.', E_SPA_CODE: 'Enter a short code, e.g. GT.',
   E_SPA_NAMES: 'Enter both the English and the Thai name.', E_SPA_LENGTH: 'Choose one of the lengths sold (e.g. 30, 60, 90, 120 minutes). 15 minutes is only for the complimentary treatments.', E_SPA_VOIDNO: 'Enter the POS void (cancellation voucher) number.', E_SPA_COMP: 'Write it like GT,RT:15:50 (codes : minutes : commission).', E_SPA_POSTOTAL: 'Type the POS / PMS total for this period.', E_PMS_EMPTY: 'No bills found in this file. Use the PMS spa report (outlet reservation) as Excel or CSV.', E_SPA_CODE_TAKEN: 'That code is already used.'
 };
 /* These errors carry a specific sentence from the server (which table, how many seats). */
@@ -1440,16 +1461,21 @@ function timePicker(anchor, value, onPick, o) {
   if (value && /^\d{2}:\d{2}$/.test(value) && toM(value) >= lo && toM(value) <= hi) minutes(+value.slice(0, 2)); else hours();
 }
 /** Bill numbers: the GSA types the 5 digits; the full PMS number FOROOM-05322-SP is stored and shown. */
-function vnorm(v) {
+/** 2.9.2: the bill number follows the payment. Room / Free: FOROOM-XXXXX-SP · Cash: ABB-XXXXX-SP (same as the server). */
+function vpre(pay) { return pay === 'CAS' ? 'ABB' : 'FOROOM'; }
+function vnorm(v, pay) {
   var t = String(v === null || v === undefined ? '' : v).trim().toUpperCase().replace(/\s+/g, '');
   if (!t) return '';
-  var m = t.match(/^(\d{1,5})$/) || t.match(/^FOROOM-?(\d{1,5})-?SP$/);
-  return m ? 'FOROOM-' + ('00000' + m[1]).slice(-5) + '-SP' : t;
+  var m = t.match(/^(FOROOM|ABB)-?(\d{1,5})-?SP$/);
+  if (m) return m[1] + '-' + ('00000' + m[2]).slice(-5) + '-SP';
+  return /^\d{1,5}$/.test(t) ? vpre(pay) + '-' + ('00000' + t).slice(-5) + '-SP' : t;
 }
-/** A bill-number box: "FOROOM-" [5 digits on the number pad] "-SP". attrs = extra attributes of the input. */
-function vbox(attrs, value) {
-  var m = String(value || '').match(/^FOROOM-(\d+)-SP$/);
-  return '<span class="vgrp"><span class="vpre">FOROOM-</span><input class="input" inputmode="numeric" pattern="[0-9]*" maxlength="20" autocomplete="off" placeholder="05322" ' + (attrs || '') +
+/** A bill-number box: "FOROOM-" or "ABB-" (by payment) [5 digits on the number pad] "-SP". attrs = extra attributes of the input. */
+function vbox(attrs, value, pay) {
+  var m = String(value || '').match(/^(FOROOM|ABB)-(\d+)-SP$/);
+  var pre = m ? m[1] : vpre(pay);
+  if (m) m = [m[0], m[2]];
+  return '<span class="vgrp"><span class="vpre">' + pre + '-</span><input class="input" inputmode="numeric" pattern="[0-9]*" maxlength="20" autocomplete="off" placeholder="05322" ' + (attrs || '') +
     ' value="' + esc(m ? m[1] : (value || '')) + '"><span class="vsuf">-SP</span></span>';
 }
 /** "815", "8.15", "08 15", "8:5" -> "08:15" / "08:05"; anything else unchanged. */
@@ -1698,30 +1724,45 @@ function go(view, opts) {
 }
 
 /* ================= Home: four services ================= */
+/* 2.9.2 Home: calm on purpose. Greeting + one quote a day, search, a "To do" strip that only shows what needs doing
+   (the only colour on the page), the open services as cards (Spa has a Book button), coming-soon services in one line. */
+var QUOTES = [['Small details, big smiles.', 'ใส่ใจเรื่องเล็ก ๆ เพื่อรอยยิ้มที่ยิ่งใหญ่'], ['Every warm welcome starts a good holiday.', 'ทุกการต้อนรับที่อบอุ่น คือจุดเริ่มต้นของวันหยุดที่ดี'],
+  ['One guest at a time. You\'ve got this.', 'ทีละคน ค่อย ๆ ทำ คุณทำได้'], ['Kindness is the best service.', 'ความใส่ใจคือบริการที่ดีที่สุด'],
+  ['Take a breath: the sea is right outside.', 'หายใจลึก ๆ ทะเลอยู่ตรงหน้าแล้ว'], ['A calm desk makes happy guests.', 'ใจเย็น ๆ แขกก็มีความสุข'], ['Good work today, an easier tomorrow.', 'ทำวันนี้ให้ดี พรุ่งนี้จะง่ายขึ้น']];
+function quoteOfDay() { return QUOTES[Math.floor(Date.parse((state.boot && state.boot.today || isoD(new Date())) + 'T00:00:00Z') / 86400000) % QUOTES.length]; }
+function greeting() { var h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
 VIEWS.home = function (v) {
   var galas = state.boot.stats.galas;
   var cards = [
-    hasMod('SPA') ? { icon: 'spa', name: 'Spa booking', th: 'จองสปา', sub: state.boot.spa && state.boot.spa.missingToday && can('STAFF') ? state.boot.spa.missingToday + ' booking' + (state.boot.spa.missingToday > 1 ? 's' : '') + ' today without a voucher number' : 'Free times, bookings and Thai slips', warn: !!(state.boot.spa && state.boot.spa.missingToday && can('STAFF')), go: function () { go('spa'); } } : null,
-    { icon: 'compass', name: 'Outsource activities', th: 'กิจกรรมภายนอก', soon: 'Phase 3', sub: 'Tours and trips, sent to agents on LINE' },
-    { icon: 'car', name: 'Transportation', th: 'รถรับส่ง', soon: 'Phase 4', sub: 'Transfers, sent to drivers on LINE' },
-    { icon: 'car', name: 'Scooter rental', th: 'เช่ารถจักรยานยนต์', soon: 'Later', sub: 'Scooters, deposits and returns' },
-    hasMod('GALA') ? { icon: 'gala', name: 'Gala dinners', th: 'งานกาลาดินเนอร์', sub: galas.length ? galas.map(function (g) {
+    hasMod('SPA') ? { key: 'spa', icon: 'spa', name: 'Spa booking', th: 'จองสปา', sub: 'Free times, bookings and Thai slips', go: function () { go('spa'); },
+      book: can('STAFF') ? { label: 'Book spa', run: function () { go('spa', { date: state.boot.today, mode: 'day' }); spaForm(null, { date: state.boot.today }); } } : null } : null,
+    hasMod('GALA') ? { key: 'gala', icon: 'gala', name: 'Gala dinners', th: 'งานกาลาดินเนอร์', sub: galas.length ? galas.map(function (g) {
       return shortGala(g.name) + ' ' + g.booked + '/' + g.tables + ' tables'; }).join(' · ') : 'No gala scheduled', go: function () { go('gala'); } } : null,
-    hasMod('COMMISSION') ? { icon: 'coin', name: 'Accounting', th: 'บัญชี', sub: 'Spa commission every 15 days, later outsource payments', go: function () { go('accounting'); } } : null
+    hasMod('COMMISSION') ? { key: 'acc', icon: 'coin', name: 'Accounting', th: 'บัญชี', sub: 'Spa commission every 15 days, later outsource payments', go: function () { go('accounting'); } } : null
   ].filter(Boolean);
+  var soon = [['Outsource activities', 'Phase 3'], ['Transportation', 'Phase 4'], ['Scooter rental', 'later']];
+  var qd = quoteOfDay();
   v.innerHTML = '<div class="page"><div class="hero">' +
+    '<p class="greet"><b>' + greeting() + ', ' + esc(state.user.userName) + '</b><span class="dot-sep">·</span><span data-tip="' + esc(qd[1]) + '">' + esc(qd[0]) + '</span></p>' +
     '<div class="ask"><input id="askInput" placeholder="Find a guest, room or voucher" aria-label="Search bookings" autocomplete="off">' +
     '<span class="hint">Press <span class="kbd">/</span> to search</span>' + IC('search').replace('<svg', '<svg style="width:22px;height:22px;color:var(--faint)"') + '</div>' +
     '<div class="glass search-results" id="askResults" hidden></div>' +
-    '<section class="glass services"><div class="grid-cards big">' + cards.map(function (c, i) {
-      return '<button type="button" class="card' + (c.soon ? ' soon' : '') + '" data-i="' + i + '"' + (c.soon ? ' aria-disabled="true" data-tip="Coming in ' + c.soon + '"' : '') + '>' +
-        '<span class="ic">' + IC(c.icon) + '</span>' + (c.soon ? '<span class="pill tag">' + c.soon + '</span>' : '<span class="pill tag rs">Open</span>') +
+    '<div id="homeTodo" class="home-todo" hidden></div>' +
+    '<section class="glass services"><div class="grid-cards big" style="--cols:' + Math.max(1, Math.min(4, cards.length)) + '">' + cards.map(function (c, i) {
+      return '<div class="card" role="button" tabindex="0" data-i="' + i + '" data-k="' + c.key + '">' +
+        '<span class="ic">' + IC(c.icon) + '</span>' +
+        (c.book ? '<button type="button" class="btn sm primary card-book" data-book="' + i + '">' + IC('plus') + esc(c.book.label) + '</button>' : '') +
         '<span class="name">' + esc(c.name) + ' <span class="th">' + esc(c.th) + '</span></span>' +
-        '<span class="sub' + (c.warn ? ' warn' : '') + '">' + esc(c.sub) + '</span></button>';
-    }).join('') + '</div></section></div></div>';
+        '<span class="sub">' + esc(c.sub) + '</span></div>';
+    }).join('') + '</div>' +
+    '<p class="soon-line">Coming next: ' + soon.map(function (x) { return '<span>' + x[0] + ' <small>' + x[1] + '</small></span>'; }).join('<span class="dot-sep">·</span>') + '</p>' +
+    '</section></div></div>';
   v.querySelectorAll('.grid-cards .card').forEach(function (b) {
-    b.onclick = function () { var c = cards[+b.dataset.i]; if (c.go) c.go(); };
+    var c = cards[+b.dataset.i];
+    b.onclick = function (e) { var bk = e.target.closest('[data-book]'); if (bk) { e.stopPropagation(); return c.book.run(); } if (c.go) c.go(); };
+    b.onkeydown = function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === b) { e.preventDefault(); if (c.go) c.go(); } };
   });
+  if (typeof homeTodo === 'function') homeTodo();
   var t, inp = $('askInput');
   inp.addEventListener('input', function () {
     clearTimeout(t);
@@ -1858,7 +1899,7 @@ ADMIN.spa = function (box) {
   function inp(id, label, val, help, w) { return '<label class="field"><span>' + label + '</span><input class="input" id="' + id + '" value="' + esc(val) + '"' + (w ? ' style="max-width:' + w + 'px"' : '') + '>' + (help ? '<small>' + help + '</small>' : '') + '</label>'; }
   box.innerHTML = '<section class="glass panel"><h2 class="ph">Opening hours and places</h2><div class="set-grid">' +
     inp('ssOpen', 'Opens', c.open, '', 120) + inp('ssClose', 'Closes', c.close, '', 120) + inp('ssBreaks', 'Breaks (every day)', c.breaks, 'e.g. 12:00-13:00. Several: 12:00-13:00, 17:00-17:15') +
-    inp('ssCap', 'Guests at the same time', c.cap, 'Number of masseuses / beds', 120) + inp('ssHold', 'Grace period (minutes before)', c.hold, 'A held time stays until this many minutes before the treatment, then frees itself', 120) +
+    inp('ssCap', 'Guests at the same time', c.cap, 'Number of masseuses / beds', 120) + inp('ssHold', 'Grace period (minutes after the start)', c.hold, 'A held time stays until this many minutes after its start time, then frees itself', 120) +
     inp('ssRate', 'Commission %', c.rate, 'Of the price before 10% service and 7% VAT', 120) + inp('ssWht', 'Withholding tax %', c.wht, '', 120) +
     inp('ssLen', 'Lengths sold (minutes)', (c.lengths || []).join(', '), 'Price follows the length: 30 min = half the menu price', 200) +
     inp('ssComp', 'Complimentary option', (c.comp ? c.comp.codes.join(',') + ':' + c.comp.minutes + ':' + c.comp.commission : 'GT,RT:15:50'), 'Treatment codes : minutes : fixed commission (THB). Free for the guest.', 220) +
@@ -2701,9 +2742,9 @@ function breaksOf() {
 function menuItem(code) { return spa().menu.filter(function (m) { return m.code === code; })[0]; }
 function spaPill(s) { var x = SPA_STATUS[s] || ['done', s]; return '<span class="pill ' + x[0] + '">' + x[1] + '</span>'; }
 function serverNow() { return SP && SP.skew ? Date.now() + SP.skew : Date.now(); }
-/** 2.9.1 grace period: a hold lasts until cfg().hold minutes (10) before the treatment. */
-function holdEndM(r) { return t2m(r.start) - cfg().hold; }
-function holdEndsAt(date, start) { return Date.parse(date + 'T' + m2t(t2m(start)) + ':00+07:00') - cfg().hold * 60000; }
+/** 2.9.2 grace period: a hold lasts until cfg().hold minutes (10) AFTER its start time. */
+function holdEndM(r) { return t2m(r.start) + cfg().hold; }
+function holdEndsAt(date, start) { return Date.parse(date + 'T' + m2t(t2m(start)) + ':00+07:00') + cfg().hold * 60000; }
 function holdUntil(r) { return m2t(holdEndM(r)); }
 function noMenu(r) { return !r.menuCode; }
 function holdLeft(r) {   // minutes left on a hold, 0 = expired (released)
@@ -2718,6 +2759,7 @@ function isMine(r) { return r.staffUserId ? r.staffUserId === state.user.userId 
 /** 2.7: anyone on staff may change or cancel a booking BEFORE it starts; after the start it is locked for everyone. */
 function canChangeSpa(r) {
   if (!can('STAFF') || !hasMod('SPA')) return false;
+  if (r.status === 'HELD' && holdLeft(r)) return true;   // 2.9.2: a hold can be confirmed until 10 min after its start
   return !startedYet(r);
 }
 function needsVoid(r) { return r.status === 'CANCELLED' && r.posBill && !r.posVoided && !r.voidNo; }
@@ -2791,8 +2833,55 @@ function spaReload(btn) {
   });
   return SP.reloading;
 }
-setInterval(function () { if (SP && Date.now() - (SP.loadedAt || 0) > 25000) spaReload(); }, 30000);
-document.addEventListener('visibilitychange', function () { if (!document.hidden && SP && Date.now() - (SP.loadedAt || 0) > 5000) spaReload(); });
+setInterval(function () { if (SP && Date.now() - (SP.loadedAt || 0) > 25000) spaReload(); homeQuiet(25000); }, 30000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden && SP && Date.now() - (SP.loadedAt || 0) > 5000) spaReload(); if (!document.hidden) homeQuiet(5000); });
+/** Home: refresh the To do strip quietly (not while a window or menu is open). */
+function homeQuiet(age) {
+  if (state.view !== 'home' || !state.token || $('screenApp').hidden || document.hidden || modalStack.length || document.querySelector('.menu')) return;
+  if (Date.now() - HOME_AT > age) homeTodo();
+}
+/* ---------- 2.9.2 Home "To do": only what needs doing; refreshed with the spa page timer ---------- */
+var HOME_AT = 0;
+function homeTodo() {
+  var box = $('homeTodo'); if (!box) return;
+  if (!hasMod('SPA') || !can('STAFF')) { box.hidden = true; return; }
+  var T = state.boot.today, Y = addDays(T, -1);
+  HOME_AT = Date.now();
+  return apiQuiet('getSpaRange', Y, T).then(function (r) {
+    var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
+    var nowM = nowMinutes();
+    var miss = r.rows.filter(noVoucher);
+    var holds = r.rows.filter(function (x) { return x.date === T && x.status === 'HELD' && holdLeft(x) > 0; }).sort(function (a, b) { return t2m(a.start) - t2m(b.start); });
+    var voids = isSpaSenior() ? (spa().voidPending || 0) : 0;
+    setMissing(miss.length);
+    var rows = [];
+    if (miss.length) rows.push('<div class="todo-row"><span class="ti">' + IC('ticket') + '</span><span class="tx"><b>' + miss.length + ' spa booking' + (miss.length > 1 ? 's' : '') + ' without a voucher / POS bill no.</b><small>Yesterday and today</small></span>' +
+      '<button type="button" class="btn sm primary" data-do="fill">Fill in now</button></div>');
+    holds.slice(0, 3).forEach(function (h) {
+      rows.push('<div class="todo-row"><span class="ti">' + IC('clock') + '</span><span class="tx"><b>Hold ' + esc(h.start) + ' ' + esc(h.roomNo ? 'Room ' + h.roomNo : h.guestName) + ' ends at ' + holdUntil(h) + '</b><small>' + esc(h.serviceEn) + ' · ' + h.minutes + ' min · confirm when the guest comes</small></span>' +
+        '<button type="button" class="btn sm" data-do="hold" data-id="' + esc(h.spaId) + '">Open</button></div>');
+    });
+    if (holds.length > 3) rows.push('<div class="todo-row"><span class="ti">' + IC('clock') + '</span><span class="tx">' + (holds.length - 3) + ' more held today</span><button type="button" class="btn sm" data-do="spa">Open Spa</button></div>');
+    if (voids) rows.push('<div class="todo-row"><span class="ti">' + IC('bell') + '</span><span class="tx"><b>' + voids + ' cancelled booking' + (voids > 1 ? 's need' : ' needs') + ' the POS void number</b></span><button type="button" class="btn sm" data-do="void">Enter numbers</button></div>');
+    box2.classList.toggle('done', !rows.length);
+    box2.innerHTML = rows.length ? rows.join('') : '<div class="todo-row"><span class="ti">' + IC('check') + '</span><span class="tx">All done for now</span></div>';
+    box2.hidden = false;
+    // the Spa card shows today's numbers (neutral, no colour)
+    var today = r.rows.filter(function (x) { return x.date === T && occupies(x); }).sort(function (a, b) { return t2m(a.start) - t2m(b.start); });
+    var next = today.filter(function (x) { return t2m(x.start) >= nowM; })[0];
+    var sub = document.querySelector('.grid-cards .card[data-k="spa"] .sub');
+    if (sub) sub.textContent = today.length ? 'Today: ' + today.length + ' treatment' + (today.length > 1 ? 's' : '') + (next ? ' · next ' + next.start : '') : 'Today: no bookings yet';
+    box2.onclick = function (e) {
+      var b = e.target.closest('[data-do]'); if (!b) return;
+      var d = b.dataset.do;
+      go('spa', { date: T, mode: 'day' });
+      if (d === 'fill') quickFill();
+      else if (d === 'void') voidList();
+      else if (d === 'hold') { var id = b.dataset.id; ensureDay(T).then(function () { if (findRow(id)) spaDetails(id); }); }
+    };
+  }).catch(function () {});
+}
+
 
 function afterChange(dayRows, date) {
   Object.keys(SP.cache).forEach(function (k) { var p = k.split('|'); if (date >= p[0] && date <= p[1]) delete SP.cache[k]; });
@@ -2990,7 +3079,7 @@ function drawNotes() {
   var released = SP.mode === 'day' && !isPhone() ? day.filter(function (r) { return r.status === 'HELD' && !holdLeft(r); }) : [];
   $('spaNotes').innerHTML = (cancelled.length ? '<p class="th" style="margin:10px 2px 0;font-size:13px">Cancelled this day: ' + cancelled.map(function (r) {
       return '<button type="button" class="linkish" data-id="' + esc(r.spaId) + '">' + esc(r.start + ' ' + (r.roomNo ? 'Room ' + r.roomNo : r.guestName)) + (needsVoid(r) ? ' (void no. missing)' : '') + '</button>'; }).join(', ') + '</p>' : '') +
-    (released.length ? '<p class="th" id="spaReleased" style="margin:6px 2px 0;font-size:13px">Holds released (guest did not come back ' + cfg().hold + ' min before): ' + released.map(function (r) {
+    (released.length ? '<p class="th" id="spaReleased" style="margin:6px 2px 0;font-size:13px">Holds released (not confirmed by ' + cfg().hold + ' min after the start): ' + released.map(function (r) {
       return '<button type="button" class="linkish" data-id="' + esc(r.spaId) + '">' + esc(r.start + ' ' + (r.roomNo ? 'Room ' + r.roomNo : r.guestName)) + '</button>'; }).join(', ') + '</p>' : '');
   $('spaNotes').onclick = function (e) {
     var b = e.target.closest('[data-id]'); if (b) spaDetails(b.dataset.id);
@@ -3007,14 +3096,14 @@ function quickFill() {
       '<div class="qf">' + list.map(function (r) {
         return '<label class="qf-row' + (startedYet(r) ? ' late' : '') + '" data-id="' + esc(r.spaId) + '"><span class="qf-t">' + (r.date === T ? 'Today' : 'Yesterday') + ' ' + esc(r.start) + '</span><span class="qf-g"><b>' + esc(r.roomNo ? 'Room ' + r.roomNo : r.guestName) + '</b> ' +
           esc(r.serviceEn) + ' · ' + r.minutes + ' min · ' + PAY_SHORT[r.payment] + '<small>Booked by ' + esc(r.staffUser) + (startedYet(r) ? ' · treatment has started' : '') + '</small></span>' +
-          vbox('aria-label="Voucher for ' + esc(r.start + ' ' + (r.roomNo || r.guestName)) + '"', '') + '</label>';
+          vbox('aria-label="Voucher for ' + esc(r.start + ' ' + (r.roomNo || r.guestName)) + '"', '', r.payment) + '</label>';
       }).join('') + '</div><p class="err" id="qfErr"></p><div class="foot"><button class="btn" data-close>Close</button><button class="btn primary" id="qfGo">Save numbers</button></div>', { wide: true });
     var first = m.box.querySelector('.qf input'); if (first) setTimeout(function () { first.focus(); }, 50);
     m.box.querySelectorAll('.qf input').forEach(function (inp, i, all) {
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (all[i + 1]) all[i + 1].focus(); else m.box.querySelector('#qfGo').click(); } });
     });
     m.box.querySelector('#qfGo').onclick = function () {
-      var items = [].slice.call(m.box.querySelectorAll('.qf-row')).map(function (row) { return { spaId: row.dataset.id, voucherNo: vnorm(row.querySelector('input').value) }; }).filter(function (x) { return x.voucherNo; });
+      var items = [].slice.call(m.box.querySelectorAll('.qf-row')).map(function (row) { return { spaId: row.dataset.id, voucherNo: vnorm(row.querySelector('input').value, (findRow(row.dataset.id) || {}).payment) }; }).filter(function (x) { return x.voucherNo; });
       if (!items.length) { m.box.querySelector('#qfErr').textContent = 'Type at least one number.'; return; }
       act(function () { return api('setSpaVouchers', items); }, this, 'Saving...').then(function (res) {
         m.close(); setMissing(res.missingToday);
@@ -3223,14 +3312,15 @@ function spaDetails(id) {
   if (r.status === 'HELD' && mine) acts += '<button class="btn sm primary" data-a="confirm">' + IC('check') + 'Confirm booking</button>';
   if ((r.status === 'HELD' || r.status === 'BOOKED') && mine) acts += '<button class="btn sm" data-a="edit">' + IC('edit') + 'Change</button><button class="btn sm danger" data-a="cancel">' + IC('x') + 'Cancel</button>';
   if (r.status === 'BOOKED' && staff && isSpaSenior() && startedYet(r)) acts += '<button class="btn sm" data-a="noshow">No-show</button>';
+  if ((r.status === 'BOOKED' || r.status === 'DONE') && staff && isSpaSenior()) acts += '<button class="btn sm" data-a="correct" data-tip="Fix a mistake: treatment, length, payment, promotion or bill no. (with the reason)">' + IC('edit') + 'Correct booking</button>';
   if (r.status === 'NO_SHOW' && staff && isSpaSenior()) acts += '<button class="btn sm" data-a="reinstate">' + IC('undo') + 'Not a no-show</button>';
   if (r.status !== 'CANCELLED') acts += '<button class="btn sm" data-a="slip">' + IC('list') + 'Print Thai slip</button>';
   var live = r.status === 'HELD' || r.status === 'BOOKED';
-  var lock = live && staff && !mine ? '<span class="lock-note">' + IC('key') + 'This treatment has started: it can no longer be changed or cancelled.' + (r.status === 'BOOKED' ? (isSpaSenior() ? ' You can mark a no-show.' : ' A Senior GSA or the Front Desk Manager can mark a no-show.') : '') + '</span>' : '';
+  var lock = live && staff && !mine ? '<span class="lock-note">' + IC('key') + 'This treatment has started: it can no longer be changed or cancelled.' + (r.status === 'BOOKED' ? (isSpaSenior() ? ' You can mark a no-show, or fix a mistake with Correct booking.' : ' A Senior GSA or the Front Desk Manager can mark a no-show or correct a mistake.') : '') + '</span>' : '';
   var voidHtml = needsVoid(r) ? (isSpaSenior() && staff ? '<span class="vfill">' + vbox('id="voidIn" aria-label="POS void (cancellation voucher) number"', '') + '<button type="button" class="btn sm primary" id="voidSave">Save</button></span>'
       : '<span class="form-warn">Waiting for the POS void number (Senior GSA / Front Desk Manager)</span>') : (r.voidNo ? 'void no. <b>' + esc(r.voidNo) + '</b> · ' + esc(r.voidBy || '') : (r.posBill && r.posVoided ? 'POS bill voided' : 'no POS bill'));
   var vfield = r.voucherNo ? esc(r.voucherNo) + (staff && isSpaSenior() && r.status !== 'CANCELLED' ? ' <button type="button" class="linkish" id="vFix">Correct</button>' : '')
-    : (staff && (r.status === 'BOOKED' || r.status === 'DONE') ? '<span class="vfill">' + vbox('id="vIn" aria-label="Voucher / POS bill no."', '') + '<button type="button" class="btn sm primary" id="vSave">Save</button></span>' : '–');
+    : (staff && (r.status === 'BOOKED' || r.status === 'DONE') ? '<span class="vfill">' + vbox('id="vIn" aria-label="Voucher / POS bill no."', '', r.payment) + '<button type="button" class="btn sm primary" id="vSave">Save</button></span>' : '–');
   var promo = r.promoId ? (spa().promos.filter(function (p) { return p.promoId === r.promoId; })[0] || {}).name || r.promoId : '';
   var m = openModal('<div class="dt-head"><div><h3>' + esc(r.serviceEn) + '</h3><p class="th-big">' + esc(r.serviceTh) + '</p></div>' + spaPill(r.status) + '</div>' +
     '<div class="dt-grid"><div class="kv">' +
@@ -3245,6 +3335,7 @@ function spaDetails(id) {
       (promo ? '<span>Promotion</span><b>' + esc(promo) + '</b>' : '') +
       '<span>Booked by</span><b>' + esc(r.staffUser) + ' · ' + esc(String(r.createdAt).replace('T', ' ').slice(5, 16)) + '</b>' +
       (r.masseuseName ? '<span>Masseuse</span><b>' + esc(r.masseuseName) + '</b>' : '') +
+      (r.correctedAt ? '<span>Corrected</span><b>' + esc(r.correctedBy) + ' · ' + esc(String(r.correctedAt).replace('T', ' ').slice(5, 16)) + '<small style="display:block;color:var(--muted)">' + esc(r.correctReason) + '</small></b>' : '') +
       (r.status === 'CANCELLED' ? '<span>Cancelled</span><b>' + esc(r.cancelReason) + ' · by ' + esc(r.cancelBy) + '</b><span>POS void</span><b>' + voidHtml + '</b>' : '') +
       (r.status === 'HELD' ? '<span>Grace period</span><b>' + (holdLeft(r) ? 'held until ' + holdUntil(r) + (r.date !== state.boot.today ? ' on ' + fmtDate(r.date) : holdLeft(r) <= 120 ? ' (' + holdLeft(r) + ' min left)' : '') : 'released at ' + holdUntil(r) + ': confirm only if the time is still free') + '</b>' : '') +
     '</div></div>' + lock + '<div class="hist" id="hist"></div>' +
@@ -3263,20 +3354,21 @@ function spaDetails(id) {
   }
   var vs = m.box.querySelector('#vSave');
   if (vs) {
-    vs.onclick = function () { var v = vnorm(m.box.querySelector('#vIn').value); if (v) saveVoucher(v, vs); };
+    vs.onclick = function () { var v = vnorm(m.box.querySelector('#vIn').value, r.payment); if (v) saveVoucher(v, vs); };
     m.box.querySelector('#vIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') vs.click(); });
   }
   var vf = m.box.querySelector('#vFix');
   if (vf) vf.onclick = function () {
     var b = vf.closest('b');
-    b.innerHTML = '<span class="vfill">' + vbox('id="vIn2" aria-label="Correct the voucher / POS bill no."', r.voucherNo) + '<button type="button" class="btn sm primary" id="vSave2">Save</button></span>';
+    b.innerHTML = '<span class="vfill">' + vbox('id="vIn2" aria-label="Correct the voucher / POS bill no."', r.voucherNo, r.payment) + '<button type="button" class="btn sm primary" id="vSave2">Save</button></span>';
     var inp = b.querySelector('#vIn2'); inp.focus(); inp.select();
-    b.querySelector('#vSave2').onclick = function () { var v = vnorm(inp.value); if (v && v !== r.voucherNo) saveVoucher(v, this); };
+    b.querySelector('#vSave2').onclick = function () { var v = vnorm(inp.value, r.payment); if (v && v !== r.voucherNo) saveVoucher(v, this); };
   };
   m.box.querySelector('.party-acts').onclick = function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return;
     var a = b.dataset.a;
     if (a === 'edit' || a === 'confirm') { m.close(); return spaForm(r, null); }
+    if (a === 'correct') { m.close(); return correctForm(r); }
     if (a === 'slip') return printSlips([r]);
     if (a === 'cancel') { m.close(); return cancelSpa(r); }
     if (a === 'hist') return showHistory(r, m.box.querySelector('#hist'), b);
@@ -3288,7 +3380,60 @@ function spaDetails(id) {
 }
 
 /** Who did what on this booking, newest last (from the SpaLog tab). */
-var ACT_LABEL = { BOOK: 'Booked', HOLD: 'Held', CONFIRM: 'Confirmed', EDIT: 'Changed', VOUCHER: 'Voucher', CANCEL: 'Cancelled', VOID: 'POS void', NO_SHOW: 'No-show', REINSTATE: 'Not a no-show', ACCOUNTING: 'Accounting' };
+var ACT_LABEL = { CORRECT: 'Corrected', BOOK: 'Booked', HOLD: 'Held', CONFIRM: 'Confirmed', EDIT: 'Changed', VOUCHER: 'Voucher', CANCEL: 'Cancelled', VOID: 'POS void', NO_SHOW: 'No-show', REINSTATE: 'Not a no-show', ACCOUNTING: 'Accounting' };
+/* ---------- 2.9.2 Correct booking: Spa senior fixes a mistake (also after the start), with the reason ---------- */
+var FIX_REASONS = ['Wrong treatment entered', 'Wrong length entered', 'Wrong payment entered', 'Guest changed at the spa'];
+function correctForm(r) {
+  var menu = spa().menu.filter(function (m) { return m.active || m.code === r.menuCode; });
+  var promos = spa().promos.filter(function (p) { return p.active || p.promoId === r.promoId; });
+  var f = { menuCode: r.menuCode, minutes: r.minutes, payment: r.payment, voucher: r.voucherNo };
+  var m = openModal('<h3>Correct booking <span class="th">แก้ไขรายการ</span></h3>' +
+    '<p class="sub">' + fmtDate(r.date) + ' · ' + esc(r.start) + ' · ' + esc(r.roomNo ? 'Room ' + r.roomNo : r.guestName) + ' · booked by ' + esc(r.staffUser) +
+    '. Only for a mistake: the change and the reason are kept in History, and accounting sees a "Corrected" mark.</p>' +
+    '<div class="sf-cols"><div class="sf-left">' +
+      '<div class="field"><span>Treatment</span><div id="cfMenu"></div></div>' +
+      '<div class="field"><span>Length</span><div class="len-chips sm" id="cfLen"></div></div>' +
+      '<div class="field"><span>Payment</span><div class="paysel" id="cfPay" role="radiogroup">' + ['CTR', 'CAS', 'FOC'].map(function (p) {
+        return '<button type="button" role="radio" data-p="' + p + '" data-tip="' + PAY_LABEL[p] + '">' + IC(PAY_IC[p]) + '<span>' + PAY_SHORT[p] + '</span></button>'; }).join('') + '</div></div>' +
+    '</div><div class="sf-right">' +
+      '<div class="field"><span>Promotion</span><div id="cfPromo"></div></div>' +
+      '<div class="field"><span>Voucher / POS bill no.</span><div id="cfV"></div></div>' +
+      '<div class="field"><span>Why are you correcting it?</span><div class="chips" id="cfWhy">' + FIX_REASONS.map(function (x) { return '<button type="button" class="chip-btn">' + x + '</button>'; }).join('') + '</div>' +
+        '<input class="input" id="cfReason" maxlength="200" placeholder="Or type the reason"></div>' +
+      '<p class="cf-price" id="cfPrice"></p>' +
+    '</div></div><p class="err" id="cfErr" role="alert"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="cfSave">' + IC('check') + 'Save correction</button></div>', { wide: true, cls: 'sf' });
+  var q = function (s) { return m.box.querySelector(s); };
+  dd(q('#cfMenu'), { value: f.menuCode, options: menu.map(function (x) { return { value: x.code, label: x.nameEn, sub: x.nameTh }; }),
+    onChange: function (v) { f.menuCode = v; var mi = menuItem(v); if (lengthsFor(mi).indexOf(f.minutes) < 0) f.minutes = mi.minutes; draw(); } });
+  var promo = dd(q('#cfPromo'), { value: r.promoId || '', options: [{ value: '', label: 'None (' + cfg().rate + '% commission)' }].concat(promos.map(function (p) { return { value: p.promoId, label: p.name, sub: money(p.commission) + ' THB commission' }; })) });
+  q('#cfLen').onclick = function (e) { var b = e.target.closest('button'); if (b) { f.minutes = +b.dataset.n; draw(); } };
+  q('#cfPay').onclick = function (e) { var b = e.target.closest('button'); if (b) { f.payment = b.dataset.p; draw(); } };
+  q('#cfWhy').onclick = function (e) { var b = e.target.closest('button'); if (b) { q('#cfReason').value = b.textContent; q('#cfErr').textContent = ''; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); } };
+  function payOf() { return isComp(f.menuCode, f.minutes) ? 'FOC' : f.payment; }
+  function draw() {
+    var mi = menuItem(f.menuCode), lens = lengthsFor(mi);
+    if (lens.indexOf(r.minutes) < 0 && f.menuCode === r.menuCode) lens = lens.concat([r.minutes]).sort(function (a, b) { return a - b; });
+    q('#cfLen').innerHTML = lens.map(function (n) { return lenChip(mi, n, n === f.minutes); }).join('');
+    q('#cfPay').querySelectorAll('button').forEach(function (b) { var on = b.dataset.p === f.payment; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    var keep = q('#cfV input') ? q('#cfV input').value : (String(f.voucher || '').match(/-(\d+)-SP$/) || [])[1] || f.voucher || '';
+    q('#cfV').innerHTML = vbox('id="cfVin" aria-label="Voucher / POS bill no."', keep, payOf());
+    var now = isComp(f.menuCode, f.minutes) ? 0 : priceOf(mi, f.minutes);
+    q('#cfPrice').innerHTML = 'Price: <b>' + money(r.price) + '</b> → <b>' + money(now) + ' THB</b>' + (now !== r.price ? ' <span class="pill tag">changed</span>' : '');
+  }
+  draw();
+  q('#cfReason').addEventListener('input', function () { q('#cfErr').textContent = ''; });
+  q('#cfSave').onclick = function () {
+    var reason = q('#cfReason').value.trim();
+    if (!reason) { q('#cfErr').textContent = 'Choose or type why you are correcting this booking.'; return; }
+    var p = { menuCode: f.menuCode, minutes: f.minutes, payment: f.payment, promoId: promo.value, voucherNo: vnorm(q('#cfVin').value, payOf()), reason: reason };
+    act(function () { return api('correctSpaBooking', r.spaId, p); }, this, 'Saving...').then(function (res) {
+      m.close(); setMissing(res.missingToday); toast('Booking corrected. The change is in History.');
+      afterChange(res.rows, r.date);
+    }).catch(function (e) { q('#cfErr').textContent = e.message; });
+  };
+}
+
 function showHistory(r, host, btn) {
   if (host.innerHTML) { host.innerHTML = ''; return; }
   act(function () { return api('getSpaHistory', r.spaId); }, btn, 'Loading...').then(function (list) {
@@ -3345,7 +3490,7 @@ function ddmy(iso) { var p = String(iso).split('-'); return p[2] + '/' + p[1]; }
 /* ---------- booking form: price follows the length, one voucher / POS no. ---------- */
 /** r = existing row (change / confirm one treatment), or null. pre = {date, start, items:[{menuCode, minutes}]} */
 /** 2.9.1 grace period: what the Hold button does, in plain words. */
-function HOLD_TIP() { return 'For a guest who is still deciding: keeps the place until ' + cfg().hold + ' minutes before the treatment. No menu, payment or voucher needed (treatment can stay "Not chosen yet"). If the guest has not come back by then, the time is freed.'; }
+function HOLD_TIP() { return 'For a guest who is still deciding: keeps the place until ' + cfg().hold + ' minutes after the start time. No menu, payment or voucher needed (treatment can stay "Not chosen yet"). If nobody confirms it by then, the time is freed.'; }
 function spaForm(r, pre) {
   pre = pre || {};
   var menu = spa().menu.filter(function (m) { return m.active || (r && m.code === r.menuCode); });
@@ -3401,7 +3546,7 @@ function spaForm(r, pre) {
         (items.length > 1 ? '<button type="button" class="icon-btn sm-x" data-k="rm" aria-label="Remove guest">' + IC('x') + '</button>' : '') + '</div>' +
         '<div class="sitem-row">' + (locked ? '<div class="input ro">' + esc(mi.nameEn) + '</div>' : '<div data-k="menu" class="sitem-menu" aria-label="Treatment"></div>') +
         (mi ? vbox('data-k="voucher" aria-label="Voucher / POS bill no. (later is fine)" title="Bill no.: the 5 digits, later is fine"' +
-          (r && r.voucherNo && !isSpaSenior() ? ' readonly data-tip="Only a Senior GSA or the Front Desk Manager can correct a voucher number"' : ''), it.voucherNo)
+          (r && r.voucherNo && !isSpaSenior() ? ' readonly data-tip="Only a Senior GSA or the Front Desk Manager can correct a voucher number"' : ''), it.voucherNo, isComp(mi.code, it.minutes) ? 'FOC' : payment)
           : '<span class="nomenu-note">Hold only · menu, payment and voucher when the guest comes back</span>') + '</div>' +
         (locked ? '<div class="locked-note">' + IC('key') + '<span>' + esc(mi.nameEn) + ' · ' + fmtLen(it.minutes) + ' · ' + (isComp(mi.code, it.minutes) ? 'Complimentary' : money(priceOf(mi, it.minutes)) + ' THB') +
           '<small>To change the treatment, length or payment: cancel this booking (with the reason) and book again.</small></span></div>'
@@ -3432,24 +3577,25 @@ function spaForm(r, pre) {
     if (!dayLoaded(date)) { box.textContent = 'Checking the day…'; return; }
     var s = t2m(t), busy = busyOn(date, r ? [r.spaId] : []);
     var nowM = date === state.boot.today ? nowMinutes() : (date < state.boot.today ? 99999 : -1);
+    if (r && r.status === 'HELD' && holdLeft(r) && date === r.date && t === r.start) nowM = -1;   // 2.9.2: confirming a hold after its start
     var longest = Math.max.apply(null, items.map(function (it) { return it.minutes; }));
     var why = whyNot(s, longest, items.length, busy, breaksOf(), nowM);
     var canHold = serverNow() < holdEndsAt(date, t);
     holdState(canHold, t);
     box.className = 'sub ' + (why ? 'form-warn' : 'ok-line');
     box.innerHTML = why ? '✗ Not possible at ' + t + ': ' + why + '.' : '✓ Free: ' + t + '–' + m2t(s + longest) + ' for ' + items.length + ' guest' + (items.length > 1 ? 's' : '') + ' · ' + fmtDate(date) +
-      (canHold ? ' · can be held until ' + m2t(s - cfg().hold) : '');
+      (canHold && !why ? ' · can be held until ' + m2t(s + cfg().hold) : '');
   }
   /** Hold is only possible until the grace period starts (10 min before). */
   function holdState(ok, t) {
     var b = q('#sfHold'); if (!b) return;
     b.disabled = !ok;
-    b.setAttribute('data-tip', ok ? HOLD_TIP() : 'Less than ' + cfg().hold + ' minutes before ' + t + ': this time cannot be held. Choose the treatment and book it now.');
+    b.setAttribute('data-tip', ok ? HOLD_TIP() : t + ' started more than ' + cfg().hold + ' minutes ago: this time cannot be held. Choose the treatment and book it now.');
   }
   function collect(hold) {
     return { spaId: r && r.spaId, date: date, start: normTime(q('#sfStart').value.trim()), guestName: q('#sfName').value, roomNo: q('#sfRoom').value, phone: q('#sfPhone').value,
       payment: payment, promoId: promo.value, note: q('#sfNote').value, hold: hold,
-      items: items.map(function (it) { return { menuCode: it.menuCode, isChild: it.isChild, minutes: it.minutes, voucherNo: vnorm(it.voucherNo) }; }) };
+      items: items.map(function (it) { return { menuCode: it.menuCode, isChild: it.isChild, minutes: it.minutes, voucherNo: vnorm(it.voucherNo, it.menuCode && isComp(it.menuCode, it.minutes) ? 'FOC' : payment) }; }) };
   }
   function save(hold, btn) {
     var p = collect(hold);
@@ -3459,7 +3605,7 @@ function spaForm(r, pre) {
     act(function () { return api('saveSpaBooking', p); }, btn, hold ? 'Holding...' : 'Saving...').then(function (res) {
       m.close();
       var missing = !hold && p.items.some(function (it) { return !String(it.voucherNo || '').trim(); });
-      toast(hold ? 'Time held until ' + m2t(t2m(p.start) - cfg().hold) + ' (' + cfg().hold + ' minutes before). When the guest comes back, open it and press Confirm booking.' : (r ? 'Booking saved.' : 'Booked ' + p.items.length + ' treatment' + (p.items.length > 1 ? 's' : '') + ' at ' + p.start + '.') + (missing ? ' Add the voucher / POS bill no. once the bill is posted.' : ''));
+      toast(hold ? 'Time held until ' + m2t(t2m(p.start) + cfg().hold) + ' (' + cfg().hold + ' minutes after the start). When the guest comes, open it and press Confirm booking.' : (r ? 'Booking saved.' : 'Booked ' + p.items.length + ' treatment' + (p.items.length > 1 ? 's' : '') + ' at ' + p.start + '.') + (missing ? ' Add the voucher / POS bill no. once the bill is posted.' : ''));
       setMissing(res.missingToday);
       SP.date = date; afterChange(res.rows, date);
     }).catch(function (e) { q('#sfErr').textContent = e.message; });
@@ -3600,7 +3746,7 @@ function drawComBody() {
   var row = function (r, tick) {
     return '<tr data-id="' + esc(r.spaId) + '" class="' + (AC.sel[r.spaId] ? 'sel' : '') + '">' + (tick ? '<td><input type="checkbox" data-s="1"' + (AC.sel[r.spaId] ? ' checked' : '') + ' aria-label="Tick ' + esc(r.voucherNo) + '"></td>' : '') +
       '<td class="mono">' + ddmmyy(r.date) + '</td><td>' + (r.voucherNo ? '<b>' + esc(r.voucherNo) + '</b>' : '<span class="th" data-tip="Type the bill no. from the voucher copy above and press Enter to attach it">no number</span>') + '</td>' +
-      '<td>' + esc(r.roomNo) + '</td><td>' + esc(r.serviceEn) + '</td><td>' + r.minutes + ' min</td><td>' + payBadge(r.payment) + '</td><td>' + pick(r) + '</td>' +
+      '<td>' + esc(r.roomNo) + '</td><td>' + esc(r.serviceEn) + (r.correctedAt ? ' <span class="pill tag fixed" data-tip="' + esc('Corrected by ' + r.correctedBy + ': ' + r.correctReason) + '">Corrected</span>' : '') + '</td><td>' + r.minutes + ' min</td><td>' + payBadge(r.payment) + '</td><td>' + pick(r) + '</td>' +
       '<td class="mono">' + money2(r.calc.base) + '</td>' +
       '<td><label class="switch-wrap" style="height:auto"><span class="switch"><input type="checkbox" data-c="1"' + (r.commissionOn ? ' checked' : '') + '><i></i></span><span class="mono">' + (r.commissionOn ? money2(r.calc.commission) + (r.calc.fixed ? ' (' + esc(r.calc.promoName || 'promo') + ')' : '') : '–') + '</span></label></td></tr>';
   };
@@ -3664,14 +3810,16 @@ function drawComBody() {
   vq.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    var v = vnorm(this.value).toLowerCase(); if (!v) return;
-    var hits = todo.filter(function (r) { return String(r.voucherNo).toLowerCase() === v; });
+    var raw = this.value.trim(), v = vnorm(raw).toLowerCase(); if (!v) return;
+    var num = /^\d{1,5}$/.test(raw) ? +raw : null;   // 2.9.2: only digits = FOROOM or ABB with that number
+    var same = function (r) { var x = String(r.voucherNo).toLowerCase(); return num !== null ? /^(foroom|abb)-\d+-sp$/.test(x) && +x.split('-')[1] === num : x === v; };
+    var hits = todo.filter(same);
     if (!hits.length) hits = todo.filter(function (r) { return String(r.voucherNo).toLowerCase().indexOf(v) >= 0; });
-    var done = marked.filter(function (r) { return String(r.voucherNo).toLowerCase() === v; })[0];
+    var done = marked.filter(same)[0];
     if (hits.length === 1) { AC.sel[hits[0].spaId] = 1; this.value = ''; syncSel(); toast('Ticked ' + hits[0].voucherNo + '.'); }
     else if (hits.length) toast(hits.length + ' bills match: type more of the number.', true);
     else if (done) toast(done.voucherNo + ' is already marked for ' + (done.masseuseName || '') + ' (see Marked below).', true);
-    else attachVoucher(vnorm(this.value));
+    else attachVoucher(raw);
   });
   var rc = $('rcGo');
   if (rc) {
@@ -3910,6 +4058,7 @@ function drawPmsTab() {
 
 /** A bill no. from a voucher copy is not on any booking: attach it to a booking of this period that has no number yet. */
 function attachVoucher(v) {
+  v = /^\d{1,5}$/.test(v) ? v : vnorm(v);   // digits: the booking's payment decides FOROOM / ABB
   var open = AC.com.rows.filter(function (r) { return !r.voucherNo; });
   if (!open.length) return toast('No bill ' + v + ' in this period, and every booking already has a number.', true);
   var m = openModal('<h3>Bill ' + esc(v.toUpperCase()) + ' is not on any booking</h3><p class="sub">These bookings in this period have no voucher number yet. Pick the one this voucher belongs to.</p>' +
