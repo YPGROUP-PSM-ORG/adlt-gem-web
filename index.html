@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.9.2 · built 2026-12-01 10:42 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.9.3 · built 2026-12-01 10:53 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.9.2";
+  --styles-build:"2.9.3";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -1021,7 +1021,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.9.2';
+var UI_VER = '2.9.3';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1651,6 +1651,35 @@ function rememberView() {
   if (state.view === 'spa' && typeof SP !== 'undefined' && SP) { o.date = SP.date; o.mode = SP.mode; o.today = state.boot && state.boot.today; }
   store.set('adlt_view', JSON.stringify(o));
 }
+/* 2.9.3: keep the GitHub page / installed app up to date by itself. Every 30 minutes (and when the app comes back
+   to the screen after 30 minutes) it reads the version of the published page. If it is newer, the page reloads at a
+   quiet moment: no window, menu, date picker, typing or saving in progress. The person lands back where they were.
+   The Apps Script page (backup link) is built fresh on every open, so it is not checked. */
+var UPD = { every: 30 * 60000, at: Date.now(), ver: null };
+function verNewer(a, b) {
+  var x = String(a).split('.'), y = String(b).split('.');
+  for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; }
+  return false;
+}
+function checkUpdate() {
+  if (GS && GS.run || !window.fetch || !/^https?:/.test(location.protocol)) return;
+  UPD.at = Date.now();
+  fetch(location.pathname, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var m = String(t).match(/<!-- ADLT GEM ([\d.]+) ·/);
+    if (m && verNewer(m[1], UI_VER)) { UPD.ver = m[1]; updateWhenQuiet(); }
+  }).catch(function () {});
+}
+function updateWhenQuiet() {
+  if (!UPD.ver || document.hidden) return;
+  var a = document.activeElement, typing = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.value;
+  if (modalStack.length || document.querySelector('.menu') || typing || pending > 0) return;   // try again in a minute
+  if (store.get('adlt_upd') === UPD.ver) return;   // already reloaded once for this version (the new page is still on its way)
+  store.set('adlt_upd', UPD.ver);
+  toast('Updating GEM to v' + UPD.ver + '…');
+  setTimeout(function () { location.reload(); }, 1500);
+}
+setInterval(function () { if (Date.now() - UPD.at >= UPD.every) checkUpdate(); else updateWhenQuiet(); }, 60000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - UPD.at >= UPD.every) checkUpdate(); });
 function savedView() { try { return JSON.parse(store.get('adlt_view') || 'null'); } catch (e) { return null; } }
 
 /* Top navigation pills (like the Meeting Room system) */
