@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.9.4 · built 2026-12-04 08:20 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.10.0 · built 2026-12-04 08:54 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.9.4";
+  --styles-build:"2.10.0";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -823,6 +823,47 @@ ul.plain{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
 .spa-tools .date-btn{width:auto;min-width:190px;height:42px;border-radius:999px}
 .icon-btn.is-spin svg{animation:spin .8s linear infinite}
 .cf-price{margin-top:6px;font-size:14px;color:var(--muted)}.cf-price b{color:var(--ink,inherit)}
+/* ===== 2.10 Scooter rental: white tiles; colour only when something needs attention ===== */
+.sc-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.sc-main{padding:18px}
+.sc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sc-tile{text-align:left;border-radius:16px;padding:12px 14px;min-height:112px;border:1px solid var(--glass-edge);background:var(--surface-2);cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;color:var(--text);transition:transform .15s,box-shadow .15s;min-width:0}
+.sc-tile:hover{transform:translateY(-2px);box-shadow:0 14px 24px -18px rgba(52,76,110,.5)}
+.sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.sc-no{font-size:24px;font-weight:700;line-height:1.2}
+.sc-size{font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.sc-st{font-weight:700;font-size:14px;line-height:1.35;margin-top:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-sub{font-size:12.5px;color:var(--muted);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.7em}
+.sc-tile.k-FREE .sc-st{color:#2E7D63}
+.sc-tile.k-OUT{background:#E6EFFB;border-color:#CADCF3}.sc-tile.k-OUT .sc-st{color:#2F5A96}
+.sc-tile.k-LATE{background:#FBE5E1;border-color:#F0BDB6}.sc-tile.k-LATE .sc-st,.sc-tile.k-LATE .sc-sub{color:#A63A2B}
+.sc-tile.k-RES{background:#FBF4D6;border-color:#EEDB93}.sc-tile.k-RES .sc-st{color:#7A6200}
+.sc-tile.k-OFF{background:transparent;border-style:dashed;opacity:.72}.sc-tile.k-OFF .sc-st{color:var(--muted)}
+html[data-dark="1"] .sc-tile.k-OUT{background:rgba(111,143,208,.18)}html[data-dark="1"] .sc-tile.k-LATE{background:rgba(208,83,63,.2)}html[data-dark="1"] .sc-tile.k-RES{background:rgba(217,174,44,.18)}
+html[data-dark="1"] .sc-tile.k-OUT .sc-st{color:#9DBBEA}html[data-dark="1"] .sc-tile.k-LATE .sc-st,html[data-dark="1"] .sc-tile.k-LATE .sc-sub{color:#F0A397}html[data-dark="1"] .sc-tile.k-RES .sc-st{color:#F1D27A}html[data-dark="1"] .sc-tile.k-FREE .sc-st{color:#7CCBAE}
+.sc-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:14px 2px 0}.sc-legend span{display:inline-flex;align-items:center;gap:6px}
+.sc-legend .dot.sc-free{background:#3E9D7B}.sc-legend .dot.sc-out{background:#6F8FD0}.sc-legend .dot.sc-late{background:#D0533F}.sc-legend .dot.sc-res{background:#D9AE2C}.sc-legend .dot.sc-off{background:transparent;border:1.5px dashed var(--muted)}
+.sc-lists{margin-top:14px}.sc-res{display:flex;flex-direction:column}
+.sc-rrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:10px}
+.sc-rrow:first-child{border-top:0}.sc-rrow:hover{background:var(--surface-2)}.sc-rrow .w{font-weight:700}.sc-rrow small{display:block;color:var(--muted);font-size:12.5px}
+.sc-rrow.rel{opacity:.6}.sc-rrow .go{color:var(--faint)}.sc-rrow .go svg{width:18px;height:18px}
+.sc-alert-late{background:#FBE5E1;color:#A63A2B}html[data-dark="1"] .sc-alert-late{background:rgba(208,83,63,.22);color:#F0A397}
+.sc-price{margin:10px 2px 0;font-size:14px;color:var(--muted);line-height:1.5}.sc-price b{color:var(--text)}
+.sc-agree{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.sc-bill .kv{margin:0 0 10px}.sc-total{font-size:20px}.sc-best{display:block;color:#2E7D63;font-weight:600;font-size:12.5px}
+.kv b small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.sf-pair.tight{grid-template-columns:minmax(0,1fr) 96px;gap:0 8px;align-items:center}
+.sc-hf{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}.sc-hf .field{min-width:170px}
+.sc-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:1199px){ .sc-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:899px){ .sc-tools{justify-content:flex-start;width:100%} .sc-sum{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:719px){
+  .sc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sc-tile{min-height:100px;padding:10px}.sc-no{font-size:20px}.sc-size{padding:0 6px}
+  .sc-st{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}.sc-sub{font-size:12px}
+  .sc-tools #scReserve,.sc-tools #scRent{display:none}.sc-tools{width:auto;margin-left:auto}.sc-tools .seg button{padding:0 10px}
+  .sc-rrow{grid-template-columns:minmax(0,1fr) auto}.sc-rrow .w{grid-column:1/-1}.sc-lists{margin-bottom:84px}
+  .sc-head{flex-wrap:wrap}
+}
 /* 2.9.4 sign-in: names used on this device */
 .name-chips{margin:-4px 0 12px}.name-chip{display:inline-flex;align-items:center;padding:0;gap:0;overflow:hidden}
 .name-chip button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;height:100%}
@@ -1027,7 +1068,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.9.4';
+var UI_VER = '2.10.0';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1058,6 +1099,7 @@ var IC = (function () {
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
     seat: '<path d="M6 4v9h12M6 13v7M18 13v7M9 9h8v4"/>', crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>', home: '<path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/>',
     refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+    scooter: '<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h6.5l2-6h-4l-2 4"/><path d="M15 5h2.5l1 6"/><path d="M5 12h5"/>',
     dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', zones: '<path d="M3 4h18v16H3zM12 4v16M3 12h9"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>', gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.5-3-5-4-5.5-1.5S9 8 12 8zM12 8c1.5-3 5-4 5.5-1.5S15 8 12 8z"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'
   };
@@ -1100,7 +1142,11 @@ var ERR = {
   E_LOGIN_REQUIRED: 'Your session has ended. Please sign in again.', E_NOT_ALLOWED: "You don't have access to that.",
   E_BUSY: 'Someone else is saving right now. Try again in a moment.', E_SETUP_CODE: 'That setup code is not right.',
   E_SETUP_DONE: 'An admin already exists. Reload the page and sign in.', E_NAME: 'Please enter a name.',
-  E_NAME_TAKEN: 'Another user already has that name.', E_LAST_ADMIN: 'This is the last active admin. Make someone else an admin first.',
+  E_NAME_TAKEN: 'Another user already has that name.',
+  E_SCO_NO: 'Choose a scooter.', E_SCO_PAY: 'Choose how the guest pays: Room or Cash.', E_SCO_AGREE: 'Tick "Rental agreement signed" once the guest has signed the paper form.',
+  E_SCO_TIME: 'Check the date and time.', E_SCO_PAST: 'That time has already passed. Use Rent scooter for a guest who takes it now.', E_SCO_FUTURE: 'The return time is in the future.',
+  E_SCO_RATE: 'Check the rates: every price must be a number above 0.', E_SCO_HOLD: 'Keep a reservation 0 to 240 minutes.', E_SCO_TAKEN: 'That scooter number already exists.',
+  E_SCO_SIZE: 'Choose 125 or 160 cc.', E_SCO_INUSE: 'This scooter is out or reserved. Return or move that rental first.', E_SCO_PROMO_AMT: 'Check the promotion: THB above 0, or 1 to 100 %.', E_LAST_ADMIN: 'This is the last active admin. Make someone else an admin first.',
   E_GUEST_NAME: "Enter the guest's name.", E_GUESTS: 'A table can have up to 60 guests (children up to 40).', E_ADULTS: 'Add at least 1 adult.', E_TABLE: 'Choose a table.',
   E_SITTING_CLOSED: 'This event is closed for bookings. A manager can reopen it in Gala events.',
   E_RES_CLOSED: 'This booking is finished or cancelled, so it can no longer be changed.',
@@ -1113,7 +1159,7 @@ var ERR = {
   E_SPA_NAMES: 'Enter both the English and the Thai name.', E_SPA_LENGTH: 'Choose one of the lengths sold (e.g. 30, 60, 90, 120 minutes). 15 minutes is only for the complimentary treatments.', E_SPA_VOIDNO: 'Enter the POS void (cancellation voucher) number.', E_SPA_COMP: 'Write it like GT,RT:15:50 (codes : minutes : commission).', E_SPA_POSTOTAL: 'Type the POS / PMS total for this period.', E_PMS_EMPTY: 'No bills found in this file. Use the PMS spa report (outlet reservation) as Excel or CSV.', E_SPA_CODE_TAKEN: 'That code is already used.'
 };
 /* These errors carry a specific sentence from the server (which table, how many seats). */
-var SERVER_MSG = /^E_(SPA_REBOOK|SPA_HOLD_LATE|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
+var SERVER_MSG = /^E_(SCO_BUSY|SCO_OFF|SCO_PROMO|SPA_REBOOK|SPA_HOLD_LATE|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
 var pending = 0, progTimer = null;
 function progress(d) {
   pending = Math.max(0, pending + d);
@@ -1723,10 +1769,12 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 function savedView() { try { return JSON.parse(store.get('adlt_view') || 'null'); } catch (e) { return null; } }
 
 /* Top navigation pills (like the Meeting Room system) */
-var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION'], ['admin', 'Admin', 'MANAGER', '']];
+var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['scooter', 'Scooters', 'VIEWER', 'SCOOTER'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION'], ['admin', 'Admin', 'MANAGER', '']];
 function drawNav() {
   $('nav').innerHTML = NAV.filter(function (n) { return can(n[2]) && (!n[3] || n[3].split('|').some(hasMod)); }).map(function (n) {
     var miss = n[0] === 'spa' && state.boot && state.boot.spa && can('STAFF') ? state.boot.spa.missingToday || 0 : 0;
+    if (n[0] === 'scooter' && state.scoOverdue && can('STAFF')) return '<button type="button" data-v="scooter" class="' + (state.view === 'scooter' ? 'on' : '') + '">' + n[1] +
+      '<span class="nbadge" data-tip="' + state.scoOverdue + ' scooter' + (state.scoOverdue > 1 ? 's' : '') + ' overdue">' + state.scoOverdue + '</span></button>';
     return '<button type="button" data-v="' + n[0] + '" class="' + (state.view === n[0] ? 'on' : '') + '">' + n[1] +
       (miss ? '<span class="nbadge" data-tip="' + miss + ' booking' + (miss > 1 ? 's' : '') + ' without a voucher / POS bill number (yesterday, today and upcoming)">' + miss + '</span>' : '') + '</button>';
   }).join('');
@@ -1808,9 +1856,11 @@ VIEWS.home = function (v) {
       book: can('STAFF') ? { label: 'Book spa', run: function () { go('spa', { date: state.boot.today, mode: 'day' }); spaForm(null, { date: state.boot.today }); } } : null } : null,
     hasMod('GALA') ? { key: 'gala', icon: 'gala', name: 'Gala dinners', th: 'งานกาลาดินเนอร์', sub: galas.length ? galas.map(function (g) {
       return shortGala(g.name) + ' ' + g.booked + '/' + g.tables + ' tables'; }).join(' · ') : 'No gala scheduled', go: function () { go('gala'); } } : null,
+    hasMod('SCOOTER') ? { key: 'scooter', icon: 'scooter', name: 'Scooter rental', th: 'เช่ารถจักรยานยนต์', sub: '15 scooters · 125 and 160 cc', go: function () { go('scooter'); },
+      book: can('STAFF') ? { label: 'Rent scooter', run: function () { go('scooter'); var w = function () { if (SC && SC.board) scRentForm({}); else setTimeout(w, 150); }; w(); } } : null } : null,
     hasMod('COMMISSION') ? { key: 'acc', icon: 'coin', name: 'Accounting', th: 'บัญชี', sub: 'Spa commission every 15 days, later outsource payments', go: function () { go('accounting'); } } : null
   ].filter(Boolean);
-  var soon = [['Outsource activities', 'Phase 3'], ['Transportation', 'Phase 4'], ['Scooter rental', 'later']];
+  var soon = [['Outsource activities', 'Phase 3'], ['Transportation', 'Phase 4']].concat(hasMod('SCOOTER') ? [] : [['Scooter rental', 'ask an admin']]);
   var qd = quoteOfDay();
   v.innerHTML = '<div class="page"><div class="hero">' +
     '<p class="greet"><b>' + greeting() + ', ' + esc(state.user.userName) + '</b><span class="dot-sep">·</span><span data-tip="' + esc(qd[1]) + '">' + esc(qd[0]) + '</span></p>' +
@@ -1866,9 +1916,9 @@ function refreshStats() {
 }
 
 /* ================= Admin (Bookings · Galas · People) ================= */
-var SERVICES = [['', 'All services'], ['RESTAURANT', 'Gala dinners'], ['SPA', 'Spa'], ['ACTIVITY', 'Outsource activities'], ['TRANSPORT', 'Transportation']];
+var SERVICES = [['', 'All services'], ['RESTAURANT', 'Gala dinners'], ['SPA', 'Spa'], ['ACTIVITY', 'Outsource activities'], ['TRANSPORT', 'Transportation'], ['SCOOTER', 'Scooter rental']];
 VIEWS.admin = function (v, opts) {
-  var tabs = [['bookings', 'Bookings', 'MANAGER', ''], ['galas', 'Galas', 'MANAGER', 'GALA'], ['spa', 'Spa settings', 'MANAGER', 'SPA'], ['people', 'People', 'ADMIN', '']].filter(function (t) { return can(t[2]) && (!t[3] || hasMod(t[3])); });
+  var tabs = [['bookings', 'Bookings', 'MANAGER', ''], ['galas', 'Galas', 'MANAGER', 'GALA'], ['spa', 'Spa settings', 'MANAGER', 'SPA'], ['scooter', 'Scooter settings', 'MANAGER', 'SCOOTER'], ['people', 'People', 'ADMIN', '']].filter(function (t) { return can(t[2]) && (!t[3] || hasMod(t[3])); });
   var tab = opts.tab && tabs.some(function (t) { return t[0] === opts.tab; }) ? opts.tab : (state.adminTab || 'bookings');
   if (!tabs.some(function (t) { return t[0] === tab; })) tab = 'bookings';
   state.adminTab = tab;
@@ -2918,13 +2968,35 @@ function homeQuiet(age) {
 }
 /* ---------- 2.9.2 Home "To do": only what needs doing; refreshed with the spa page timer ---------- */
 var HOME_AT = 0;
+/* Home "To do": Spa and Scooter lines together; nothing to do = "All done for now". */
 function homeTodo() {
   var box = $('homeTodo'); if (!box) return;
-  if (!hasMod('SPA') || !can('STAFF')) { box.hidden = true; return; }
-  var T = state.boot.today, Y = addDays(T, -1);
+  var spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function';
+  if (!spaOn && !scoOn) { box.hidden = true; return; }
+  var T = state.boot.today;
   HOME_AT = Date.now();
-  return apiQuiet('getSpaRange', Y, T).then(function (r) {
+  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : []]).then(function (parts) {
     var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
+    var rows = parts[0].concat(parts[1]);
+    drawNav();
+    box2.classList.toggle('done', !rows.length);
+    box2.innerHTML = rows.length ? rows.join('') : '<div class="todo-row"><span class="ti">' + IC('check') + '</span><span class="tx">All done for now</span></div>';
+    box2.hidden = false;
+    box2.onclick = function (e) {
+      var b = e.target.closest('[data-do]'); if (!b) return;
+      var d = b.dataset.do;
+      if (/^sco-/.test(d)) return scoTodoClick(d, b.dataset.id);
+      go('spa', { date: T, mode: 'day' });
+      if (d === 'fill') quickFill();
+      else if (d === 'void') voidList();
+      else if (d === 'hold') { var id = b.dataset.id; ensureDay(T).then(function () { if (findRow(id)) spaDetails(id); }); }
+    };
+  });
+}
+/** Spa lines for Home's To do strip (vouchers missing, holds running, void numbers). */
+function spaTodoRows() {
+  var T = state.boot.today, Y = addDays(T, -1);
+  return apiQuiet('getSpaRange', Y, T).then(function (r) {
     var nowM = nowMinutes();
     var miss = typeof r.missing === 'number' ? r.missing : r.rows.filter(noVoucher).length;   // 2.9.4: includes upcoming bookings
     var holds = r.rows.filter(function (x) { return x.date === T && x.status === 'HELD' && holdLeft(x) > 0; }).sort(function (a, b) { return t2m(a.start) - t2m(b.start); });
@@ -2939,23 +3011,13 @@ function homeTodo() {
     });
     if (holds.length > 3) rows.push('<div class="todo-row"><span class="ti">' + IC('clock') + '</span><span class="tx">' + (holds.length - 3) + ' more held today</span><button type="button" class="btn sm" data-do="spa">Open Spa</button></div>');
     if (voids) rows.push('<div class="todo-row"><span class="ti">' + IC('bell') + '</span><span class="tx"><b>' + voids + ' cancelled booking' + (voids > 1 ? 's need' : ' needs') + ' the POS void number</b></span><button type="button" class="btn sm" data-do="void">Enter numbers</button></div>');
-    box2.classList.toggle('done', !rows.length);
-    box2.innerHTML = rows.length ? rows.join('') : '<div class="todo-row"><span class="ti">' + IC('check') + '</span><span class="tx">All done for now</span></div>';
-    box2.hidden = false;
     // the Spa card shows today's numbers (neutral, no colour)
     var today = r.rows.filter(function (x) { return x.date === T && occupies(x); }).sort(function (a, b) { return t2m(a.start) - t2m(b.start); });
     var next = today.filter(function (x) { return t2m(x.start) >= nowM; })[0];
     var sub = document.querySelector('.grid-cards .card[data-k="spa"] .sub');
     if (sub) sub.textContent = today.length ? 'Today: ' + today.length + ' treatment' + (today.length > 1 ? 's' : '') + (next ? ' · next ' + next.start : '') : 'Today: no bookings yet';
-    box2.onclick = function (e) {
-      var b = e.target.closest('[data-do]'); if (!b) return;
-      var d = b.dataset.do;
-      go('spa', { date: T, mode: 'day' });
-      if (d === 'fill') quickFill();
-      else if (d === 'void') voidList();
-      else if (d === 'hold') { var id = b.dataset.id; ensureDay(T).then(function () { if (findRow(id)) spaDetails(id); }); }
-    };
-  }).catch(function () {});
+    return rows;
+  }).catch(function () { return []; });
 }
 
 
@@ -4184,6 +4246,587 @@ function printCommission(d) {
     '</tbody></table>' + bills('บิลรอบก่อน มานวดรอบนี้ (booked earlier, done now)', d.earlier) + bills('บิลรอบนี้ ลูกค้ายังไม่มานวด (booked now, later date)', d.later) +
     '<p class="signs">Prepared by ____________________ &nbsp;&nbsp; Checked by ____________________</p>' + per + '</div>', 'daysheet');
 }
+</script>
+
+<!-- ScooterPage.html (named so it does not clash with Scooter.gs: Apps Script file names must be unique) -->
+<script>
+/* ================= Scooter rental (module SCOOTER), 2.10 =================
+ * Board: one tile per scooter (Available, Out, Overdue, Reserved, Out of service). Tap a tile to rent, return, pick up.
+ * Charges are worked out on the server when the scooter comes back; the page shows the same numbers live (scoCharge).
+ */
+var SC = null;   // { board, skew, filter, loadedAt }
+var SC_PLAN = { HOUR: 'Hourly', H12: '12 hours', DAY: '24 hours' };
+var SC_PAYS = [['CTR', 'Room', 'door', 'Charge to the room (post it in the PMS)'], ['CAS', 'Cash', 'coin', 'Cash paid at the desk']];
+
+/* CHARGE-START (same rules as scoCharge_ in Scooter.gs; test/scooter.test.js checks both) */
+function scoCharge(rates, r, best) {
+  var ms = function (s) { return Date.parse(String(s).slice(0, 16) + ':00+07:00'); };
+  var R = rates[String(r.size)] || rates['125'];
+  var m = Math.max(0, Math.round((ms(r.backAt) - ms(r.outAt)) / 60000));
+  function hourly() {
+    if (m <= 60) return { plan: 'HOUR', days: 0, price: R.hour, label: '1 hour (minimum)', lateH: 0 };
+    var extra = m - 60, h = 1 + Math.floor(extra / 60), rem = extra % 60, half = 0;
+    if (rem > 30) h++; else if (rem > 0) half = 1;
+    return { plan: 'HOUR', days: 0, price: h * R.hour + half * R.half, label: (h + (half ? '.5' : '')) + ' hours', lateH: 0 };
+  }
+  function pkg(plan, days) {
+    var cover = plan === 'H12' ? 720 : days * 1440, base = plan === 'H12' ? R.h12 : days * R.h24;
+    var lh = Math.ceil(Math.max(0, m - cover) / 60);
+    return { plan: plan, days: days, price: base + lh * R.late, lateH: lh,
+      label: (plan === 'H12' ? '12 hours' : days > 1 ? days + ' × 24 hours' : '24 hours') + (lh ? ' + ' + lh + ' h late' : '') };
+  }
+  var n = Math.max(1, parseInt(r.days, 10) || 1), maxD = Math.max(n, Math.ceil(m / 1440) || 1);
+  var chosen = r.plan === 'H12' ? pkg('H12', 0) : r.plan === 'DAY' ? pkg('DAY', n) : hourly();
+  var opts = [chosen];
+  if (best) {
+    if (r.plan === 'HOUR') opts.push(pkg('H12', 0));
+    for (var d = r.plan === 'DAY' ? n + 1 : 1; d <= maxD; d++) opts.push(pkg('DAY', d));
+  }
+  var win = opts.reduce(function (a, b) { return b.price < a.price ? b : a; }, chosen);
+  win.mins = m; win.best = win !== chosen; win.chosen = chosen.price;
+  return win;
+}
+/* CHARGE-END */
+function scoDiscount(promo, price, days) {
+  if (!promo || !promo.active || (promo.minDays || 0) > (days || 0)) return 0;
+  var off = promo.type === 'PCT' ? Math.round(price * promo.amount / 100) : promo.amount;
+  return Math.max(0, Math.min(price, off));
+}
+
+/* ---------- time: text "yyyy-MM-ddTHH:mm" in Bangkok ---------- */
+function scNow() { return Date.now() + (SC && SC.skew || 0); }
+function scTxt(ms) { return new Date(ms + 7 * 3600e3).toISOString().slice(0, 16); }
+function scMs(s) { return Date.parse(String(s).slice(0, 16) + ':00+07:00'); }
+function scWhen(s) {
+  if (!s) return '–';
+  var d = String(s).slice(0, 10), t = String(s).slice(11, 16), T = scTxt(scNow()).slice(0, 10);
+  return (d === T ? 'Today' : d === addDays(T, 1) ? 'Tomorrow' : d === addDays(T, -1) ? 'Yesterday' : fmtDate(d).replace(/ \d{4}$/, '')) + ' ' + t;
+}
+function scDur(mins) { mins = Math.max(0, Math.round(mins)); var h = Math.floor(mins / 60), m = mins % 60; return (h ? h + ' h' : '') + (h && m ? ' ' : '') + (m || !h ? m + ' min' : ''); }
+function scDue(plan, days, outAt, expected) {
+  if (plan === 'H12') return scTxt(scMs(outAt) + 720 * 60000);
+  if (plan === 'DAY') return scTxt(scMs(outAt) + Math.max(1, days) * 1440 * 60000);
+  return expected || scTxt(scMs(outAt) + 60 * 60000);
+}
+function scCfg() { return SC.board.settings; }
+function scPromo(id) { return (SC.board.promos || []).filter(function (p) { return p.promoId === id; })[0]; }
+function scScooter(no) { return SC.board.scooters.filter(function (s) { return s.no === String(no); })[0]; }
+function scReleased(r) { return r.status === 'RESERVED' && scNow() > scMs(r.outAt) + scCfg().hold * 60000; }
+function scOverdue(r) { return r.status === 'OUT' && scNow() > scMs(r.dueAt); }
+function scWho(r) { return r.roomNo ? 'Room ' + r.roomNo : (r.guestName || '–'); }
+function scPlanTxt(r) { return r.plan === 'DAY' ? (r.days > 1 ? r.days + ' × 24 h' : '24 h') : r.plan === 'H12' ? '12 h' : 'hourly'; }
+function scToPost(r) { return r.status === 'RETURNED' ? r.total - (r.posted ? r.postedAmount : 0) : 0; }
+
+/** What a tile shows. */
+function scTile(s) {
+  var live = SC.board.live, now = scNow();
+  if (s.status === 'OFF') return { k: 'OFF' };
+  var out = live.filter(function (r) { return r.status === 'OUT' && r.scooterNo === s.no; })[0];
+  if (out) return { k: scOverdue(out) ? 'LATE' : 'OUT', r: out };
+  var res = live.filter(function (r) { return r.status === 'RESERVED' && r.scooterNo === s.no && !scReleased(r); }).sort(function (a, b) { return a.outAt < b.outAt ? -1 : 1; });
+  if (res[0] && scMs(res[0].outAt) - now < 60 * 60000) return { k: 'RES', r: res[0] };
+  return { k: 'FREE', next: res[0] };
+}
+
+/* ---------- data ---------- */
+function scLoad(quiet) {
+  var done = quiet || !$('scGrid') ? function () {} : secLoad($('scGrid'), 'load', 'Loading scooters');
+  if (SC) SC.loadedAt = Date.now();
+  return (quiet ? apiQuiet : api)('getScooterBoard').then(function (b) {
+    SC.board = b; SC.skew = scMs(b.now) - Date.now(); SC.loadedAt = Date.now();
+    state.scoOverdue = b.live.filter(scOverdue).length; drawNav();
+    if (state.view === 'scooter') scDraw();
+    return b;
+  }).catch(function (e) { if (!e.handled && !quiet) toast(e.message, true); }).then(function (b) { done(); return b; });
+}
+function scAfter(msg) { if (msg) toast(msg); return scLoad(true); }
+
+VIEWS.scooter = function (v) {
+  if (!hasMod('SCOOTER')) return go('home');
+  SC = SC || { filter: '' };
+  v.innerHTML = '<div class="page"><div class="spa-head sc-head"><div class="spa-title"><h1>Scooters <span class="th">เช่ารถจักรยานยนต์</span></h1><p id="scSub"></p></div>' +
+    '<div class="sc-tools"><div class="seg" id="scFilter"><button type="button" data-f="">All</button><button type="button" data-f="125">125 cc</button><button type="button" data-f="160">160 cc</button></div>' +
+    '<button class="icon-btn" id="scReload" aria-label="Refresh" data-tip="Refresh (also by itself every 30 seconds)">' + IC('refresh') + '</button>' +
+    (can('STAFF') ? '<button class="btn sm" id="scReserve">' + IC('cal') + 'Reserve</button><button class="btn sm primary" id="scRent">' + IC('plus') + 'Rent scooter</button>' : '') +
+    '<button class="icon-btn" id="scMore" aria-haspopup="menu" aria-label="More" data-tip="History and report">' + IC('dots') + '</button></div></div>' +
+    '<div id="scRemind"></div><section class="glass main sc-main"><div class="sc-grid" id="scGrid"></div>' +
+    '<p class="sc-legend"><span><i class="dot sc-free"></i>Available</span><span><i class="dot sc-out"></i>Out</span><span><i class="dot sc-late"></i>Overdue</span><span><i class="dot sc-res"></i>Reserved</span><span><i class="dot sc-off"></i>Out of service</span></p></section>' +
+    '<section class="glass panel sc-lists" id="scLists"></section>' +
+    (can('STAFF') ? '<div class="phone-bar"><button type="button" class="btn" id="pbReserve">' + IC('cal') + 'Reserve</button><button type="button" class="btn primary" id="pbRent">' + IC('plus') + 'Rent scooter</button></div>' : '') + '</div>';
+  $('scFilter').onclick = function (e) { var b = e.target.closest('button'); if (b) { SC.filter = b.dataset.f; scDraw(); } };
+  $('scReload').onclick = function () { var b = this; b.classList.add('is-spin'); scLoad(true).then(function () { b.classList.remove('is-spin'); toast('Scooters are up to date.'); }); };
+  if ($('scRent')) { $('scRent').onclick = $('pbRent').onclick = function () { scRentForm({}); }; $('scReserve').onclick = $('pbReserve').onclick = function () { scRentForm({ reserve: true }); }; }
+  $('scMore').onclick = function () { menu(this, [{ icon: 'list', label: 'History and report', run: scHistory }].concat(can('MANAGER') ? [{ icon: 'key', label: 'Scooter settings (rates, promotions)', run: function () { go('admin', { tab: 'scooter' }); } }] : [])); };
+  if (SC.board) scDraw();
+  scLoad(!!SC.board);
+};
+
+function scDraw() {
+  if (state.view !== 'scooter' || !$('scGrid') || !SC.board) return;
+  var b = SC.board, tiles = b.scooters.map(function (s) { return { s: s, t: scTile(s) }; });
+  var free = function (z) { return tiles.filter(function (x) { return x.s.size === z && x.t.k === 'FREE'; }).length; };
+  var out = tiles.filter(function (x) { return x.t.k === 'OUT' || x.t.k === 'LATE'; }).length;
+  $('scSub').textContent = 'Available: ' + free('125') + ' × 125 cc, ' + free('160') + ' × 160 cc · Out: ' + out + (b.returnedToday ? ' · Back today: ' + b.returnedToday : '');
+  $('scFilter').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.f === SC.filter); });
+  // reminders: overdue, not posted
+  var late = tiles.filter(function (x) { return x.t.k === 'LATE'; }), unp = b.unposted || [];
+  $('scRemind').innerHTML = (late.length ? '<div class="alert warn-v sc-alert-late">' + IC('bell') + '<span>' + late.map(function (x) {
+      return '<b>#' + x.s.no + '</b> ' + esc(scWho(x.t.r)) + ' · due ' + esc(scWhen(x.t.r.dueAt)) + ' (' + scDur((scNow() - scMs(x.t.r.dueAt)) / 60000) + ' late)'; }).join(' · ') + '</span></div>' : '') +
+    (unp.length && can('STAFF') ? '<div class="alert warn-v">' + IC('ticket') + '<span>' + unp.length + ' returned rental' + (unp.length > 1 ? 's are' : ' is') + ' not posted in the PMS / cash not ticked yet.</span><button type="button" class="btn sm primary" id="scUnp">Show</button></div>' : '');
+  if ($('scUnp')) $('scUnp').onclick = scUnposted;
+  $('scGrid').innerHTML = tiles.filter(function (x) { return !SC.filter || x.s.size === SC.filter; }).map(function (x) {
+    var s = x.s, t = x.t, r = t.r, st = '', sub = '';
+    if (t.k === 'OFF') { st = 'Out of service'; sub = s.offReason || ''; }
+    else if (t.k === 'OUT' || t.k === 'LATE') {
+      st = scWho(r); var so = (scNow() - scMs(r.outAt)) / 60000;
+      sub = t.k === 'LATE' ? 'Overdue ' + scDur((scNow() - scMs(r.dueAt)) / 60000) : 'Back ' + scWhen(r.dueAt).replace('Today ', '');
+      sub += ' · ' + scPlanTxt(r) + (r.plan === 'HOUR' ? ' · ' + scDur(so) : '');
+    } else if (t.k === 'RES') { st = 'Reserved ' + scWhen(r.outAt).replace('Today ', ''); sub = scWho(r) + ' · ' + scPlanTxt(r); }
+    else { st = 'Available'; sub = t.next ? 'Reserved ' + scWhen(t.next.outAt) : (s.plate || ''); }
+    return '<button type="button" class="sc-tile k-' + t.k + '" data-no="' + esc(s.no) + '"><span class="sc-top"><span class="sc-no">#' + esc(s.no) + '</span><span class="sc-size">' + esc(s.size) + ' cc</span></span>' +
+      '<span class="sc-st">' + esc(st) + '</span><span class="sc-sub">' + esc(sub) + '</span></button>';
+  }).join('');
+  $('scGrid').onclick = function (e) { var t = e.target.closest('.sc-tile'); if (t) scOpen(t.dataset.no); };
+  // reservations (live and released today)
+  var res = b.live.filter(function (r) { return r.status === 'RESERVED'; }).sort(function (a, c) { return a.outAt < c.outAt ? -1 : 1; });
+  $('scLists').innerHTML = '<h2 class="ph">Reservations <span class="th">' + (res.length ? res.length : 'none') + '</span></h2>' + (res.length ? '<div class="sc-res">' + res.map(function (r) {
+      var rel = scReleased(r);
+      return '<button type="button" class="sc-rrow' + (rel ? ' rel' : '') + '" data-id="' + esc(r.rentalId) + '"><span class="w">' + esc(scWhen(r.outAt)) + '</span>' +
+        '<span class="g"><b>' + esc(r.scooterNo ? '#' + r.scooterNo + ' · ' + r.size + ' cc' : 'Any ' + r.size + ' cc') + '</b> ' + esc(scWho(r)) + (r.guestName && r.roomNo ? ' · ' + esc(r.guestName) : '') +
+        '<small>' + esc(scPlanTxt(r)) + ' · ' + (r.payment === 'CAS' ? 'Cash' : 'Room') + (r.promoName ? ' · ' + esc(r.promoName) : '') + (rel ? ' · released (not picked up within ' + scCfg().hold + ' min)' : '') + '</small></span>' +
+        '<span class="go">' + IC('right') + '</span></button>';
+    }).join('') + '</div>' : '<p class="sub">Book a scooter ahead with <b>Reserve</b>. It is kept until ' + scCfg().hold + ' minutes after the booked time.</p>');
+  $('scLists').onclick = function (e) { var r = e.target.closest('[data-id]'); if (r) scResDetails(r.dataset.id); };
+}
+
+/** Tap a tile. */
+function scOpen(no) {
+  var s = scScooter(no), t = scTile(s);
+  if (t.k === 'OUT' || t.k === 'LATE') return scOutDetails(t.r);
+  if (t.k === 'RES') return scResDetails(t.r.rentalId);
+  scScooterInfo(s);
+}
+
+/* ---------- rent now / reserve / change ---------- */
+function scRentForm(o) {
+  var b = SC.board, cur = o.rental || null, reserve = cur ? cur.status === 'RESERVED' : !!o.reserve, picking = !!o.pickup;
+  var f = { no: cur ? (cur.scooterNo || '') : (o.no || ''), size: cur ? cur.size : '125', plan: cur ? cur.plan : 'HOUR', days: cur && cur.days ? cur.days : 1,
+    payment: cur ? cur.payment : 'CTR', promoId: cur ? cur.promoId : '',
+    date: cur ? cur.outAt.slice(0, 10) : scTxt(scNow()).slice(0, 10), time: cur ? cur.outAt.slice(11, 16) : '' };
+  if (reserve && !cur) { var t1 = new Date(scNow() + 60 * 60000 + 7 * 3600e3); t1.setUTCMinutes(t1.getUTCMinutes() < 30 ? 30 : 60, 0, 0); f.date = t1.toISOString().slice(0, 10); f.time = t1.toISOString().slice(11, 16); }
+  var expected0 = cur && cur.plan === 'HOUR' ? cur.dueAt.slice(11, 16) : '';
+  var title = picking ? 'Pick up the reserved scooter' : cur ? (reserve ? 'Change reservation' : 'Change or extend rental') : reserve ? 'Reserve a scooter' : 'Rent a scooter';
+  var m = openModal('<div class="sf-head"><h3>' + title + ' <span class="th">' + (reserve && !picking ? 'จองล่วงหน้า' : 'เช่ารถ') + '</span></h3><p class="sub" id="rfLine"></p></div>' +
+    '<div class="sf-cols"><div class="sf-left">' +
+      '<div class="sf-pair"><div class="field"><span>Scooter</span><div id="rfNo"></div></div>' +
+      (reserve && !picking ? '<div class="field"><span>Booked for</span><div class="sf-pair tight"><button type="button" class="dd-btn" id="rfDate"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button>' +
+        '<input class="input" id="rfTime" maxlength="5" inputmode="decimal" placeholder="09:00" value="' + esc(f.time) + '" aria-label="Time"></div></div>'
+        : '<div class="field"><span>Out</span><div class="input ro" id="rfOut"></div></div>') + '</div>' +
+      '<div class="field"><span>Rate</span><div class="seg" id="rfPlan">' + ['HOUR', 'H12', 'DAY'].map(function (p) { return '<button type="button" data-p="' + p + '">' + SC_PLAN[p] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="sf-pair"><div class="field" id="rfDaysF"><span>Days</span><div class="stepper"><button type="button" class="icon-btn" id="rfDm" aria-label="One day less">−</button><input class="input" id="rfDays" inputmode="numeric" value="' + f.days + '" aria-label="Days"><button type="button" class="icon-btn" id="rfDp" aria-label="One day more">' + IC('plus') + '</button></div></div>' +
+        '<label class="field" id="rfExpF"><span>Expected back</span><input class="input" id="rfExp" maxlength="5" inputmode="decimal" placeholder="12:00" value="' + esc(expected0) + '"></label></div>' +
+      '<div class="field"><span>Payment</span><div class="paysel" id="rfPay">' + SC_PAYS.map(function (p) { return '<button type="button" data-p="' + p[0] + '" data-tip="' + p[3] + '">' + IC(p[2]) + '<span>' + p[1] + '</span></button>'; }).join('') + '</div></div>' +
+    '</div><div class="sf-right">' +
+      '<div class="sf-pair"><label class="field"><span>Room number</span><input class="input" id="rfRoom" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="412" value="' + esc(cur ? cur.roomNo : '') + '"></label>' +
+      '<label class="field"><span>Guest’s name</span><input class="input" id="rfName" maxlength="80" placeholder="Mr Smith" value="' + esc(cur ? cur.guestName : '') + '"></label></div>' +
+      '<label class="field"><span>Phone</span><input class="input" id="rfPhone" maxlength="30" inputmode="tel" placeholder="optional" value="' + esc(cur ? cur.phone : '') + '"></label>' +
+      '<div class="field"><span>Promotion</span><div id="rfPromo"></div></div>' +
+      '<label class="field"><span>Note</span><input class="input" id="rfNote" maxlength="300" placeholder="optional" value="' + esc(cur ? cur.note : '') + '"></label>' +
+      (!cur || picking ? (reserve && !picking ? '' : '<div class="sc-agree"><label class="switch-wrap"><span class="switch"><input type="checkbox" id="rfAgree"><i></i></span>Rental agreement signed (paper form)</label>' +
+        '<button type="button" class="btn sm" disabled data-tip="Coming later: use the paper form at the desk">' + IC('list') + 'Print agreement</button></div>') : '') +
+    '</div></div><p class="sc-price" id="rfPrice"></p><p class="err" id="rfErr" role="alert"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="rfSave">' + IC('check') +
+      (picking ? 'Hand out the key' : cur ? 'Save changes' : reserve ? 'Reserve' : 'Rent out') + '</button></div>', { wide: true, cls: 'sf' });
+  var q = function (s) { return m.box.querySelector(s); };
+  // scooter list: rent now = scooters free now; reserve = any of a size or a number
+  var opts = [];
+  if (reserve && !picking) opts.push({ value: 'any125', label: 'Any 125 cc', sub: 'the desk picks one at pick-up' }, { value: 'any160', label: 'Any 160 cc', sub: 'the desk picks one at pick-up' });
+  b.scooters.slice().sort(function (x, y) { return x.size === y.size ? +x.no - +y.no : x.size < y.size ? -1 : 1; }).forEach(function (s) {
+    var t = scTile(s), busy = !reserve || picking ? (t.k === 'OUT' || t.k === 'LATE' || t.k === 'OFF') && !(cur && cur.scooterNo === s.no) : false;
+    opts.push({ value: s.no, label: '#' + s.no + ' · ' + s.size + ' cc' + (s.plate ? ' · ' + s.plate : ''), sub: t.k === 'OFF' ? 'out of service' : busy ? 'out now' : t.k === 'RES' ? 'reserved ' + scWhen(t.r.outAt) : '', disabled: busy, group: s.size + ' cc' });
+  });
+  var pick = f.no || (cur && cur.sizeOnly ? 'any' + cur.size : '');
+  if (!pick && !reserve) { var fr = b.scooters.filter(function (s) { return scTile(s).k === 'FREE'; })[0]; pick = fr ? fr.no : ''; }
+  var noCtl = dd(q('#rfNo'), { value: pick, placeholder: 'Choose a scooter', options: opts, onChange: function (v) { f.no = v; draw(); } });
+  f.no = pick;
+  var promoCtl = dd(q('#rfPromo'), { value: f.promoId, options: [{ value: '', label: 'None' }], onChange: function (v) { f.promoId = v; draw(); } });
+  if (q('#rfDate')) { var showD = function () { q('#rfDate .v').textContent = fmtDate(f.date); }; showD(); q('#rfDate').onclick = function () { datePicker(this, f.date, function (d) { f.date = d; showD(); draw(); }); }; }
+  ['#rfTime', '#rfExp'].forEach(function (id) { var el = q(id); if (el) { el.addEventListener('input', draw); el.addEventListener('change', function () { this.value = normTime(this.value); draw(); }); } });
+  q('#rfPlan').onclick = function (e) { var x = e.target.closest('button'); if (x) { f.plan = x.dataset.p; draw(); } };
+  q('#rfPay').onclick = function (e) { var x = e.target.closest('button'); if (x) { f.payment = x.dataset.p; draw(); } };
+  q('#rfDm').onclick = function () { f.days = Math.max(1, f.days - 1); q('#rfDays').value = f.days; draw(); };
+  q('#rfDp').onclick = function () { f.days = Math.min(60, f.days + 1); q('#rfDays').value = f.days; draw(); };
+  q('#rfDays').addEventListener('input', function () { f.days = Math.min(60, Math.max(1, parseInt(this.value, 10) || 1)); draw(); });
+  function sizeOf() { return /^any/.test(f.no) ? f.no.slice(3) : (scScooter(f.no) || {}).size || '125'; }
+  function outAt() { return picking || !reserve ? (cur && cur.status === 'OUT' ? cur.outAt : scTxt(scNow())) : f.date + 'T' + normTime(q('#rfTime').value || '00:00'); }
+  function expected() { var t = normTime(q('#rfExp').value || ''); if (!/^\d{2}:\d{2}$/.test(t)) return ''; var o = outAt(), e = o.slice(0, 10) + 'T' + t; if (e <= o) e = addDays(o.slice(0, 10), 1) + 'T' + t; return e; }
+  function draw() {
+    var size = sizeOf(), R = scCfg().rates[size], o = outAt();
+    q('#rfPlan').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.p === f.plan); });
+    q('#rfPay').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.p === f.payment); });
+    q('#rfDaysF').hidden = f.plan !== 'DAY'; q('#rfExpF').hidden = f.plan !== 'HOUR';
+    if (q('#rfOut')) q('#rfOut').textContent = scWhen(o);
+    var promos = (SC.board.promos || []).filter(function (p) { return p.active || p.promoId === f.promoId; });
+    promoCtl.set(f.promoId, [{ value: '', label: 'None' }].concat(promos.map(function (p) {
+      var ok = f.plan === 'DAY' && f.days >= p.minDays || p.minDays === 0;
+      return { value: p.promoId, label: p.name, sub: (p.type === 'PCT' ? p.amount + ' % off' : money(p.amount) + ' THB off') + (p.minDays ? ' · from ' + p.minDays + ' days' : ''), disabled: !ok };
+    })));
+    var due = scDue(f.plan, f.days, o, expected()), line = '', price = '';
+    if (f.plan === 'HOUR') {
+      price = money(R.hour) + ' THB the first hour, then ' + money(R.half) + ' THB per extra half hour' + (scCfg().best ? ' · never more than ' + money(R.h12) + ' (12 hours)' : '') + '. Charged at return.';
+    } else {
+      var c = scoCharge(scCfg().rates, { size: size, plan: f.plan, days: f.days, outAt: o, backAt: due }, false), p = scPromo(f.promoId), disc = scoDiscount(p, c.price, f.plan === 'DAY' ? f.days : 0);
+      price = c.label + ' = <b>' + money(c.price) + ' THB</b>' + (disc ? ' · ' + esc(p.name) + ' −' + money(disc) + ' = <b>' + money(c.price - disc) + ' THB</b>' : '') +
+        ' · back by <b>' + esc(scWhen(due)) + '</b> · late: ' + money(R.late) + ' THB per started hour';
+    }
+    q('#rfPrice').innerHTML = price;
+    line = (/^any/.test(f.no) ? 'Any ' + size + ' cc' : f.no ? 'Scooter #' + f.no + ' · ' + size + ' cc' : 'Choose a scooter') + ' · ' + (reserve && !picking ? 'booked for ' + scWhen(o) : 'out ' + scWhen(o)) +
+      (f.plan === 'HOUR' && expected() ? ' · expected back ' + scWhen(expected()) : '');
+    q('#rfLine').textContent = line;
+  }
+  draw();
+  q('#rfSave').onclick = function () {
+    var err = q('#rfErr'), btn = this;
+    if (!f.no) return (err.textContent = 'Choose a scooter.');
+    if (!q('#rfRoom').value.trim() && !q('#rfName').value.trim()) return (err.textContent = 'Enter the room number or the guest’s name.');
+    if (q('#rfAgree') && !q('#rfAgree').checked) return (err.textContent = 'Tick "Rental agreement signed" once the guest has signed the paper form.');
+    if (reserve && !picking && !/^\d{2}:\d{2}$/.test(normTime(q('#rfTime').value))) return (err.textContent = 'Enter the time, e.g. 09:00.');
+    if (f.plan === 'HOUR' && q('#rfExp').value.trim() && !expected()) return (err.textContent = 'Expected back: type the time, e.g. 12:00.');
+    var any = /^any/.test(f.no);
+    var p = { rentalId: cur && !picking ? cur.rentalId : '', reserve: reserve && !picking, scooterNo: any ? '' : f.no, size: sizeOf(), plan: f.plan, days: f.days, outAt: outAt(), expectedAt: expected(),
+      guestName: q('#rfName').value, roomNo: q('#rfRoom').value, phone: q('#rfPhone').value, payment: f.payment, promoId: f.promoId, note: q('#rfNote').value, agreement: q('#rfAgree') ? q('#rfAgree').checked : false };
+    var call = picking ? function () {
+      // pick-up: save any changes to the reservation first, then hand out the key
+      var c0 = Object.assign({}, p, { rentalId: cur.rentalId, reserve: true, outAt: cur.outAt, scooterNo: cur.scooterNo || '', size: cur.size, expectedAt: '' });
+      return api('saveScooterRental', c0).then(function () { return api('startScooterRental', cur.rentalId, { scooterNo: any ? '' : f.no, agreement: p.agreement, expectedAt: p.expectedAt }); });
+    } : function () { return api('saveScooterRental', p); };
+    act(call, btn, 'Saving...').then(function (res) {
+      m.close(); var r = res.rental;
+      scAfter(picking ? 'Scooter #' + r.scooterNo + ' handed out to ' + scWho(r) + '.' : cur ? 'Saved.' : reserve ? 'Reserved ' + (r.scooterNo ? '#' + r.scooterNo : 'a ' + r.size + ' cc scooter') + ' for ' + scWhen(r.outAt) + '.' : 'Scooter #' + r.scooterNo + ' is out with ' + scWho(r) + '.');
+    }).catch(function (e) { err.textContent = e.message; });
+  };
+}
+
+/* ---------- a rental that is out ---------- */
+function scOutDetails(r) {
+  var late = scOverdue(r), so = (scNow() - scMs(r.outAt)) / 60000, staff = can('STAFF');
+  var c = scoCharge(scCfg().rates, { size: r.size, plan: r.plan, days: r.days, outAt: r.outAt, backAt: scTxt(scNow()) }, scCfg().best);
+  var m = openModal('<div class="dt-head"><div><h3>Scooter #' + esc(r.scooterNo) + ' · ' + esc(r.size) + ' cc</h3><p class="th-big">' + esc(scWho(r)) + (r.guestName && r.roomNo ? ' · ' + esc(r.guestName) : '') + '</p></div>' +
+      '<span class="pill ' + (late ? 'ns' : 'rs') + '">' + (late ? 'Overdue' : 'Out') + '</span></div>' +
+    '<div class="dt-grid"><div class="kv"><span>Out</span><b>' + esc(scWhen(r.outAt)) + ' · ' + scDur(so) + ' ago</b><span>Due back</span><b' + (late ? ' class="vmiss"' : '') + '>' + esc(scWhen(r.dueAt)) + (late ? ' · ' + scDur((scNow() - scMs(r.dueAt)) / 60000) + ' late' : '') + '</b>' +
+      '<span>Rate</span><b>' + esc(scPlanTxt(r)) + (r.promoName ? ' · ' + esc(r.promoName) : '') + '</b>' + (r.phone ? '<span>Phone</span><b>' + esc(r.phone) + '</b>' : '') + (r.note ? '<span>Note</span><b class="note">' + esc(r.note) + '</b>' : '') + '</div>' +
+    '<div class="kv"><span>If back now</span><b>' + esc(c.label) + ' = ' + money(c.price) + ' THB' + (c.best ? ' (best price)' : '') + '</b><span>Payment</span><b>' + (r.payment === 'CAS' ? 'Cash' : 'Room') +
+      (r.posted ? ' · posted ' + money(r.postedAmount) + ' THB by ' + esc(r.postedBy) : '') + '</b><span>Handed out by</span><b>' + esc(r.startedBy || r.staffUser) + '</b><span>Agreement</span><b>' + (r.agreement ? 'signed' : '–') + '</b></div></div>' +
+    '<div class="hist" id="scHist"></div><div class="foot dt-foot"><span class="party-acts">' +
+      (staff ? '<button class="btn sm primary" data-a="return">' + IC('check') + 'Return</button><button class="btn sm" data-a="edit">' + IC('edit') + 'Extend / change</button>' +
+        '<button class="btn sm" data-a="swap">' + IC('scooter') + 'Swap scooter</button>' + (!r.posted && r.plan !== 'HOUR' ? '<button class="btn sm" data-a="post" data-tip="Paid / posted in advance (e.g. several days)">' + IC('ticket') + (r.payment === 'CAS' ? 'Cash received' : 'Posted in PMS') + '</button>' : '') +
+        '<button class="btn sm danger" data-a="cancel">' + IC('x') + 'Cancel</button>' : '') +
+      '<button class="btn sm" data-a="hist">' + IC('list') + 'History</button></span><button class="btn" data-close>Close</button></div>', { wide: true });
+  m.box.querySelector('.party-acts').onclick = function (e) {
+    var b = e.target.closest('[data-a]'); if (!b) return;
+    var a = b.dataset.a;
+    if (a === 'return') { m.close(); return scReturnForm(r); }
+    if (a === 'edit') { m.close(); return scRentForm({ rental: r }); }
+    if (a === 'swap') { m.close(); return scSwap(r); }
+    if (a === 'cancel') { m.close(); return scCancel(r); }
+    if (a === 'hist') return scShowLog(r, m.box.querySelector('#scHist'), b);
+    if (a === 'post') act(function () { return api('setScooterPosted', r.rentalId, true); }, b, 'Saving...').then(function () { m.close(); scAfter('Ticked as ' + (r.payment === 'CAS' ? 'paid in cash.' : 'posted in the PMS.')); }).catch(function () {});
+  };
+}
+
+/* ---------- return: the charge, live ---------- */
+function scReturnForm(r) {
+  var f = { back: scTxt(scNow()), promoId: r.promoId, payment: r.payment };
+  var m = openModal('<div class="sf-head"><h3>Return scooter #' + esc(r.scooterNo) + ' <span class="th">คืนรถ</span></h3><p class="sub">' + esc(scWho(r)) + ' · out ' + esc(scWhen(r.outAt)) + ' · ' + esc(scPlanTxt(r)) + '</p></div>' +
+    '<div class="sf-cols"><div class="sf-left">' +
+      '<div class="field"><span>Back at</span><div class="sf-pair tight"><button type="button" class="dd-btn" id="rtDate"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button>' +
+        '<input class="input" id="rtTime" maxlength="5" inputmode="decimal" value="' + f.back.slice(11, 16) + '" aria-label="Time back"></div></div>' +
+      '<div class="field"><span>Promotion</span><div id="rtPromo"></div></div>' +
+      '<div class="field"><span>Payment</span><div class="paysel" id="rtPay">' + SC_PAYS.map(function (p) { return '<button type="button" data-p="' + p[0] + '">' + IC(p[2]) + '<span>' + p[1] + '</span></button>'; }).join('') + '</div></div>' +
+    '</div><div class="sf-right"><div class="sc-bill" id="rtBill"></div>' +
+      '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="rtPosted"><i></i></span><span id="rtPostedL"></span></label>' +
+      '<label class="field"><span>Note (fuel, damage …)</span><input class="input" id="rtNote" maxlength="300" value="' + esc(r.note || '') + '"></label>' +
+    '</div></div><p class="err" id="rtErr" role="alert"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="rtSave">' + IC('check') + 'Return scooter</button></div>', { wide: true, cls: 'sf' });
+  var q = function (s) { return m.box.querySelector(s); };
+  var promoCtl = dd(q('#rtPromo'), { value: f.promoId || '', options: [{ value: '', label: 'None' }], onChange: function (v) { f.promoId = v; draw(); } });
+  var showD = function () { q('#rtDate .v').textContent = fmtDate(f.back.slice(0, 10)); };
+  showD();
+  q('#rtDate').onclick = function () { datePicker(this, f.back.slice(0, 10), function (d) { f.back = d + f.back.slice(10); showD(); draw(); }); };
+  q('#rtTime').addEventListener('input', draw); q('#rtTime').addEventListener('change', function () { this.value = normTime(this.value); draw(); });
+  q('#rtPay').onclick = function (e) { var x = e.target.closest('button'); if (x) { f.payment = x.dataset.p; draw(); } };
+  var res;
+  function draw() {
+    var t = normTime(q('#rtTime').value); if (/^\d{2}:\d{2}$/.test(t)) f.back = f.back.slice(0, 10) + 'T' + t;
+    q('#rtPay').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.p === f.payment); });
+    var c = scoCharge(scCfg().rates, { size: r.size, plan: r.plan, days: r.days, outAt: r.outAt, backAt: f.back }, scCfg().best), days = c.plan === 'DAY' ? c.days : 0;
+    var promos = (SC.board.promos || []).filter(function (p) { return p.active || p.promoId === f.promoId; });
+    promoCtl.set(f.promoId || '', [{ value: '', label: 'None' }].concat(promos.map(function (p) {
+      return { value: p.promoId, label: p.name, sub: (p.type === 'PCT' ? p.amount + ' % off' : money(p.amount) + ' THB off') + (p.minDays ? ' · from ' + p.minDays + ' days' : ''), disabled: p.minDays > days && p.minDays !== 0 };
+    })));
+    var p = scPromo(f.promoId), disc = scoDiscount(p, c.price, days), total = c.price - disc;
+    var bad = scMs(f.back) < scMs(r.outAt);
+    res = { c: c, disc: disc, total: total, bad: bad };
+    var R = scCfg().rates[r.size];
+    q('#rtBill').innerHTML = bad ? '<p class="form-warn">The return time is before the scooter went out (' + esc(scWhen(r.outAt)) + ').</p>' :
+      '<div class="kv"><span>Out → back</span><b>' + esc(scWhen(r.outAt)) + ' → ' + esc(scWhen(f.back)) + '</b><span>Time</span><b>' + scDur(c.mins) + '</b>' +
+      '<span>Charged as</span><b>' + esc(c.label) + ' = ' + money(c.price) + ' THB' + (c.best ? '<small class="sc-best">Best price: cheaper than ' + esc(SC_PLAN[r.plan].toLowerCase()) + ' (' + money(c.chosen) + ' THB)</small>' : '') +
+        (c.lateH ? '<small>Late fee ' + c.lateH + ' × ' + money(R.late) + ' THB included</small>' : '') + '</b>' +
+      (disc ? '<span>Promotion</span><b>' + esc(p.name) + ' −' + money(disc) + ' THB</b>' : '') +
+      '<span>Total</span><b class="sc-total">' + money(total) + ' THB</b>' +
+      (r.posted ? '<span>Already posted</span><b>' + money(r.postedAmount) + ' THB · still to post: ' + money(Math.max(0, total - r.postedAmount)) + ' THB</b>' : '') + '</div>';
+    q('#rtPostedL').textContent = f.payment === 'CAS' ? 'Cash received' : (r.posted ? 'Posted the rest in the PMS' : 'Charged to the room in the PMS');
+  }
+  draw();
+  q('#rtSave').onclick = function () {
+    if (res.bad) return;
+    if (scMs(f.back) > scNow() + 5 * 60000) return (q('#rtErr').textContent = 'The return time is in the future.');
+    var p = { backAt: f.back, promoId: f.promoId || '', payment: f.payment, posted: q('#rtPosted').checked, note: q('#rtNote').value };
+    act(function () { return api('returnScooter', r.rentalId, p); }, this, 'Saving...').then(function (x) {
+      m.close(); scAfter('Scooter #' + r.scooterNo + ' is back: ' + money(x.rental.total) + ' THB' + (p.posted ? '.' : '. Post it in the PMS / take the cash, then tick it.'));
+    }).catch(function (e) { q('#rtErr').textContent = e.message; });
+  };
+}
+
+/* ---------- reservation ---------- */
+function scResDetails(id) {
+  var r = SC.board.live.filter(function (x) { return x.rentalId === id; })[0]; if (!r) return;
+  var rel = scReleased(r), staff = can('STAFF');
+  var m = openModal('<div class="dt-head"><div><h3>Reservation · ' + esc(r.scooterNo ? '#' + r.scooterNo + ' · ' + r.size + ' cc' : 'any ' + r.size + ' cc') + '</h3><p class="th-big">' + esc(scWho(r)) + (r.guestName && r.roomNo ? ' · ' + esc(r.guestName) : '') + '</p></div>' +
+      '<span class="pill ' + (rel ? 'done' : 'hold') + '">' + (rel ? 'Released' : 'Reserved') + '</span></div>' +
+    '<div class="dt-grid"><div class="kv"><span>Booked for</span><b>' + esc(scWhen(r.outAt)) + '</b><span>Kept until</span><b>' + esc(scWhen(scTxt(scMs(r.outAt) + scCfg().hold * 60000))) + (rel ? ' (released)' : '') + '</b>' +
+      '<span>Rate</span><b>' + esc(scPlanTxt(r)) + (r.promoName ? ' · ' + esc(r.promoName) : '') + '</b></div><div class="kv"><span>Payment</span><b>' + (r.payment === 'CAS' ? 'Cash' : 'Room') + '</b>' +
+      (r.phone ? '<span>Phone</span><b>' + esc(r.phone) + '</b>' : '') + '<span>Booked by</span><b>' + esc(r.staffUser) + '</b>' + (r.note ? '<span>Note</span><b class="note">' + esc(r.note) + '</b>' : '') + '</div></div>' +
+    '<div class="hist" id="scHist"></div><div class="foot dt-foot"><span class="party-acts">' +
+      (staff ? '<button class="btn sm primary" data-a="pick">' + IC('key') + 'Pick up now</button><button class="btn sm" data-a="edit">' + IC('edit') + 'Change</button><button class="btn sm danger" data-a="cancel">' + IC('x') + 'Cancel</button>' : '') +
+      '<button class="btn sm" data-a="hist">' + IC('list') + 'History</button></span><button class="btn" data-close>Close</button></div>', { wide: true });
+  m.box.querySelector('.party-acts').onclick = function (e) {
+    var b = e.target.closest('[data-a]'); if (!b) return;
+    var a = b.dataset.a;
+    if (a === 'pick') { m.close(); return scRentForm({ rental: r, pickup: true }); }
+    if (a === 'edit') { m.close(); return scRentForm({ rental: r }); }
+    if (a === 'cancel') { m.close(); return scCancel(r); }
+    if (a === 'hist') return scShowLog(r, m.box.querySelector('#scHist'), b);
+  };
+}
+
+function scCancel(r) {
+  var why = r.status === 'RESERVED' ? ['Guest cancelled', 'Booked by mistake', 'Changed to another day'] : ['Rented by mistake', 'Guest changed their mind before leaving'];
+  var m = openModal('<h3>Cancel ' + (r.status === 'RESERVED' ? 'reservation' : 'rental') + '</h3><p class="sub">' + esc((r.scooterNo ? '#' + r.scooterNo : 'Any ' + r.size + ' cc') + ' · ' + scWho(r) + ' · ' + scWhen(r.outAt)) + '</p>' +
+    '<div class="chips" id="cnWhy">' + why.map(function (x) { return '<button type="button" class="chip-btn">' + x + '</button>'; }).join('') + '</div>' +
+    '<input class="input" id="cnR" maxlength="200" placeholder="Or type the reason"><p class="err" id="cnErr"></p>' +
+    '<div class="foot"><button class="btn" data-close>Keep it</button><button class="btn primary" id="cnGo" style="background:var(--danger)">Cancel it</button></div>');
+  m.box.querySelector('#cnWhy').onclick = function (e) { var b = e.target.closest('button'); if (b) m.box.querySelector('#cnR').value = b.textContent; };
+  m.box.querySelector('#cnGo').onclick = function () {
+    var w = m.box.querySelector('#cnR').value.trim(); if (!w) { m.box.querySelector('#cnErr').textContent = 'Choose or type the reason.'; return; }
+    act(function () { return api('cancelScooterRental', r.rentalId, w); }, this, 'Cancelling...').then(function () { m.close(); scAfter('Cancelled.'); }).catch(function (e) { m.box.querySelector('#cnErr').textContent = e.message; });
+  };
+}
+
+function scSwap(r) {
+  var free = SC.board.scooters.filter(function (s) { return s.no !== r.scooterNo && scTile(s).k === 'FREE'; });
+  var m = openModal('<h3>Swap scooter #' + esc(r.scooterNo) + '</h3><p class="sub">The rental moves to another scooter (e.g. a breakdown). Time and rate stay; a different size uses that size’s rates from now.</p>' +
+    '<div class="field"><span>New scooter</span><div id="swNo"></div></div>' +
+    '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="swOff" checked><i></i></span>Put #' + esc(r.scooterNo) + ' out of service</label>' +
+    '<input class="input" id="swWhy" maxlength="120" placeholder="Why? e.g. flat tyre, does not start"><p class="err" id="swErr"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="swGo">Swap</button></div>');
+  var ctl = dd(m.box.querySelector('#swNo'), { value: '', placeholder: free.length ? 'Choose' : 'No scooter is free', options: free.map(function (s) { return { value: s.no, label: '#' + s.no + ' · ' + s.size + ' cc', sub: s.plate }; }) });
+  m.box.querySelector('#swGo').onclick = function () {
+    var off = m.box.querySelector('#swOff').checked, why = m.box.querySelector('#swWhy').value.trim();
+    if (!ctl.value) { m.box.querySelector('#swErr').textContent = 'Choose the new scooter.'; return; }
+    if (off && !why) { m.box.querySelector('#swErr').textContent = 'Say why #' + r.scooterNo + ' is out of service.'; return; }
+    act(function () { return api('swapScooter', r.rentalId, ctl.value, off ? why : ''); }, this, 'Saving...').then(function () { m.close(); scAfter('Swapped to #' + ctl.value + '.'); }).catch(function (e) { m.box.querySelector('#swErr').textContent = e.message; });
+  };
+}
+
+/* ---------- one scooter: plate, out of service, its history ---------- */
+function scScooterInfo(s) {
+  var t = scTile(s), staff = can('STAFF');
+  var m = openModal('<div class="dt-head"><div><h3>Scooter #' + esc(s.no) + ' · ' + esc(s.size) + ' cc</h3><p class="th-big">' + esc(s.plate || 'no plate number yet') + '</p></div><span class="pill ' + (t.k === 'OFF' ? 'done' : 'rs') + '">' + (t.k === 'OFF' ? 'Out of service' : 'Available') + '</span></div>' +
+    (t.k === 'OFF' ? '<p class="form-warn">' + esc(s.offReason || '') + (s.offBy ? ' · ' + esc(s.offBy) + ' ' + esc(String(s.offAt || '').replace('T', ' ').slice(5, 16)) : '') + '</p>' : '') +
+    (t.next ? '<p class="sub">Next reservation: ' + esc(scWhen(t.next.outAt) + ' · ' + scWho(t.next)) + '</p>' : '') +
+    (staff ? '<div class="sf-pair"><label class="field"><span>Plate number</span><input class="input" id="siPlate" maxlength="20" value="' + esc(s.plate || '') + '" placeholder="e.g. 1กข 1234 กระบี่"></label>' +
+      (t.k === 'OFF' ? '<div class="field"><span>&nbsp;</span><button class="btn" id="siOn">' + IC('check') + 'Back in service</button></div>' :
+        '<label class="field"><span>Out of service (why)</span><input class="input" id="siWhy" maxlength="120" placeholder="e.g. repair, flat tyre"></label>') + '</div>' : '') +
+    '<div class="hist" id="siHist"><p class="sub">Loading the last rentals…</p></div><p class="err" id="siErr"></p>' +
+    '<div class="foot">' + (staff && t.k !== 'OFF' ? '<button class="btn" id="siOff">Put out of service</button><button class="btn" id="siSave">Save plate</button><button class="btn primary" id="siRent">' + IC('plus') + 'Rent #' + esc(s.no) + '</button>'
+      : staff ? '<button class="btn" id="siSave">Save plate</button>' : '') + '<button class="btn" data-close>Close</button></div>', { wide: true });
+  var q = function (x) { return m.box.querySelector(x); };
+  function save(p, btn, msg) { act(function () { return api('saveScooter', Object.assign({ scooterNo: s.no }, p)); }, btn, 'Saving...').then(function () { m.close(); scAfter(msg); }).catch(function (e) { q('#siErr').textContent = e.message; }); }
+  if (q('#siSave')) q('#siSave').onclick = function () { save({ plate: q('#siPlate').value }, this, 'Plate saved.'); };
+  if (q('#siOn')) q('#siOn').onclick = function () { save({ status: 'OK', plate: q('#siPlate').value }, this, '#' + s.no + ' is back in service.'); };
+  if (q('#siOff')) q('#siOff').onclick = function () { var w = q('#siWhy').value.trim(); if (!w) { q('#siErr').textContent = 'Say why it is out of service.'; q('#siWhy').focus(); return; } save({ status: 'OFF', offReason: w, plate: q('#siPlate').value }, this, '#' + s.no + ' is out of service.'); };
+  if (q('#siRent')) q('#siRent').onclick = function () { m.close(); scRentForm({ no: s.no }); };
+  var T = scTxt(scNow()).slice(0, 10);
+  apiQuiet('getScooterHistory', addDays(T, -90), addDays(T, 90), s.no).then(function (rows) {
+    if (!q('#siHist')) return;
+    q('#siHist').innerHTML = rows.length ? '<h4>Last rentals</h4><ul class="histlist">' + rows.slice(0, 12).map(function (r) {
+      return '<li><span class="hw">' + esc(scWhen(r.outAt)) + '</span><b>' + esc(scWho(r)) + '</b> · ' + esc(r.status === 'RETURNED' ? r.chargedAs + ' · ' + money(r.total) + ' THB' : r.status.toLowerCase()) + '<small>' + esc((r.backAt ? 'back ' + scWhen(r.backAt) + ' · ' : '') + (r.note || '')) + '</small></li>';
+    }).join('') + '</ul>' : '<p class="sub">No rentals in the last 90 days.</p>';
+  }).catch(function () {});
+}
+
+function scShowLog(r, host, btn) {
+  var L = { RENT: 'Rented', RESERVE: 'Reserved', START: 'Picked up', EXTEND: 'Extended', EDIT: 'Changed', SWAP: 'Swapped', RETURN: 'Returned', POSTED: 'Posted / paid', CANCEL: 'Cancelled' };
+  act(function () { return api('getScooterLog', r.rentalId); }, btn, 'Loading...').then(function (list) {
+    host.innerHTML = '<ul class="histlist">' + list.map(function (x) { return '<li><span class="hw">' + esc(String(x.at).replace('T', ' ').slice(5, 16)) + '</span><b>' + esc(L[x.action] || x.action) + '</b> · ' + esc(x.byUser) + (x.detail ? '<small>' + esc(x.detail) + '</small>' : '') + '</li>'; }).join('') + '</ul>';
+  }).catch(function () {});
+}
+
+/* ---------- returned but not posted ---------- */
+function scUnposted() {
+  var list = (SC.board.unposted || []).slice().sort(function (a, b) { return a.backAt < b.backAt ? -1 : 1; });
+  var m = openModal('<h3>Not posted yet</h3><p class="sub">Charge the room in the PMS (or take the cash), then tick it here.</p><div class="qf">' + list.map(function (r) {
+    return '<div class="qf-row" data-id="' + esc(r.rentalId) + '"><span class="qf-t">' + esc(scWhen(r.backAt)) + '</span><span class="qf-g"><b>' + esc(scWho(r)) + '</b> #' + esc(r.scooterNo) + ' · ' + esc(r.chargedAs) +
+      '<small>' + (r.payment === 'CAS' ? 'Cash' : 'Room') + ' · ' + money(r.total) + ' THB' + (r.posted ? ' · already posted ' + money(r.postedAmount) + ', still ' + money(scToPost(r)) : '') + ' · back to ' + esc(r.returnedBy) + '</small></span>' +
+      '<button type="button" class="btn sm primary" data-post>' + (r.payment === 'CAS' ? 'Cash received' : 'Posted in PMS') + '</button></div>';
+  }).join('') + '</div><div class="foot"><button class="btn" data-close>Close</button></div>', { wide: true });
+  m.box.querySelector('.qf').onclick = function (e) {
+    var b = e.target.closest('[data-post]'); if (!b) return;
+    var row = b.closest('[data-id]');
+    act(function () { return api('setScooterPosted', row.dataset.id, true); }, b, 'Saving...').then(function () { row.remove(); scAfter(); if (!m.box.querySelector('.qf-row')) m.close(); }).catch(function () {});
+  };
+}
+
+/* ---------- history and report ---------- */
+function scHistory() {
+  var T = scTxt(scNow()).slice(0, 10), f = { from: T.slice(0, 8) + '01', to: T };
+  var m = openModal('<h3>Scooter history and report</h3><div class="filters sc-hf"><div class="field"><span>From</span><button type="button" class="dd-btn" id="hfFrom"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+    '<div class="field"><span>To</span><button type="button" class="dd-btn" id="hfTo"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+    '<button class="btn sm" id="hfCsv">' + IC('list') + 'Excel (.csv)</button></div><div id="hfSum" class="sc-sum"></div><div class="scroll-x" id="hfBox" style="min-height:120px"></div>' +
+    '<div class="foot"><button class="btn" data-close>Close</button></div>', { wide: true });
+  var q = function (x) { return m.box.querySelector(x); }, rows = [];
+  function dates() { q('#hfFrom .v').textContent = fmtDate(f.from); q('#hfTo .v').textContent = fmtDate(f.to); }
+  q('#hfFrom').onclick = function () { datePicker(this, f.from, function (d) { f.from = d; if (f.to < d) f.to = d; dates(); load(); }); };
+  q('#hfTo').onclick = function () { datePicker(this, f.to, function (d) { f.to = d; if (f.from > d) f.from = d; dates(); load(); }); };
+  var head = ['Out', 'Back', 'Scooter', 'Guest', 'Rate', 'Charged as', 'Before promotion', 'Promotion', 'Discount', 'Total THB', 'Payment', 'Posted / paid', 'Status', 'By'];
+  function line(r) { return [scWhen(r.outAt), r.backAt ? scWhen(r.backAt) : '', '#' + (r.scooterNo || 'any') + ' ' + r.size + ' cc', scWho(r) + (r.guestName && r.roomNo ? ' ' + r.guestName : ''), scPlanTxt(r), r.chargedAs || '',
+    r.status === 'RETURNED' ? r.base : '', r.promoName || '', r.discount || '', r.status === 'RETURNED' ? r.total : '', r.payment === 'CAS' ? 'Cash' : 'Room', r.posted ? 'yes' : '', r.status.toLowerCase(), r.returnedBy || r.startedBy || r.staffUser]; }
+  q('#hfCsv').onclick = function () { downloadCsv('scooters_' + f.from + '_' + f.to + '.csv', head, rows.map(line)); };
+  function load() {
+    var done = secLoad(q('#hfBox'), 'load', 'Loading');
+    apiQuiet('getScooterHistory', f.from, f.to, '').then(function (list) {
+      rows = list;
+      var ret = list.filter(function (r) { return r.status === 'RETURNED'; }), sum = function (l, k) { return l.reduce(function (n, r) { return n + (r[k] || 0); }, 0); };
+      var room = ret.filter(function (r) { return r.payment !== 'CAS'; }), cash = ret.filter(function (r) { return r.payment === 'CAS'; });
+      q('#hfSum').innerHTML = '<div class="com-card"><span>Rentals returned</span><strong>' + ret.length + '</strong></div><div class="com-card"><span>Room</span><strong>' + money(sum(room, 'total')) + ' THB</strong></div>' +
+        '<div class="com-card"><span>Cash</span><strong>' + money(sum(cash, 'total')) + ' THB</strong></div><div class="com-card"><span>Discounts</span><strong>' + money(sum(ret, 'discount')) + ' THB</strong></div>' +
+        '<div class="com-card"><span>Not posted yet</span><strong>' + ret.filter(function (r) { return scToPost(r) > 0; }).length + '</strong></div>';
+      q('#hfBox').innerHTML = list.length ? '<table class="data"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (r) {
+        return '<tr>' + line(r).map(function (c, i) { return '<td' + (i === 9 ? ' class="mono"' : '') + '>' + esc(typeof c === 'number' ? money(c) : c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="sub">No rentals in these dates.</p>';
+    }).catch(function (e) { q('#hfBox').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }).then(done);
+  }
+  dates(); load();
+}
+
+/* ---------- Home: To do rows and the card ---------- */
+function scoTodoRows() {
+  return apiQuiet('getScooterBoard').then(function (b) {
+    if (!SC) SC = { filter: '' };
+    SC.board = b; SC.skew = scMs(b.now) - Date.now();
+    var rows = [], late = b.live.filter(scOverdue), soon = b.live.filter(function (r) { return r.status === 'RESERVED' && !scReleased(r) && scMs(r.outAt) - scNow() < 90 * 60000; });
+    state.scoOverdue = late.length;
+    late.forEach(function (r) {
+      rows.push('<div class="todo-row"><span class="ti">' + IC('scooter') + '</span><span class="tx"><b>Scooter #' + esc(r.scooterNo) + ' overdue ' + scDur((scNow() - scMs(r.dueAt)) / 60000) + '</b><small>' + esc(scWho(r)) + ' · due ' + esc(scWhen(r.dueAt)) + '</small></span>' +
+        '<button type="button" class="btn sm" data-do="sco-out" data-id="' + esc(r.rentalId) + '">Open</button></div>');
+    });
+    if (b.unposted.length) rows.push('<div class="todo-row"><span class="ti">' + IC('ticket') + '</span><span class="tx"><b>' + b.unposted.length + ' scooter rental' + (b.unposted.length > 1 ? 's' : '') + ' not posted / paid yet</b><small>Returned; charge the room in the PMS or take the cash</small></span>' +
+      '<button type="button" class="btn sm primary" data-do="sco-unp">Show</button></div>');
+    soon.forEach(function (r) {
+      rows.push('<div class="todo-row"><span class="ti">' + IC('key') + '</span><span class="tx"><b>Pick-up ' + esc(scWhen(r.outAt)) + ' · ' + esc(r.scooterNo ? '#' + r.scooterNo : 'any ' + r.size + ' cc') + '</b><small>' + esc(scWho(r)) + ' · ' + esc(scPlanTxt(r)) + '</small></span>' +
+        '<button type="button" class="btn sm" data-do="sco-res" data-id="' + esc(r.rentalId) + '">Open</button></div>');
+    });
+    var tiles = b.scooters.map(scTile), sub = document.querySelector('.grid-cards .card[data-k="scooter"] .sub');
+    if (sub) sub.textContent = 'Available ' + tiles.filter(function (t) { return t.k === 'FREE'; }).length + ' · out ' + tiles.filter(function (t) { return t.k === 'OUT' || t.k === 'LATE'; }).length + (late.length ? ' · ' + late.length + ' overdue' : '');
+    return rows;
+  }).catch(function () { return []; });
+}
+function scoTodoClick(d, id) {
+  go('scooter');
+  if (d === 'sco-unp') return scUnposted();
+  var r = SC.board.live.filter(function (x) { return x.rentalId === id; })[0]; if (!r) return;
+  if (d === 'sco-out') scOutDetails(r); else scResDetails(id);
+}
+
+/* quiet refresh every 30 s while on the page; the tiles' times move every minute */
+setInterval(function () {
+  if (state.view !== 'scooter' || !SC || !state.token || $('screenApp').hidden || document.hidden) return;
+  if (modalStack.length || document.querySelector('.menu')) return;
+  if (Date.now() - (SC.loadedAt || 0) > 28000) scLoad(true); else scDraw();
+}, 30000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden && state.view === 'scooter' && SC && Date.now() - (SC.loadedAt || 0) > 5000 && !modalStack.length) scLoad(true); });
+
+/* ---------- Admin › Scooter settings (Managers): rates, best price, reservations, promotions, scooters ---------- */
+ADMIN.scooter = function (box) {
+  box.innerHTML = '<section class="glass panel"><p class="sub">Loading…</p></section>';
+  api('getScooterBoard').then(function (b) {
+    SC = SC || { filter: '' }; SC.board = b;
+    var c = b.settings, R = c.rates;
+    var cell = function (z, k) { return '<td><input class="input" data-z="' + z + '" data-k="' + k + '" value="' + R[z][k] + '" inputmode="decimal" style="width:92px"></td>'; };
+    box.innerHTML = '<section class="glass panel"><h2 class="ph">Rates (THB) <span class="th">fuel not included</span></h2><div class="scroll-x"><table class="data" id="srT"><thead><tr><th>Size</th><th>1 hour</th><th>Extra half hour</th><th>12 hours</th><th>24 hours</th><th>Late, per started hour</th></tr></thead><tbody>' +
+      ['125', '160'].map(function (z) { return '<tr><td><b>' + z + ' cc</b></td>' + cell(z, 'hour') + cell(z, 'half') + cell(z, 'h12') + cell(z, 'h24') + cell(z, 'late') + '</tr>'; }).join('') + '</tbody></table></div>' +
+      '<div class="set-grid" style="margin-top:12px"><label class="switch-wrap"><span class="switch"><input type="checkbox" id="srBest"' + (c.best ? ' checked' : '') + '><i></i></span>Best price: never charge more than the next package (e.g. hourly never above 12 hours)</label>' +
+      '<label class="field"><span>Keep a reservation (minutes after the booked time)</span><input class="input" id="srHold" value="' + c.hold + '" inputmode="numeric" style="max-width:120px"></label></div>' +
+      '<p class="err" id="srErr"></p><button class="btn primary" id="srSave">Save rates</button></section>' +
+      '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Promotions <span class="th">any GSA can apply them; "from days" = rented for at least that many days (24 hours each)</span></h2><div id="spBox"></div><button class="btn sm" id="spAdd" style="margin-top:10px">' + IC('plus') + 'Add promotion</button></section>' +
+      '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Scooters <span class="th">plate numbers can also be typed by the GSA on the scooter page</span></h2><div id="ssBox"></div><button class="btn sm" id="ssAdd" style="margin-top:10px">' + IC('plus') + 'Add scooter</button></section>';
+    $('srSave').onclick = function () {
+      var rates = { '125': {}, '160': {} };
+      $('srT').querySelectorAll('input').forEach(function (i) { rates[i.dataset.z][i.dataset.k] = i.value; });
+      act(function () { return api('saveScooterSettings', { rates: rates, best: $('srBest').checked, hold: $('srHold').value }); }, this, 'Saving...').then(function (s) { SC.board.settings = s; $('srErr').textContent = ''; toast('Scooter rates saved.'); })
+        .catch(function (e) { $('srErr').textContent = e.message; });
+    };
+    function promos() {
+      var list = SC.board.promos || [];
+      $('spBox').innerHTML = list.length ? '<div class="scroll-x"><table class="data"><thead><tr><th>Name</th><th>From days</th><th>Off</th><th>Active</th><th></th></tr></thead><tbody>' + list.map(function (p) {
+        return '<tr data-id="' + esc(p.promoId) + '"><td><input class="input" data-k="name" value="' + esc(p.name) + '"></td><td><input class="input" data-k="minDays" value="' + p.minDays + '" inputmode="numeric" style="width:76px"></td>' +
+          '<td><span class="sf-pair tight"><input class="input" data-k="amount" value="' + p.amount + '" inputmode="decimal" style="width:90px"><select class="input" data-k="type" style="width:90px"><option value="THB"' + (p.type === 'THB' ? ' selected' : '') + '>THB</option><option value="PCT"' + (p.type === 'PCT' ? ' selected' : '') + '>%</option></select></span></td>' +
+          '<td><label class="switch-wrap" style="height:auto"><span class="switch"><input type="checkbox" data-k="active"' + (p.active ? ' checked' : '') + '><i></i></span></label></td><td><button class="btn sm" data-save>Save</button></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="sub">No promotions yet. Example: "4 days 100 off", from 4 days, 100 THB.</p>';
+      $('spBox').onclick = function (e) {
+        var b2 = e.target.closest('[data-save]'); if (!b2) return;
+        var tr = b2.closest('tr'), g = function (k) { var el = tr.querySelector('[data-k="' + k + '"]'); return el.type === 'checkbox' ? el.checked : el.value; };
+        act(function () { return api('saveScooterPromo', { promoId: tr.dataset.id, name: g('name'), minDays: g('minDays'), type: g('type'), amount: g('amount'), active: g('active') }); }, b2, 'Saving...')
+          .then(function (l) { SC.board.promos = l; promos(); toast('Promotion saved.'); }).catch(function () {});
+      };
+    }
+    $('spAdd').onclick = function () {
+      var m = openModal('<h3>Add promotion</h3><label class="field"><span>Name</span><input class="input" id="npN" maxlength="60" placeholder="4 days 100 off"></label>' +
+        '<div class="sf-pair"><label class="field"><span>From days</span><input class="input" id="npD" inputmode="numeric" value="4"></label><div class="field"><span>Off</span><span class="sf-pair tight"><input class="input" id="npA" inputmode="decimal" value="100"><select class="input" id="npT"><option value="THB">THB</option><option value="PCT">%</option></select></span></div></div>' +
+        '<p class="err" id="npE"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="npGo">Add</button></div>');
+      m.box.querySelector('#npGo').onclick = function () {
+        var g = function (id) { return m.box.querySelector(id).value; };
+        act(function () { return api('saveScooterPromo', { name: g('#npN'), minDays: g('#npD'), amount: g('#npA'), type: g('#npT') }); }, this, 'Saving...')
+          .then(function (l) { SC.board.promos = l; m.close(); promos(); toast('Promotion added.'); }).catch(function (e) { m.box.querySelector('#npE').textContent = e.message; });
+      };
+    };
+    function scooters() {
+      $('ssBox').innerHTML = '<div class="scroll-x"><table class="data"><thead><tr><th>No.</th><th>Size</th><th>Plate</th><th>Status</th><th></th></tr></thead><tbody>' + SC.board.scooters.map(function (s) {
+        return '<tr data-no="' + esc(s.no) + '"><td><b>#' + esc(s.no) + '</b></td><td><select class="input" data-k="size" style="width:100px"><option value="125"' + (s.size === '125' ? ' selected' : '') + '>125 cc</option><option value="160"' + (s.size === '160' ? ' selected' : '') + '>160 cc</option></select></td>' +
+          '<td><input class="input" data-k="plate" value="' + esc(s.plate || '') + '" maxlength="20"></td><td>' + (s.status === 'OFF' ? 'Out of service: ' + esc(s.offReason || '') : 'In service') + '</td>' +
+          '<td><button class="btn sm" data-save>Save</button> <button class="btn sm" data-rm data-tip="Take it off the list (sold, written off)">Remove</button></td></tr>';
+      }).join('') + '</tbody></table></div>';
+      $('ssBox').onclick = function (e) {
+        var b2 = e.target.closest('[data-save],[data-rm]'); if (!b2) return;
+        var tr = b2.closest('tr'), no = tr.dataset.no;
+        var p = b2.hasAttribute('data-rm') ? { scooterNo: no, active: false } : { scooterNo: no, size: tr.querySelector('[data-k="size"]').value, plate: tr.querySelector('[data-k="plate"]').value };
+        var go2 = function () { act(function () { return api('saveScooter', p); }, b2, 'Saving...').then(function () { return apiQuiet('getScooterBoard'); }).then(function (nb) { SC.board = nb; scooters(); toast(p.active === false ? '#' + no + ' removed.' : '#' + no + ' saved.'); }).catch(function () {}); };
+        if (p.active === false) confirmBox({ title: 'Remove scooter #' + no + '?', body: 'It disappears from the board. Its past rentals stay in the history.', yes: 'Remove', danger: true }).then(function (ok) { if (ok) go2(); }); else go2();
+      };
+    }
+    $('ssAdd').onclick = function () {
+      var next = Math.max.apply(null, SC.board.scooters.map(function (s) { return +s.no; }).concat([0])) + 1;
+      var m = openModal('<h3>Add scooter</h3><div class="sf-pair"><label class="field"><span>Number</span><input class="input" id="nsN" inputmode="numeric" value="' + next + '"></label><div class="field"><span>Size</span><select class="input" id="nsS"><option value="125">125 cc</option><option value="160">160 cc</option></select></div></div>' +
+        '<label class="field"><span>Plate number</span><input class="input" id="nsP" maxlength="20"></label><p class="err" id="nsE"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="nsGo">Add</button></div>');
+      m.box.querySelector('#nsGo').onclick = function () {
+        var g = function (id) { return m.box.querySelector(id).value; };
+        act(function () { return api('saveScooter', { add: true, scooterNo: g('#nsN'), size: g('#nsS'), plate: g('#nsP') }); }, this, 'Saving...').then(function () { return apiQuiet('getScooterBoard'); })
+          .then(function (nb) { SC.board = nb; m.close(); scooters(); toast('Scooter added.'); }).catch(function (e) { m.box.querySelector('#nsE').textContent = e.message; });
+      };
+    };
+    promos(); scooters();
+  }).catch(function (e) { box.innerHTML = '<section class="glass panel"><p class="err">' + esc(e.message) + '</p></section>'; });
+};
 </script>
 
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
