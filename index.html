@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.9.3 · built 2026-12-01 10:53 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.9.4 · built 2026-12-04 08:20 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.9.3";
+  --styles-build:"2.9.4";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -823,6 +823,11 @@ ul.plain{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
 .spa-tools .date-btn{width:auto;min-width:190px;height:42px;border-radius:999px}
 .icon-btn.is-spin svg{animation:spin .8s linear infinite}
 .cf-price{margin-top:6px;font-size:14px;color:var(--muted)}.cf-price b{color:var(--ink,inherit)}
+/* 2.9.4 sign-in: names used on this device */
+.name-chips{margin:-4px 0 12px}.name-chip{display:inline-flex;align-items:center;padding:0;gap:0;overflow:hidden}
+.name-chip button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;height:100%}
+.name-chip .nc-n{padding:0 4px 0 12px;font-weight:600}.name-chip .nc-x{padding:0 10px 0 6px;color:var(--faint);font-size:15px}
+.name-chip .nc-x:hover{color:var(--danger)}.name-chip.on{background:var(--accent-soft);border-color:var(--accent2)}
 .pill.tag.fixed{background:#E7E1FA;color:#5B4A9E}
 .sitem .nomenu-note{display:flex;align-items:center;font-size:12.5px;line-height:1.35;color:var(--muted);padding:4px 2px}
 .spa-tools .mode-dd{width:120px}
@@ -976,6 +981,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
     <h1>Guest Experience Manager</h1>
     <p class="lead">Sign in with your name and PIN. <span class="th">เข้าสู่ระบบด้วยชื่อและรหัส PIN</span></p>
     <label class="field"><span>Name</span><input class="input" id="liName" maxlength="40" autocomplete="username" placeholder="e.g. Nok" required></label>
+    <div class="chips name-chips" id="liNames" hidden></div>
     <label class="field"><span>PIN</span><input class="input pin" id="liPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" required></label>
     <p class="err" id="liErr" role="alert"></p>
     <button class="btn primary block" id="liBtn" type="submit">Sign in</button>
@@ -1021,7 +1027,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.9.3';
+var UI_VER = '2.9.4';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1546,7 +1552,7 @@ function boot() {
   if (BOOT_MODE === null) {   // GitHub Pages: ask the server (signed-in people go straight on)
     if (tok) { state.token = tok; return resume(); }
     loading('Connecting', 'open');
-    return run('getBootMode', [], true).then(function (b) { BOOT_MODE = b.mode; boot(); })
+    return run('getBootMode', [], true).then(function (b) { BOOT_MODE = b.mode; setPinLen(b.pinLen); boot(); })
       .catch(function (e) { showLogin(e.message); });
   }
   if (BOOT_MODE === 'nosheet') return show('screenNoSheet');
@@ -1570,12 +1576,45 @@ function showSetup() {
   };
 }
 
+/* 2.9.4: this device remembers the names that signed in on it (most recent first) and the PIN length.
+   The last name is filled in, the others are one tap away; typing the last PIN digit signs in by itself. */
+function knownNames() { try { return JSON.parse(localStorage.getItem('adlt_names') || '[]'); } catch (e) { return []; } }
+function saveNames(l) { try { localStorage.setItem('adlt_names', JSON.stringify(l.slice(0, 8))); } catch (e) {} }
+function rememberName(n) { if (!n) return; saveNames([n].concat(knownNames().filter(function (x) { return x.toLowerCase() !== n.toLowerCase(); }))); }
+function pinLenKnown() { try { return +localStorage.getItem('adlt_pinlen') || 0; } catch (e) { return 0; } }
+function setPinLen(n) { try { if (+n >= 4 && +n <= 8) localStorage.setItem('adlt_pinlen', String(+n)); } catch (e) {} }
+function drawNameChips() {
+  var box = $('liNames'), names = knownNames(), cur = $('liName').value.trim().toLowerCase();
+  box.hidden = names.length < 2 && !(names.length === 1 && names[0].toLowerCase() !== cur);
+  box.innerHTML = names.map(function (n) {
+    return '<span class="chip-btn name-chip' + (n.toLowerCase() === cur ? ' on' : '') + '"><button type="button" class="nc-n" data-n="' + esc(n) + '">' + esc(n) + '</button>' +
+      '<button type="button" class="nc-x" data-x="' + esc(n) + '" aria-label="Forget ' + esc(n) + ' on this device" data-tip="Forget this name on this device">×</button></span>';
+  }).join('');
+}
 function showLogin(msg) {
   show('screenLogin');
   $('liErr').textContent = msg || '';
   $('liPin').value = '';
+  var names = knownNames(), sending = false;
+  if (!$('liName').value && names.length) $('liName').value = names[0];
+  if (pinLenKnown()) $('liPin').maxLength = pinLenKnown();
+  else run('getBootMode', [], true).then(function (bm) { setPinLen(bm.pinLen); if (pinLenKnown()) $('liPin').maxLength = pinLenKnown(); }).catch(function () {});   // first time on this device
+  drawNameChips();
+  $('liNames').onclick = function (e) {
+    var x = e.target.closest('[data-x]'), n = e.target.closest('[data-n]');
+    if (x) { var f = x.dataset.x; saveNames(knownNames().filter(function (y) { return y !== f; })); if ($('liName').value === f) $('liName').value = ''; drawNameChips(); return; }
+    if (n) { $('liName').value = n.dataset.n; $('liPin').value = ''; $('liErr').textContent = ''; drawNameChips(); $('liPin').focus(); }
+  };
+  $('liName').oninput = drawNameChips;
+  $('liPin').oninput = function () {
+    this.value = this.value.replace(/\D/g, '');
+    var len = pinLenKnown();
+    if (len && this.value.length === len && $('liName').value.trim() && !sending) { $('loginForm').requestSubmit ? $('loginForm').requestSubmit() : $('loginForm').onsubmit(new Event('submit')); }
+  };
   $('loginForm').onsubmit = function (e) {
     e.preventDefault();
+    if (sending) return;
+    sending = true;
     loading('Checking your PIN', 'login');
     run('signIn', [$('liName').value, $('liPin').value]).then(startSession).catch(function (err) {
       showLogin(err.message);
@@ -1587,6 +1626,7 @@ function showLogin(msg) {
 
 function startSession(r) {
   state.token = r.token; state.user = r.user;
+  rememberName(r.user.userName);
   store.set('adlt_token', r.token);
   welcomeFlow(r.user.userName);
 }
@@ -1623,7 +1663,7 @@ function resume() {
 function preload(tick) {
   tick = tick || function () {};
   return api('getStartup').then(function (b) {
-    state.boot = b; state.user = b.user;
+    state.boot = b; state.user = b.user; setPinLen(b.pinLen);
     Object.keys(b.floors).forEach(function (k) { state.floors[k] = b.floors[k]; });
     state.sittingId = b.sittingId;
     tick('data', true); tick('floor', true);
@@ -1688,7 +1728,7 @@ function drawNav() {
   $('nav').innerHTML = NAV.filter(function (n) { return can(n[2]) && (!n[3] || n[3].split('|').some(hasMod)); }).map(function (n) {
     var miss = n[0] === 'spa' && state.boot && state.boot.spa && can('STAFF') ? state.boot.spa.missingToday || 0 : 0;
     return '<button type="button" data-v="' + n[0] + '" class="' + (state.view === n[0] ? 'on' : '') + '">' + n[1] +
-      (miss ? '<span class="nbadge" data-tip="' + miss + ' booking' + (miss > 1 ? 's' : '') + ' today without a voucher number">' + miss + '</span>' : '') + '</button>';
+      (miss ? '<span class="nbadge" data-tip="' + miss + ' booking' + (miss > 1 ? 's' : '') + ' without a voucher / POS bill number (yesterday, today and upcoming)">' + miss + '</span>' : '') + '</button>';
   }).join('');
   $('nav').onclick = function (e) { var b = e.target.closest('button'); if (b) go(b.dataset.v); };
 }
@@ -1715,6 +1755,7 @@ function signOutNow() {
   loading('Signing out', 'logout');
   var t = state.token;
   state.token = null; store.del('adlt_token'); store.del('adlt_view'); state.floors = {}; state.view = 'home';
+  $('liName').value = '';   // 2.9.4: the login screen fills in the last name used on this device
   run('signOut', [t], true).catch(function () {}).then(function () { return wait(400); }).then(function () { showLogin(); });
 }
 
@@ -2795,7 +2836,11 @@ function needsVoid(r) { return r.status === 'CANCELLED' && r.posBill && !r.posVo
 function noVoucher(r) { return (r.status === 'BOOKED' || r.status === 'DONE') && !r.voucherNo; }
 function startedYet(r) { return r.date < state.boot.today || (r.date === state.boot.today && t2m(r.start) <= nowMinutes()); }
 /** Keep the orange count on the Spa menu item and home card in step. */
-function setMissing(n) { if (spa() && typeof n === 'number') { spa().missingToday = n; drawNav(); } }
+function setMissing(n) {
+  if (!spa() || typeof n !== 'number') return;
+  var was = spa().missingToday; spa().missingToday = n; drawNav();
+  if (was !== n && state.view === 'spa' && $('spaRemind')) drawNotes();
+}
 
 /* ---------- data: one cached list per date range ---------- */
 function rangeFor(mode, date) {
@@ -2822,6 +2867,7 @@ function loadRange(cb) {
   SP.loadedAt = Date.now();
   (saved ? apiQuiet : api)('getSpaRange', rg[0], rg[1]).then(function (r) {
     SP.skew = Date.parse(r.now + '+07:00') - Date.now();
+    if (typeof r.missing === 'number') setMissing(r.missing);
     var fresh = { rows: r.rows, blocks: r.blocks || [] };
     var changed = JSON.stringify(fresh) !== JSON.stringify(saved);
     SP.cache[key] = fresh;
@@ -2843,6 +2889,7 @@ function spaReload(btn) {
   SP.reloading = Promise.all([apiQuiet('getSpaRange', rg[0], rg[1]), ytOut ? apiQuiet('getSpaRange', Y, T) : null]).then(function (res) {
     var r = res[0], yt = res[1], cache = {};
     SP.skew = Date.parse(r.now + '+07:00') - Date.now();
+    if (typeof r.missing === 'number') setMissing(r.missing);
     cache[key] = { rows: r.rows, blocks: r.blocks || [] };
     if (yt) [Y, T].forEach(function (d) {
       cache[d + '|' + d] = { rows: yt.rows.filter(function (x) { return x.date === d; }), blocks: (yt.blocks || []).filter(function (x) { return x.date === d; }) };
@@ -2879,12 +2926,12 @@ function homeTodo() {
   return apiQuiet('getSpaRange', Y, T).then(function (r) {
     var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
     var nowM = nowMinutes();
-    var miss = r.rows.filter(noVoucher);
+    var miss = typeof r.missing === 'number' ? r.missing : r.rows.filter(noVoucher).length;   // 2.9.4: includes upcoming bookings
     var holds = r.rows.filter(function (x) { return x.date === T && x.status === 'HELD' && holdLeft(x) > 0; }).sort(function (a, b) { return t2m(a.start) - t2m(b.start); });
     var voids = isSpaSenior() ? (spa().voidPending || 0) : 0;
-    setMissing(miss.length);
+    setMissing(miss);
     var rows = [];
-    if (miss.length) rows.push('<div class="todo-row"><span class="ti">' + IC('ticket') + '</span><span class="tx"><b>' + miss.length + ' spa booking' + (miss.length > 1 ? 's' : '') + ' without a voucher / POS bill no.</b><small>Yesterday and today</small></span>' +
+    if (miss) rows.push('<div class="todo-row"><span class="ti">' + IC('ticket') + '</span><span class="tx"><b>' + miss + ' spa booking' + (miss > 1 ? 's' : '') + ' without a voucher / POS bill no.</b><small>Yesterday, today and upcoming</small></span>' +
       '<button type="button" class="btn sm primary" data-do="fill">Fill in now</button></div>');
     holds.slice(0, 3).forEach(function (h) {
       rows.push('<div class="todo-row"><span class="ti">' + IC('clock') + '</span><span class="tx"><b>Hold ' + esc(h.start) + ' ' + esc(h.roomNo ? 'Room ' + h.roomNo : h.guestName) + ' ends at ' + holdUntil(h) + '</b><small>' + esc(h.serviceEn) + ' · ' + h.minutes + ' min · confirm when the guest comes</small></span>' +
@@ -3092,12 +3139,10 @@ function drawNotes() {
   var day = SP.mode === 'day' ? rowsOn(SP.date) : (SP.rows || []);
   var T = state.boot.today, Y = addDays(T, -1);
   // 2.6: about 36 hours = yesterday and today, so an evening booking for tomorrow still shows the next day
-  var both = dayLoaded(T) && dayLoaded(Y);
-  var missing = both ? rowsOn(Y).concat(rowsOn(T)).filter(noVoucher).length : (spa().missingToday || 0);
-  if (both) setMissing(missing);
-  else if (!SP.loadingY) { SP.loadingY = true; Promise.all([ensureDay(Y), ensureDay(T)]).then(function () { SP.loadingY = false; if (state.view === 'spa' && $('spaRemind')) drawNotes(); }); }
+  // 2.9.4: the server counts yesterday, today AND upcoming bookings without a number (sent with every read)
+  var missing = spa().missingToday || 0;
   var voids = spa().voidPending || 0;
-  var remind = (missing && can('STAFF') ? '<div class="alert warn-v" style="margin-bottom:12px">' + IC('bell') + '<span>' + missing + ' booking' + (missing > 1 ? 's' : '') + ' from yesterday and today ' + (missing > 1 ? 'have' : 'has') + ' no voucher / POS bill number yet.</span>' +
+  var remind = (missing && can('STAFF') ? '<div class="alert warn-v" style="margin-bottom:12px">' + IC('bell') + '<span>' + missing + ' booking' + (missing > 1 ? 's' : '') + ' (yesterday, today and upcoming) ' + (missing > 1 ? 'have' : 'has') + ' no voucher / POS bill number yet.</span>' +
     '<button type="button" class="btn sm primary" id="fillNow">Fill in now</button></div>' : '') +
     (voids && isSpaSenior() && can('STAFF') ? '<div class="alert warn-v" style="margin-bottom:12px">' + IC('bell') + '<span>' + voids + ' cancelled booking' + (voids > 1 ? 's need' : ' needs') + ' the POS void number.</span>' +
     '<button type="button" class="btn sm primary" id="voidNow">Enter void numbers</button></div>' : '');
@@ -3118,12 +3163,13 @@ function drawNotes() {
 /** Today's bookings without a voucher number, all in one list: type the numbers, save once. */
 function quickFill() {
   var T = state.boot.today, Y = addDays(T, -1);
-  Promise.all([ensureDay(Y), ensureDay(T)]).then(function () {
-    var list = rowsOn(Y).concat(rowsOn(T)).filter(noVoucher).sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
-    if (!list.length) { toast('All bookings from yesterday and today have a voucher number.'); setMissing(0); return drawSpa(); }
-    var m = openModal('<h3>Voucher numbers · yesterday and today</h3><p class="sub">Post the bill in the POS, then type its voucher / POS bill number. Rows you leave empty stay on the list.</p>' +
+  apiQuiet('getSpaRange', Y, addDays(T, 180)).then(function (rr) {   // 2.9.4: upcoming bookings too
+    var list = rr.rows.filter(noVoucher).sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
+    list.forEach(function (x) { if (!findRow(x.spaId)) SP.rows = (SP.rows || []).concat([x]); });
+    if (!list.length) { toast('Every booking from yesterday on has a voucher number.'); setMissing(0); return drawSpa(); }
+    var m = openModal('<h3>Voucher numbers · yesterday, today and upcoming</h3><p class="sub">Post the bill in the POS, then type its voucher / POS bill number. Rows you leave empty stay on the list.</p>' +
       '<div class="qf">' + list.map(function (r) {
-        return '<label class="qf-row' + (startedYet(r) ? ' late' : '') + '" data-id="' + esc(r.spaId) + '"><span class="qf-t">' + (r.date === T ? 'Today' : 'Yesterday') + ' ' + esc(r.start) + '</span><span class="qf-g"><b>' + esc(r.roomNo ? 'Room ' + r.roomNo : r.guestName) + '</b> ' +
+        return '<label class="qf-row' + (startedYet(r) ? ' late' : '') + '" data-id="' + esc(r.spaId) + '"><span class="qf-t">' + (r.date === T ? 'Today' : r.date === Y ? 'Yesterday' : r.date === addDays(T, 1) ? 'Tomorrow' : esc(fmtDate(r.date).replace(/ \d{4}$/, ''))) + ' ' + esc(r.start) + '</span><span class="qf-g"><b>' + esc(r.roomNo ? 'Room ' + r.roomNo : r.guestName) + '</b> ' +
           esc(r.serviceEn) + ' · ' + r.minutes + ' min · ' + PAY_SHORT[r.payment] + '<small>Booked by ' + esc(r.staffUser) + (startedYet(r) ? ' · treatment has started' : '') + '</small></span>' +
           vbox('aria-label="Voucher for ' + esc(r.start + ' ' + (r.roomNo || r.guestName)) + '"', '', r.payment) + '</label>';
       }).join('') + '</div><p class="err" id="qfErr"></p><div class="foot"><button class="btn" data-close>Close</button><button class="btn primary" id="qfGo">Save numbers</button></div>', { wide: true });
@@ -3137,7 +3183,8 @@ function quickFill() {
       act(function () { return api('setSpaVouchers', items); }, this, 'Saving...').then(function (res) {
         m.close(); setMissing(res.missingToday);
         toast(items.length + ' voucher number' + (items.length > 1 ? 's' : '') + ' saved.' + (res.missingToday ? ' ' + res.missingToday + ' still missing.' : ' All done.'));
-        [Y, T].forEach(function (d) { afterChange(res.rows.filter(function (x) { return x.date === d; }), d); });
+        var days = {}; res.rows.forEach(function (x) { days[x.date] = 1; });
+        Object.keys(days).forEach(function (d) { afterChange(res.rows.filter(function (x) { return x.date === d; }), d); });
       }).catch(function (e) { m.box.querySelector('#qfErr').textContent = e.message; });
     };
   });
