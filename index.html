@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.10.0 · built 2026-12-04 08:54 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.10.2 · built 2026-12-07 08:28 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.10.0";
+  --styles-build:"2.10.2";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -560,6 +560,7 @@ details.marked[open] summary{margin-bottom:10px}
 .vgrp .input{border:0;border-radius:0;min-width:0;flex:1;box-shadow:none!important;background:transparent;padding:0 6px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .vgrp .input[readonly]{color:var(--muted)}
 .vfill .vgrp{width:220px}.qf-row .vgrp{height:40px}
+.field>.vgrp{display:flex;height:46px;margin:0}
 @media (max-width:719px){ .vfill .vgrp{width:190px} }
 
 /* Time picker */
@@ -848,6 +849,8 @@ html[data-dark="1"] .sc-tile.k-OUT .sc-st{color:#9DBBEA}html[data-dark="1"] .sc-
 .sc-rrow:first-child{border-top:0}.sc-rrow:hover{background:var(--surface-2)}.sc-rrow .w{font-weight:700}.sc-rrow small{display:block;color:var(--muted);font-size:12.5px}
 .sc-rrow.rel{opacity:.6}.sc-rrow .go{color:var(--faint)}.sc-rrow .go svg{width:18px;height:18px}
 .sc-alert-late{background:#FBE5E1;color:#A63A2B}html[data-dark="1"] .sc-alert-late{background:rgba(208,83,63,.22);color:#F0A397}
+.data.cx td{font-size:13.5px;vertical-align:top}.data.cx tr.cx-flag td{background:rgba(253,227,194,.35)}.sc-appr .sf-pair{margin-top:6px}
+.cv-box{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:#FDF1C7;border:1px solid #EEDB93}.cv-box .sub{margin-bottom:6px;color:#7A5B00}html[data-dark="1"] .cv-box{background:#3F3618;border-color:#5A4D22}
 .sc-price{margin:10px 2px 0;font-size:14px;color:var(--muted);line-height:1.5}.sc-price b{color:var(--text)}
 .sc-agree{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
 .sc-bill .kv{margin:0 0 10px}.sc-total{font-size:20px}.sc-best{display:block;color:#2E7D63;font-weight:600;font-size:12.5px}
@@ -1068,7 +1071,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.10.0';
+var UI_VER = '2.10.2';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1143,6 +1146,9 @@ var ERR = {
   E_BUSY: 'Someone else is saving right now. Try again in a moment.', E_SETUP_CODE: 'That setup code is not right.',
   E_SETUP_DONE: 'An admin already exists. Reload the page and sign in.', E_NAME: 'Please enter a name.',
   E_NAME_TAKEN: 'Another user already has that name.',
+  E_SPA_NEEDVOID: 'Type the POS void number to cancel this booking.', E_APPROVAL: 'Ask a Senior GSA or the Front Desk Manager to type their name and PIN.',
+  E_APPROVER_PIN: 'The approver’s name or PIN is not right.', E_APPROVER_SELF: 'You cannot approve your own cancellation. Ask another Senior GSA or the Front Desk Manager.',
+  E_APPROVER_ROLE: 'Only a Senior GSA, the Front Desk Manager or an Admin can approve.', E_SCO_REFUND: 'Tick that the money was refunded / the PMS charge was reversed.', E_SCO_TEST: 'Test ride: 0 to 60 minutes.', E_SPA_VOIDSAME: 'Check the void number.',
   E_SCO_NO: 'Choose a scooter.', E_SCO_PAY: 'Choose how the guest pays: Room or Cash.', E_SCO_AGREE: 'Tick "Rental agreement signed" once the guest has signed the paper form.',
   E_SCO_TIME: 'Check the date and time.', E_SCO_PAST: 'That time has already passed. Use Rent scooter for a guest who takes it now.', E_SCO_FUTURE: 'The return time is in the future.',
   E_SCO_RATE: 'Check the rates: every price must be a number above 0.', E_SCO_HOLD: 'Keep a reservation 0 to 240 minutes.', E_SCO_TAKEN: 'That scooter number already exists.',
@@ -1159,7 +1165,7 @@ var ERR = {
   E_SPA_NAMES: 'Enter both the English and the Thai name.', E_SPA_LENGTH: 'Choose one of the lengths sold (e.g. 30, 60, 90, 120 minutes). 15 minutes is only for the complimentary treatments.', E_SPA_VOIDNO: 'Enter the POS void (cancellation voucher) number.', E_SPA_COMP: 'Write it like GT,RT:15:50 (codes : minutes : commission).', E_SPA_POSTOTAL: 'Type the POS / PMS total for this period.', E_PMS_EMPTY: 'No bills found in this file. Use the PMS spa report (outlet reservation) as Excel or CSV.', E_SPA_CODE_TAKEN: 'That code is already used.'
 };
 /* These errors carry a specific sentence from the server (which table, how many seats). */
-var SERVER_MSG = /^E_(SCO_BUSY|SCO_OFF|SCO_PROMO|SPA_REBOOK|SPA_HOLD_LATE|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
+var SERVER_MSG = /^E_(SCO_NEEDAPPROVAL|SPA_NEEDVOID|SPA_VOIDSAME|SCO_BUSY|SCO_OFF|SCO_PROMO|SPA_REBOOK|SPA_HOLD_LATE|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
 var pending = 0, progTimer = null;
 function progress(d) {
   pending = Math.max(0, pending + d);
@@ -1918,7 +1924,7 @@ function refreshStats() {
 /* ================= Admin (Bookings · Galas · People) ================= */
 var SERVICES = [['', 'All services'], ['RESTAURANT', 'Gala dinners'], ['SPA', 'Spa'], ['ACTIVITY', 'Outsource activities'], ['TRANSPORT', 'Transportation'], ['SCOOTER', 'Scooter rental']];
 VIEWS.admin = function (v, opts) {
-  var tabs = [['bookings', 'Bookings', 'MANAGER', ''], ['galas', 'Galas', 'MANAGER', 'GALA'], ['spa', 'Spa settings', 'MANAGER', 'SPA'], ['scooter', 'Scooter settings', 'MANAGER', 'SCOOTER'], ['people', 'People', 'ADMIN', '']].filter(function (t) { return can(t[2]) && (!t[3] || hasMod(t[3])); });
+  var tabs = [['bookings', 'Bookings', 'MANAGER', ''], ['galas', 'Galas', 'MANAGER', 'GALA'], ['spa', 'Spa settings', 'MANAGER', 'SPA'], ['scooter', 'Scooter settings', 'MANAGER', 'SCOOTER'], ['cancels', 'Cancellations', 'MANAGER', ''], ['people', 'People', 'ADMIN', '']].filter(function (t) { return can(t[2]) && (!t[3] || hasMod(t[3])); });
   var tab = opts.tab && tabs.some(function (t) { return t[0] === opts.tab; }) ? opts.tab : (state.adminTab || 'bookings');
   if (!tabs.some(function (t) { return t[0] === tab; })) tab = 'bookings';
   state.adminTab = tab;
@@ -2103,6 +2109,50 @@ document.addEventListener('click', function (e) {
 function roleOpts(lockAdmin) {
   return ['VIEWER', 'STAFF', 'MANAGER', 'ADMIN'].map(function (r) { return { value: r, label: roleName(r), disabled: lockAdmin && r !== 'ADMIN' }; });
 }
+/* 2.10.2 Cancellations (spa + scooter) for Managers and Admin: who, when, why, approved by, money */
+function cancelLine(c) {
+  var m = c.kind === 'SPA' ? (c.bill ? 'bill ' + c.bill + ' · void ' + (c.voidNo || 'missing') : 'no bill posted')
+    : c.reserved ? 'reservation, not picked up' : (c.refunded ? money(c.amount) + ' THB ' + (c.payment === 'CAS' ? 'cash refunded' : 'PMS reversed') : 'nothing paid') + (c.minutesOut !== '' ? ' · out ' + c.minutesOut + ' min' : '');
+  return m;
+}
+ADMIN.cancels = function (box) {
+  var f = state.cxFilter || (state.cxFilter = { from: state.boot.today, to: state.boot.today, kind: '' }), rows = [];
+  box.innerHTML = '<section class="glass panel filters"><div class="field"><span>From</span><button type="button" class="dd-btn" id="cxFrom"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+    '<div class="field"><span>To</span><button type="button" class="dd-btn" id="cxTo"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+    '<div class="field"><span>Service</span><div class="seg" id="cxKind"><button type="button" data-k="">All</button><button type="button" data-k="SPA">Spa</button><button type="button" data-k="SCOOTER">Scooter</button></div></div>' +
+    '<button class="btn sm" id="cxCsv">' + IC('list') + 'Excel (.csv)</button></section>' +
+    '<section class="glass panel" style="margin-top:14px"><p class="count-line" id="cxCount"></p><div class="scroll-x" id="cxBox" style="min-height:140px"></div></section>';
+  function dates() { $('cxFrom').querySelector('.v').textContent = fmtDate(f.from); $('cxTo').querySelector('.v').textContent = fmtDate(f.to); $('cxKind').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === f.kind); }); }
+  $('cxFrom').onclick = function () { datePicker(this, f.from, function (d) { f.from = d; if (f.to < d) f.to = d; dates(); load(); }); };
+  $('cxTo').onclick = function () { datePicker(this, f.to, function (d) { f.to = d; if (f.from > d) f.from = d; dates(); load(); }); };
+  $('cxKind').onclick = function (e) { var b = e.target.closest('button'); if (b) { f.kind = b.dataset.k; dates(); draw(); } };
+  var head = ['Cancelled', 'Service', 'What', 'Guest', 'Booked for', 'Reason', 'By', 'Approved by', 'Money'];
+  var line = function (c) { return [String(c.at).replace('T', ' ').slice(0, 16), c.kind === 'SPA' ? 'Spa' : 'Scooter', c.what, c.guest, String(c.when).slice(0, 16), c.reason, c.by, c.approvedBy || '', cancelLine(c)]; };
+  $('cxCsv').onclick = function () { downloadCsv('cancellations_' + f.from + '_' + f.to + '.csv', head, rows.filter(function (c) { return !f.kind || c.kind === f.kind; }).map(line)); };
+  function draw() {
+    var list = rows.filter(function (c) { return !f.kind || c.kind === f.kind; }), by = {};
+    list.forEach(function (c) { by[c.by] = (by[c.by] || 0) + 1; });
+    $('cxCount').textContent = list.length ? list.length + ' cancellation' + (list.length > 1 ? 's' : '') + ' · by ' + Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).map(function (k) { return k + ' ' + by[k]; }).join(' · ') : 'No cancellations in these dates.';
+    $('cxBox').innerHTML = list.length ? '<table class="data cx"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (c) {
+      var l = line(c), flag = c.approvedBy || c.refunded || (c.kind === 'SPA' && c.bill && !c.voidNo);
+      return '<tr' + (flag ? ' class="cx-flag"' : '') + '>' + l.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '';
+  }
+  function load() {
+    var done = secLoad($('cxBox'), 'load', 'Loading');
+    api('getCancellations', f.from, f.to).then(function (r) { rows = r; draw(); }).catch(function (e) { if (!e.handled) $('cxBox').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }).then(done);
+  }
+  dates(); load();
+};
+/** Home To do for Managers / Admin: today's cancellations. */
+function mgrTodoRows() {
+  return apiQuiet('getCancellations', state.boot.today, state.boot.today).then(function (list) {
+    if (!list.length) return [];
+    var spa = list.filter(function (c) { return c.kind === 'SPA'; }).length, sco = list.length - spa, appr = list.filter(function (c) { return c.approvedBy || c.refunded; }).length;
+    return ['<div class="todo-row"><span class="ti">' + IC('x') + '</span><span class="tx"><b>' + list.length + ' cancellation' + (list.length > 1 ? 's' : '') + ' today</b><small>' +
+      [spa ? spa + ' spa' : '', sco ? sco + ' scooter' : '', appr ? appr + ' approved / refunded' : ''].filter(Boolean).join(' · ') + '</small></span><button type="button" class="btn sm" data-do="mgr-cx">Review</button></div>'];
+  }).catch(function () { return []; });
+}
+
 ADMIN.people = function (box) {
   var len = state.boot.pinLen || 6;
   box.innerHTML = '<section class="glass panel add-person"><div class="ap-head"><h2>Add a person</h2>' +
@@ -2971,13 +3021,13 @@ var HOME_AT = 0;
 /* Home "To do": Spa and Scooter lines together; nothing to do = "All done for now". */
 function homeTodo() {
   var box = $('homeTodo'); if (!box) return;
-  var spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function';
-  if (!spaOn && !scoOn) { box.hidden = true; return; }
+  var spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function', mgrOn = can('MANAGER');
+  if (!spaOn && !scoOn && !mgrOn) { box.hidden = true; return; }
   var T = state.boot.today;
   HOME_AT = Date.now();
-  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : []]).then(function (parts) {
+  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : []]).then(function (parts) {
     var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
-    var rows = parts[0].concat(parts[1]);
+    var rows = parts[0].concat(parts[1], parts[2]);
     drawNav();
     box2.classList.toggle('done', !rows.length);
     box2.innerHTML = rows.length ? rows.join('') : '<div class="todo-row"><span class="ti">' + IC('check') + '</span><span class="tx">All done for now</span></div>';
@@ -2986,6 +3036,7 @@ function homeTodo() {
       var b = e.target.closest('[data-do]'); if (!b) return;
       var d = b.dataset.do;
       if (/^sco-/.test(d)) return scoTodoClick(d, b.dataset.id);
+      if (d === 'mgr-cx') return go('admin', { tab: 'cancels' });
       go('spa', { date: T, mode: 'day' });
       if (d === 'fill') quickFill();
       else if (d === 'void') voidList();
@@ -3000,7 +3051,7 @@ function spaTodoRows() {
     var nowM = nowMinutes();
     var miss = typeof r.missing === 'number' ? r.missing : r.rows.filter(noVoucher).length;   // 2.9.4: includes upcoming bookings
     var holds = r.rows.filter(function (x) { return x.date === T && x.status === 'HELD' && holdLeft(x) > 0; }).sort(function (a, b) { return t2m(a.start) - t2m(b.start); });
-    var voids = isSpaSenior() ? (spa().voidPending || 0) : 0;
+    var voids = spa().voidPending || 0;   // 2.10.1: any GSA enters void numbers
     setMissing(miss);
     var rows = [];
     if (miss) rows.push('<div class="todo-row"><span class="ti">' + IC('ticket') + '</span><span class="tx"><b>' + miss + ' spa booking' + (miss > 1 ? 's' : '') + ' without a voucher / POS bill no.</b><small>Yesterday, today and upcoming</small></span>' +
@@ -3206,7 +3257,7 @@ function drawNotes() {
   var voids = spa().voidPending || 0;
   var remind = (missing && can('STAFF') ? '<div class="alert warn-v" style="margin-bottom:12px">' + IC('bell') + '<span>' + missing + ' booking' + (missing > 1 ? 's' : '') + ' (yesterday, today and upcoming) ' + (missing > 1 ? 'have' : 'has') + ' no voucher / POS bill number yet.</span>' +
     '<button type="button" class="btn sm primary" id="fillNow">Fill in now</button></div>' : '') +
-    (voids && isSpaSenior() && can('STAFF') ? '<div class="alert warn-v" style="margin-bottom:12px">' + IC('bell') + '<span>' + voids + ' cancelled booking' + (voids > 1 ? 's need' : ' needs') + ' the POS void number.</span>' +
+    (voids && can('STAFF') ? '<div class="alert warn-v" style="margin-bottom:12px">' + IC('bell') + '<span>' + voids + ' cancelled booking' + (voids > 1 ? 's need' : ' needs') + ' the POS void number.</span>' +
     '<button type="button" class="btn sm primary" id="voidNow">Enter void numbers</button></div>' : '');
   var cancelled = SP.mode === 'day' ? day.filter(function (r) { return r.status === 'CANCELLED'; }) : [];
   $('spaRemind').innerHTML = remind;
@@ -3455,8 +3506,8 @@ function spaDetails(id) {
   if (r.status !== 'CANCELLED') acts += '<button class="btn sm" data-a="slip">' + IC('list') + 'Print Thai slip</button>';
   var live = r.status === 'HELD' || r.status === 'BOOKED';
   var lock = live && staff && !mine ? '<span class="lock-note">' + IC('key') + 'This treatment has started: it can no longer be changed or cancelled.' + (r.status === 'BOOKED' ? (isSpaSenior() ? ' You can mark a no-show, or fix a mistake with Correct booking.' : ' A Senior GSA or the Front Desk Manager can mark a no-show or correct a mistake.') : '') + '</span>' : '';
-  var voidHtml = needsVoid(r) ? (isSpaSenior() && staff ? '<span class="vfill">' + vbox('id="voidIn" aria-label="POS void (cancellation voucher) number"', '') + '<button type="button" class="btn sm primary" id="voidSave">Save</button></span>'
-      : '<span class="form-warn">Waiting for the POS void number (Senior GSA / Front Desk Manager)</span>') : (r.voidNo ? 'void no. <b>' + esc(r.voidNo) + '</b> · ' + esc(r.voidBy || '') : (r.posBill && r.posVoided ? 'POS bill voided' : 'no POS bill'));
+  var voidHtml = needsVoid(r) ? (staff ? '<span class="vfill">' + vbox('id="voidIn" aria-label="POS void (cancellation voucher) number"', '') + '<button type="button" class="btn sm primary" id="voidSave">Save</button></span>'
+      : '<span class="form-warn">Waiting for the POS void number</span>') : (r.voidNo ? 'void no. <b>' + esc(r.voidNo) + '</b> · ' + esc(r.voidBy || '') : (r.posBill && r.posVoided ? 'POS bill voided' : 'no POS bill'));
   var vfield = r.voucherNo ? esc(r.voucherNo) + (staff && isSpaSenior() && r.status !== 'CANCELLED' ? ' <button type="button" class="linkish" id="vFix">Correct</button>' : '')
     : (staff && (r.status === 'BOOKED' || r.status === 'DONE') ? '<span class="vfill">' + vbox('id="vIn" aria-label="Voucher / POS bill no."', '', r.payment) + '<button type="button" class="btn sm primary" id="vSave">Save</button></span>' : '–');
   var promo = r.promoId ? (spa().promos.filter(function (p) { return p.promoId === r.promoId; })[0] || {}).name || r.promoId : '';
@@ -3583,23 +3634,24 @@ function showHistory(r, host, btn) {
 function setVoidPending(n) { if (spa() && typeof n === 'number') { spa().voidPending = n; } }
 
 /** Any GSA cancels an upcoming booking; the time is free at once. A posted bill then waits for its POS void number (Spa senior). */
+/** 2.10.1: a booking with a POS bill is cancelled ONLY together with its POS void number (same for GSA, Senior GSA, Front Desk Manager). */
 function cancelSpa(r) {
   var reasons = ['Guest changed treatment', 'Guest changed plan', 'Guest unwell', 'Weather', 'Booked by mistake', 'Guest checked out early'];
-  var senior = isSpaSenior();
   var m = openModal('<h3>Cancel this treatment?</h3><p class="sub">' + esc(fmtDate(r.date) + ' · ' + r.start + '–' + r.end + ' · ' + (r.roomNo ? 'Room ' + r.roomNo : r.guestName) + ' · ' + r.serviceEn) + '</p>' +
     '<div class="field"><span>Reason</span><div class="chips" id="cRs">' + reasons.map(function (x) { return '<button type="button" class="chip-btn">' + x + '</button>'; }).join('') + '</div>' +
     '<input class="input" id="cR" maxlength="200" placeholder="Or type the reason"></div>' +
-    (r.posBill ? (senior ? '<label class="field"><span>POS void (cancellation voucher) no. <span class="th">if you have voided it already; or add it later</span></span>' + vbox('id="cV" aria-label="POS void number"', '') + '</label>'
-      : '<p class="sub form-warn">This booking has POS bill ' + esc(r.posBill) + '. After cancelling, a Senior GSA or the Front Desk Manager voids it in the POS and enters the void number.</p>') : '') +
+    (r.posBill ? '<div class="cv-box"><p class="sub"><b>POS bill ' + esc(r.posBill) + '.</b> Void it in the POS first, then type the void (cancellation voucher) number. Without it the booking is <b>not</b> cancelled.</p>' +
+      '<label class="field"><span>POS void (cancellation voucher) no.</span>' + vbox('id="cV" aria-label="POS void number"', '') + '</label></div>' : '') +
     '<p class="sub">The time becomes free straight away. To change the treatment, book the new one after cancelling.</p>' +
     '<p class="err" id="cErr"></p><div class="foot"><button class="btn" data-close>Keep booking</button><button class="btn primary" id="cGo" style="background:var(--danger)">Cancel treatment</button></div>');
   m.box.querySelector('#cRs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; m.box.querySelector('#cR').value = b.textContent; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); };
   m.box.querySelector('#cGo').onclick = function () {
     var why = m.box.querySelector('#cR').value.trim(), vno = m.box.querySelector('#cV') ? vnorm(m.box.querySelector('#cV').value) : '';
     if (!why) { m.box.querySelector('#cErr').textContent = ERR.E_SPA_REASON; return; }
-    act(function () { return api('setSpaStatus', r.spaId, 'CANCEL', why).then(function (x) { return vno ? api('setSpaStatus', r.spaId, 'VOID', vno) : x; }); }, this, 'Cancelling...').then(function (res) {
+    if (r.posBill && !vno) { m.box.querySelector('#cErr').textContent = 'Type the POS void number. Without it the booking stays booked.'; m.box.querySelector('#cV').focus(); return; }
+    act(function () { return api('cancelSpaBooking', r.spaId, why, vno); }, this, 'Cancelling...').then(function (res) {
       setVoidPending(res.voidPending);
-      m.close(); toast('Treatment cancelled. The time is free.' + (r.posBill && !vno ? ' POS bill ' + r.posBill + ' now waits for its void number.' : '')); afterChange(null, r.date);
+      m.close(); toast('Treatment cancelled. The time is free.' + (vno ? ' Void no. ' + res.voidNo + ' saved.' : '')); afterChange(null, r.date);
     }).catch(function (e2) { m.box.querySelector('#cErr').textContent = e2.message; });
   };
 }
@@ -4500,10 +4552,14 @@ function scRentForm(o) {
       var c0 = Object.assign({}, p, { rentalId: cur.rentalId, reserve: true, outAt: cur.outAt, scooterNo: cur.scooterNo || '', size: cur.size, expectedAt: '' });
       return api('saveScooterRental', c0).then(function () { return api('startScooterRental', cur.rentalId, { scooterNo: any ? '' : f.no, agreement: p.agreement, expectedAt: p.expectedAt }); });
     } : function () { return api('saveScooterRental', p); };
-    act(call, btn, 'Saving...').then(function (res) {
+    var done = function (res) {
       m.close(); var r = res.rental;
       scAfter(picking ? 'Scooter #' + r.scooterNo + ' handed out to ' + scWho(r) + '.' : cur ? 'Saved.' : reserve ? 'Reserved ' + (r.scooterNo ? '#' + r.scooterNo : 'a ' + r.size + ' cc scooter') + ' for ' + scWhen(r.outAt) + '.' : 'Scooter #' + r.scooterNo + ' is out with ' + scWho(r) + '.');
-    }).catch(function (e) { err.textContent = e.message; });
+    };
+    act(call, btn, 'Saving...').then(done).catch(function (e) {
+      if (e.code === 'E_SCO_NEEDAPPROVAL' && cur) return scWithApproval(cur, e.message, function (a) { p.approval = a; return api('saveScooterRental', p).then(done); });   // 2.10.2
+      err.textContent = e.message;
+    });
   };
 }
 
@@ -4582,9 +4638,11 @@ function scReturnForm(r) {
     if (res.bad) return;
     if (scMs(f.back) > scNow() + 5 * 60000) return (q('#rtErr').textContent = 'The return time is in the future.');
     var p = { backAt: f.back, promoId: f.promoId || '', payment: f.payment, posted: q('#rtPosted').checked, note: q('#rtNote').value };
-    act(function () { return api('returnScooter', r.rentalId, p); }, this, 'Saving...').then(function (x) {
-      m.close(); scAfter('Scooter #' + r.scooterNo + ' is back: ' + money(x.rental.total) + ' THB' + (p.posted ? '.' : '. Post it in the PMS / take the cash, then tick it.'));
-    }).catch(function (e) { q('#rtErr').textContent = e.message; });
+    var done = function (x) { m.close(); scAfter('Scooter #' + r.scooterNo + ' is back: ' + money(x.rental.total) + ' THB' + (p.posted || x.rental.refunded ? '.' : '. Post it in the PMS / take the cash, then tick it.')); };
+    act(function () { return api('returnScooter', r.rentalId, p); }, this, 'Saving...').then(done).catch(function (e) {
+      if (e.code === 'E_SCO_NEEDAPPROVAL') return scWithApproval(r, e.message, function (a) { p.approval = a; return api('returnScooter', r.rentalId, p).then(done); });   // 2.10.2
+      q('#rtErr').textContent = e.message;
+    });
   };
 }
 
@@ -4610,16 +4668,53 @@ function scResDetails(id) {
   };
 }
 
-function scCancel(r) {
-  var why = r.status === 'RESERVED' ? ['Guest cancelled', 'Booked by mistake', 'Changed to another day'] : ['Rented by mistake', 'Guest changed their mind before leaving'];
-  var m = openModal('<h3>Cancel ' + (r.status === 'RESERVED' ? 'reservation' : 'rental') + '</h3><p class="sub">' + esc((r.scooterNo ? '#' + r.scooterNo : 'Any ' + r.size + ' cc') + ' · ' + scWho(r) + ' · ' + scWhen(r.outAt)) + '</p>' +
+/** 2.10.2 Approval on the spot: a Senior GSA / Front Desk Manager types their own name + PIN (and ticks the refund if money was taken). */
+function scApproveFields(r, paid) {
+  return '<div class="cv-box sc-appr"><p class="sub"><b>Needs approval.</b> A Senior GSA or the Front Desk Manager (not you) types their name and PIN here.</p>' +
+    '<div class="sf-pair"><label class="field"><span>Approved by (name)</span><input class="input" id="apN" maxlength="40" autocomplete="off" placeholder="e.g. Nok"></label>' +
+    '<label class="field"><span>Their PIN</span><input class="input" id="apP" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label></div>' +
+    (paid ? '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="apR"><i></i></span>' + (r.payment === 'CAS' ? 'Cash refunded to the guest (' + money(r.postedAmount) + ' THB)' : 'PMS charge reversed (' + money(r.postedAmount) + ' THB)') + '</label>' : '') + '</div>';
+}
+function scReadApproval(box, paid) {
+  var n = box.querySelector('#apN'), p = box.querySelector('#apP'), rf = box.querySelector('#apR');
+  if (!n) return null;
+  if (!n.value.trim() || !p.value) return { err: 'Ask a Senior GSA or the Front Desk Manager to type their name and PIN.' };
+  if (paid && !(rf && rf.checked)) return { err: 'Tick that the money was refunded / the PMS charge was reversed.' };
+  return { name: n.value.trim(), pin: p.value, refunded: !!(rf && rf.checked) };
+}
+/** For a change or return that lowers the price of a paid rental: ask for approval, then run again. */
+function scWithApproval(r, msg, run) {
+  var m = openModal('<h3>Approval needed</h3><p class="sub">' + esc(msg) + '</p>' + scApproveFields(r, true) + '<p class="err" id="apErr"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="apGo">Approve and save</button></div>');
+  m.box.querySelector('#apGo').onclick = function () {
+    var a = scReadApproval(m.box, true); if (a.err) { m.box.querySelector('#apErr').textContent = a.err; return; }
+    var b = this; busy(b, true, 'Saving...');
+    run(a).then(function () { busy(b, false); m.close(); }, function (e) { busy(b, false); m.box.querySelector('#apErr').textContent = e.message; });
+  };
+}
+
+/* 2.10.2 cancelling: reservation = reason; test ride (10 min, nothing paid) = reason, no charge; otherwise approval (+ refund tick) */
+function scCancel(r, force) {
+  var mins = r.status === 'OUT' ? Math.max(0, Math.round((scNow() - scMs(r.outAt)) / 60000)) : 0, paid = r.posted;
+  var test = r.status === 'OUT' && !paid && mins <= scCfg().test && !force, needs = r.status === 'OUT' && !test;
+  var why = r.status === 'RESERVED' ? ['Guest cancelled', 'Booked by mistake', 'Changed to another day']
+    : test ? ['Guest afraid after test ride', 'Guest changed mind', 'Scooter not suitable', 'Rented by mistake'] : ['Guest changed mind', 'Rented by mistake', 'Scooter problem', 'Guest unwell'];
+  var title = r.status === 'RESERVED' ? 'Cancel reservation' : test ? 'Cancel – not used (test ride)' : 'Cancel rental';
+  var info = r.status === 'RESERVED' ? '' : test ? '<p class="sub ok-line">Out ' + scDur(mins) + ' (within ' + scCfg().test + ' minutes), nothing paid: no charge.</p>'
+    : '<p class="sub form-warn">Out ' + scDur(mins) + (mins > scCfg().test ? ' (more than ' + scCfg().test + ' minutes)' : '') + (paid ? ' · already ' + (r.payment === 'CAS' ? 'paid in cash' : 'posted in the PMS') + ': ' + money(r.postedAmount) + ' THB' : '') + '.</p>';
+  var m = openModal('<h3>' + title + '</h3><p class="sub">' + esc((r.scooterNo ? '#' + r.scooterNo : 'Any ' + r.size + ' cc') + ' · ' + scWho(r) + ' · ' + scWhen(r.outAt)) + '</p>' + info +
     '<div class="chips" id="cnWhy">' + why.map(function (x) { return '<button type="button" class="chip-btn">' + x + '</button>'; }).join('') + '</div>' +
-    '<input class="input" id="cnR" maxlength="200" placeholder="Or type the reason"><p class="err" id="cnErr"></p>' +
-    '<div class="foot"><button class="btn" data-close>Keep it</button><button class="btn primary" id="cnGo" style="background:var(--danger)">Cancel it</button></div>');
-  m.box.querySelector('#cnWhy').onclick = function (e) { var b = e.target.closest('button'); if (b) m.box.querySelector('#cnR').value = b.textContent; };
-  m.box.querySelector('#cnGo').onclick = function () {
-    var w = m.box.querySelector('#cnR').value.trim(); if (!w) { m.box.querySelector('#cnErr').textContent = 'Choose or type the reason.'; return; }
-    act(function () { return api('cancelScooterRental', r.rentalId, w); }, this, 'Cancelling...').then(function () { m.close(); scAfter('Cancelled.'); }).catch(function (e) { m.box.querySelector('#cnErr').textContent = e.message; });
+    '<input class="input" id="cnR" maxlength="200" placeholder="Or type the reason">' + (needs ? scApproveFields(r, paid) : '') + '<p class="err" id="cnErr"></p>' +
+    '<div class="foot">' + (needs ? '<button class="btn" id="cnRet">' + IC('check') + 'Return instead (charged)</button>' : '') + '<button class="btn" data-close>Keep it</button>' +
+    '<button class="btn primary" id="cnGo" style="background:var(--danger)">' + (needs ? 'Approve and cancel' : 'Cancel it') + '</button></div>');
+  var q = function (x) { return m.box.querySelector(x); };
+  q('#cnWhy').onclick = function (e) { var b = e.target.closest('button'); if (b) { q('#cnR').value = b.textContent; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); } };
+  if (q('#cnRet')) q('#cnRet').onclick = function () { m.close(); scReturnForm(r); };
+  q('#cnGo').onclick = function () {
+    var w = q('#cnR').value.trim(); if (!w) { q('#cnErr').textContent = 'Choose or type the reason.'; return; }
+    var a = needs ? scReadApproval(m.box, paid) : null; if (a && a.err) { q('#cnErr').textContent = a.err; return; }
+    act(function () { return api('cancelScooterRental', r.rentalId, w, a); }, this, 'Cancelling...').then(function () { m.close(); scAfter('Cancelled.'); })
+      .catch(function (e) { if (e.code === 'E_SCO_NEEDAPPROVAL' && !needs) { m.close(); scCancel(r, true); } else q('#cnErr').textContent = e.message; });
   };
 }
 
@@ -4766,14 +4861,15 @@ ADMIN.scooter = function (box) {
     box.innerHTML = '<section class="glass panel"><h2 class="ph">Rates (THB) <span class="th">fuel not included</span></h2><div class="scroll-x"><table class="data" id="srT"><thead><tr><th>Size</th><th>1 hour</th><th>Extra half hour</th><th>12 hours</th><th>24 hours</th><th>Late, per started hour</th></tr></thead><tbody>' +
       ['125', '160'].map(function (z) { return '<tr><td><b>' + z + ' cc</b></td>' + cell(z, 'hour') + cell(z, 'half') + cell(z, 'h12') + cell(z, 'h24') + cell(z, 'late') + '</tr>'; }).join('') + '</tbody></table></div>' +
       '<div class="set-grid" style="margin-top:12px"><label class="switch-wrap"><span class="switch"><input type="checkbox" id="srBest"' + (c.best ? ' checked' : '') + '><i></i></span>Best price: never charge more than the next package (e.g. hourly never above 12 hours)</label>' +
-      '<label class="field"><span>Keep a reservation (minutes after the booked time)</span><input class="input" id="srHold" value="' + c.hold + '" inputmode="numeric" style="max-width:120px"></label></div>' +
+      '<label class="field"><span>Keep a reservation (minutes after the booked time)</span><input class="input" id="srHold" value="' + c.hold + '" inputmode="numeric" style="max-width:120px"></label>' +
+      '<label class="field"><span>Test ride: any GSA may cancel within (minutes, nothing paid)</span><input class="input" id="srTest" value="' + c.test + '" inputmode="numeric" style="max-width:120px"></label></div>' +
       '<p class="err" id="srErr"></p><button class="btn primary" id="srSave">Save rates</button></section>' +
       '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Promotions <span class="th">any GSA can apply them; "from days" = rented for at least that many days (24 hours each)</span></h2><div id="spBox"></div><button class="btn sm" id="spAdd" style="margin-top:10px">' + IC('plus') + 'Add promotion</button></section>' +
       '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Scooters <span class="th">plate numbers can also be typed by the GSA on the scooter page</span></h2><div id="ssBox"></div><button class="btn sm" id="ssAdd" style="margin-top:10px">' + IC('plus') + 'Add scooter</button></section>';
     $('srSave').onclick = function () {
       var rates = { '125': {}, '160': {} };
       $('srT').querySelectorAll('input').forEach(function (i) { rates[i.dataset.z][i.dataset.k] = i.value; });
-      act(function () { return api('saveScooterSettings', { rates: rates, best: $('srBest').checked, hold: $('srHold').value }); }, this, 'Saving...').then(function (s) { SC.board.settings = s; $('srErr').textContent = ''; toast('Scooter rates saved.'); })
+      act(function () { return api('saveScooterSettings', { rates: rates, best: $('srBest').checked, hold: $('srHold').value, test: $('srTest').value }); }, this, 'Saving...').then(function (s) { SC.board.settings = s; $('srErr').textContent = ''; toast('Scooter rates saved.'); })
         .catch(function (e) { $('srErr').textContent = e.message; });
     };
     function promos() {
