@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.10.2 · built 2026-12-07 08:28 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.10.3 · built 2026-12-07 09:05 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.10.2";
+  --styles-build:"2.10.3";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -643,6 +643,13 @@ details.marked[open] summary{margin-bottom:10px}
   .topbar{padding-top:10px;padding-bottom:10px}
   .side{top:70px;max-height:calc(100vh - 82px)}
 }
+/* 2.10.3: the ? button needs room: below 1280 px the top bar keeps menu + ? + avatar (clock and theme stay in the avatar menu) */
+@media (max-width:1279px){
+  .topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+  .topbar .optional{display:none}
+  .topbar .tb-left .wordmark{display:none}
+  .nav{justify-self:center;min-width:0;max-width:100%}
+}
 @media (max-width:899px){
   .rest{grid-template-columns:minmax(0,1fr)}
   .side{position:static;max-height:none}
@@ -977,6 +984,61 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 @media (prefers-reduced-motion:reduce){
   .ambient,.card,.overlay,.modal,.menu,.toast,.auth-card,.welcome-card,.tbl.pulse,.sk{animation:none!important;transition:none!important}
 }
+
+/* ===== 2.10.3 Guide (?) and Tell us ===== */
+.g-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
+.g-head h1{line-height:1.3}
+.g-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.g-as{width:230px}.g-as .dd-btn{height:42px;border-radius:999px}
+.g-tabs{margin-bottom:14px}
+.g-tabs button{display:inline-flex;align-items:center;gap:7px}.g-tabs button svg{width:17px;height:17px}
+.g-body{padding:clamp(16px,3vw,34px)}
+.g-doc{max-width:900px;font-size:15.5px;line-height:1.6}
+.g-title{font-size:clamp(26px,3vw,34px);font-weight:400;margin:0}
+.g-intro{margin:2px 0 14px;color:var(--muted)}
+.g-news{margin:0 0 16px;padding:10px 14px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line)}
+.g-news summary{cursor:pointer;font-weight:600}.g-news summary small{color:var(--muted);font-weight:400;margin-left:6px}
+.g-news ul{margin:8px 0 2px;padding-left:18px}.g-news li{margin:3px 0}
+.g-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.g-toc a{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none}
+.g-toc a:hover{background:var(--accent-soft)}
+.g-sec{padding:16px 0 6px;border-top:1px solid var(--line);scroll-margin-top:80px}
+.g-sec:first-of-type{border-top:0}
+.g-sec h3{font-size:18px;font-weight:600;margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.g-who{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#EDE7F8;color:#5B3FA0}
+[data-dark="1"] .g-who{background:rgba(160,130,230,.22);color:#D5C8F5}
+.g-sec p{margin:6px 0}.g-sec ol,.g-sec ul{margin:6px 0;padding-left:22px}.g-sec li{margin:4px 0}
+.g-tb{font-size:14.5px;margin:6px 0}.g-tb td{vertical-align:top;line-height:1.45}.g-tb th{white-space:normal}
+.g-tip{display:flex;gap:8px;align-items:flex-start;padding:8px 12px;border-radius:12px;background:#FDF1C7;color:#6B520C}
+[data-dark="1"] .g-tip{background:rgba(253,241,199,.14);color:#F3DE9C}
+.g-tip svg{width:18px;height:18px;flex:none;margin-top:3px}
+.fb-list{display:flex;flex-direction:column}
+.fb-row{padding:12px 4px;border-top:1px solid var(--line)}.fb-row:first-child{border-top:0}
+.fb-row.st-NEW{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:12px;padding-left:12px}
+.fb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}.fb-meta>span:not(.pill){color:var(--muted)}
+.fb-meta small{color:var(--muted);flex-basis:100%}
+.fb-text{margin:6px 0 8px;white-space:pre-wrap;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.fb-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fb-act .input{flex:1 1 220px;max-width:420px;height:36px}.fb-act small{color:var(--muted)}
+@media (max-width:719px){
+  .g-head{flex-direction:column;align-items:stretch}.g-tools{margin-left:0;justify-content:flex-start}
+  .g-as{width:100%;order:5}
+  .g-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.g-tabs button{flex:none}
+  .g-doc{font-size:15px}
+}
+@media print{
+  #printArea.guide{font-size:10.5pt;line-height:1.45}
+  #printArea.guide .g-ph{display:flex;justify-content:space-between;border-bottom:1px solid #999;padding-bottom:1.5mm;margin-bottom:4mm;font-size:9pt;color:#444}
+  #printArea.guide .g-doc{break-before:page}#printArea.guide .g-doc:first-of-type{break-before:auto}
+  #printArea.guide .g-title{font-size:18pt;margin:0}#printArea.guide .g-intro{color:#444;margin:0 0 3mm}
+  #printArea.guide .g-news{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm;margin-bottom:3mm}#printArea.guide .g-news summary{font-weight:700;list-style:none}
+  #printArea.guide .g-news ul{margin:1mm 0 0;padding-left:5mm}
+  #printArea.guide .g-sec{break-inside:avoid;margin-top:4mm}
+  #printArea.guide h3{font-size:12.5pt;margin:0 0 1.5mm}#printArea.guide .g-who{font-size:8.5pt;font-weight:400;border:1px solid #888;border-radius:3mm;padding:0 2mm;margin-left:2mm}
+  #printArea.guide p{margin:1mm 0}#printArea.guide ol,#printArea.guide ul{margin:1mm 0;padding-left:6mm}
+  #printArea.guide table{width:100%;border-collapse:collapse;margin:1.5mm 0}
+  #printArea.guide th,#printArea.guide td{border:1px solid #888;padding:1.2mm 2mm;text-align:left;vertical-align:top}#printArea.guide th{background:#EFEFEF}
+  #printArea.guide .g-tip{border:1px solid #bbb;border-radius:2mm;padding:1.5mm 3mm}#printArea.guide .g-tip svg{display:none}
+}
 </style>
 
 </head>
@@ -1056,6 +1118,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
     <nav class="seg nav" id="nav" aria-label="Main"></nav>
     <div class="tb-right">
       <span class="chip optional" id="clock" aria-label="Time in Koh Lanta"></span>
+      <button class="icon-btn" id="helpBtn" type="button" data-tip="Guide and Tell us · คู่มือ" aria-label="Help: guides and Tell us" aria-haspopup="menu"></button>
       <button class="icon-btn optional" id="themeBtn" type="button" data-tip="Light / dark" aria-label="Light or dark theme"></button>
       <button class="avatar" id="meBtn" type="button" aria-label="Account menu" aria-haspopup="menu"></button>
     </div>
@@ -1071,7 +1134,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.10.2';
+var UI_VER = '2.10.3';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1104,6 +1167,8 @@ var IC = (function () {
     refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
     scooter: '<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h6.5l2-6h-4l-2 4"/><path d="M15 5h2.5l1 6"/><path d="M5 12h5"/>',
     dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', zones: '<path d="M3 4h18v16H3zM12 4v16M3 12h9"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>', gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.5-3-5-4-5.5-1.5S9 8 12 8zM12 8c1.5-3 5-4 5.5-1.5S15 8 12 8z"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'
   };
   return function (n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (p[n] || '') + '</svg>'; };
@@ -1148,6 +1213,7 @@ var ERR = {
   E_NAME_TAKEN: 'Another user already has that name.',
   E_SPA_NEEDVOID: 'Type the POS void number to cancel this booking.', E_APPROVAL: 'Ask a Senior GSA or the Front Desk Manager to type their name and PIN.',
   E_APPROVER_PIN: 'The approver’s name or PIN is not right.', E_APPROVER_SELF: 'You cannot approve your own cancellation. Ask another Senior GSA or the Front Desk Manager.',
+  E_FB_TEXT: 'Please write a few words.', E_FB_MANY: 'Too many messages today. Please try again tomorrow.', E_FB_NOTFOUND: 'This message is no longer there.', E_FB_STATUS: 'Choose New, Seen or Done.',
   E_APPROVER_ROLE: 'Only a Senior GSA, the Front Desk Manager or an Admin can approve.', E_SCO_REFUND: 'Tick that the money was refunded / the PMS charge was reversed.', E_SCO_TEST: 'Test ride: 0 to 60 minutes.', E_SPA_VOIDSAME: 'Check the void number.',
   E_SCO_NO: 'Choose a scooter.', E_SCO_PAY: 'Choose how the guest pays: Room or Cash.', E_SCO_AGREE: 'Tick "Rental agreement signed" once the guest has signed the paper form.',
   E_SCO_TIME: 'Check the date and time.', E_SCO_PAST: 'That time has already passed. Use Rent scooter for a guest who takes it now.', E_SCO_FUTURE: 'The return time is in the future.',
@@ -1599,6 +1665,8 @@ function boot() {
   $('themeBtn').onclick = toggleTheme;
   $('goHome').onclick = function () { go('home'); };
   $('meBtn').onclick = function () { meMenu(this); };
+  $('helpBtn').innerHTML = IC('help');
+  $('helpBtn').onclick = function () { if (typeof helpMenu === 'function') helpMenu(this); };   // 2.10.3
   setInterval(tickClock, 1000);
   var tok = store.get('adlt_token');
   if (BOOT_MODE === null) {   // GitHub Pages: ask the server (signed-in people go straight on)
@@ -1779,6 +1847,9 @@ var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['sc
 function drawNav() {
   $('nav').innerHTML = NAV.filter(function (n) { return can(n[2]) && (!n[3] || n[3].split('|').some(hasMod)); }).map(function (n) {
     var miss = n[0] === 'spa' && state.boot && state.boot.spa && can('STAFF') ? state.boot.spa.missingToday || 0 : 0;
+    var fbn = n[0] === 'admin' && can('ADMIN') && state.boot ? state.boot.feedbackNew || 0 : 0;   // 2.10.3 new Tell us messages
+    if (fbn) return '<button type="button" data-v="admin" class="' + (state.view === 'admin' ? 'on' : '') + '">' + n[1] +
+      '<span class="nbadge" data-tip="' + fbn + ' new message' + (fbn > 1 ? 's' : '') + ' (Tell us)">' + fbn + '</span></button>';
     if (n[0] === 'scooter' && state.scoOverdue && can('STAFF')) return '<button type="button" data-v="scooter" class="' + (state.view === 'scooter' ? 'on' : '') + '">' + n[1] +
       '<span class="nbadge" data-tip="' + state.scoOverdue + ' scooter' + (state.scoOverdue > 1 ? 's' : '') + ' overdue">' + state.scoOverdue + '</span></button>';
     return '<button type="button" data-v="' + n[0] + '" class="' + (state.view === n[0] ? 'on' : '') + '">' + n[1] +
@@ -1801,7 +1872,8 @@ function roleName(r) { return { VIEWER: 'Viewer', STAFF: 'Staff', MANAGER: 'Mana
 function meMenu(anchor) {
   var dark = document.documentElement.getAttribute('data-dark') === '1';
   var items = [{ group: state.user.userName + ' · ' + roleName(state.user.role) }, { icon: 'key', label: 'Change my PIN', run: changePinModal },
-    { icon: dark ? 'sun' : 'moon', label: dark ? 'Light theme' : 'Dark theme', run: toggleTheme }];
+    { icon: dark ? 'sun' : 'moon', label: dark ? 'Light theme' : 'Dark theme', run: toggleTheme },
+    { icon: 'book', label: 'Guide · คู่มือ', run: function () { go('guide', { g: guideForView() }); } }, { icon: 'chat', label: 'Tell us · บอกเรา', run: tellUs }];
   items.push({ icon: 'door2', label: 'Sign out', run: signOutNow });
   menu(anchor, items);
 }
@@ -1917,14 +1989,16 @@ function statusPill(s) {
 function refreshStats() {
   return apiQuiet('getStartup').then(function (b) {
     state.boot.stats = b.stats; state.boot.events = b.events; state.boot.layouts = b.layouts;
-    if (b.spa && state.boot.spa) { state.boot.spa.missingToday = b.spa.missingToday; drawNav(); }
+    if (b.spa && state.boot.spa) state.boot.spa.missingToday = b.spa.missingToday;
+    state.boot.feedbackNew = b.feedbackNew || 0;
+    drawNav();
   }).catch(function () {});
 }
 
 /* ================= Admin (Bookings · Galas · People) ================= */
 var SERVICES = [['', 'All services'], ['RESTAURANT', 'Gala dinners'], ['SPA', 'Spa'], ['ACTIVITY', 'Outsource activities'], ['TRANSPORT', 'Transportation'], ['SCOOTER', 'Scooter rental']];
 VIEWS.admin = function (v, opts) {
-  var tabs = [['bookings', 'Bookings', 'MANAGER', ''], ['galas', 'Galas', 'MANAGER', 'GALA'], ['spa', 'Spa settings', 'MANAGER', 'SPA'], ['scooter', 'Scooter settings', 'MANAGER', 'SCOOTER'], ['cancels', 'Cancellations', 'MANAGER', ''], ['people', 'People', 'ADMIN', '']].filter(function (t) { return can(t[2]) && (!t[3] || hasMod(t[3])); });
+  var tabs = [['bookings', 'Bookings', 'MANAGER', ''], ['galas', 'Galas', 'MANAGER', 'GALA'], ['spa', 'Spa settings', 'MANAGER', 'SPA'], ['scooter', 'Scooter settings', 'MANAGER', 'SCOOTER'], ['cancels', 'Cancellations', 'MANAGER', ''], ['people', 'People', 'ADMIN', ''], ['feedback', 'Tell us', 'ADMIN', '']].filter(function (t) { return can(t[2]) && (!t[3] || hasMod(t[3])); });
   var tab = opts.tab && tabs.some(function (t) { return t[0] === opts.tab; }) ? opts.tab : (state.adminTab || 'bookings');
   if (!tabs.some(function (t) { return t[0] === tab; })) tab = 'bookings';
   state.adminTab = tab;
@@ -3025,9 +3099,9 @@ function homeTodo() {
   if (!spaOn && !scoOn && !mgrOn) { box.hidden = true; return; }
   var T = state.boot.today;
   HOME_AT = Date.now();
-  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : []]).then(function (parts) {
+  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : [], typeof fbTodoRows === 'function' ? fbTodoRows() : []]).then(function (parts) {
     var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
-    var rows = parts[0].concat(parts[1], parts[2]);
+    var rows = parts[3].concat(parts[0], parts[1], parts[2]);
     drawNav();
     box2.classList.toggle('done', !rows.length);
     box2.innerHTML = rows.length ? rows.join('') : '<div class="todo-row"><span class="ti">' + IC('check') + '</span><span class="tx">All done for now</span></div>';
@@ -3037,6 +3111,7 @@ function homeTodo() {
       var d = b.dataset.do;
       if (/^sco-/.test(d)) return scoTodoClick(d, b.dataset.id);
       if (d === 'mgr-cx') return go('admin', { tab: 'cancels' });
+      if (d === 'fb') return go('admin', { tab: 'feedback' });
       go('spa', { date: T, mode: 'day' });
       if (d === 'fill') quickFill();
       else if (d === 'void') voidList();
@@ -4923,6 +4998,699 @@ ADMIN.scooter = function (box) {
     promos(); scooters();
   }).catch(function (e) { box.innerHTML = '<section class="glass panel"><p class="err">' + esc(e.message) + '</p></section>'; });
 };
+</script>
+
+<!-- HelpPage.html -->
+<script>
+/* =====================================================================
+   2.10.3 Help: the ? button, the guides (English and Thai, written
+   separately) and "Tell us" (messages to the Admin).
+
+   HOW THE GUIDES STAY UP TO DATE
+   - Numbers (opening hours, grace period, rates, test-ride minutes,
+     commission …) are {tokens} filled from the live settings
+     (getGuideFacts), so changing a setting changes the guide.
+   - Every version that changes a rule or a workflow updates GUIDE_EN
+     AND GUIDE_TH here and adds a line to GUIDE_NEWS (CLAUDE.md rule).
+     test/help.test.js checks that both languages have the same
+     sections, so one can never be forgotten.
+
+   Section "who" = the lowest level that sees it:
+   all (everyone, also Viewer / Accounting) · gsa · senior · manager · admin
+   Text: **bold**, {token}. Blocks: "text" = paragraph, {ol:[]}, {ul:[]},
+   {tb:[[head], [row], …]}, {tip:""}, {rates:1} (the scooter price table).
+   ===================================================================== */
+
+var GUIDE_LIST = [
+  { id: 'start', icon: 'home', show: function () { return true; } },
+  { id: 'spa', icon: 'spa', show: function () { return hasMod('SPA'); } },
+  { id: 'scooter', icon: 'scooter', show: function () { return hasMod('SCOOTER'); } },
+  { id: 'gala', icon: 'gala', show: function () { return hasMod('GALA'); } },
+  { id: 'cancels', icon: 'x', show: function () { return hasMod('SPA') || hasMod('SCOOTER') || can('MANAGER'); } },
+  { id: 'accounting', icon: 'coin', show: function () { return hasMod('COMMISSION'); } },
+  { id: 'admin', icon: 'crown', show: function () { return can('MANAGER'); } }
+];
+
+/* ---------------------------- English ---------------------------- */
+var GUIDE_EN = {
+  start: { tab: 'Getting started', title: 'Getting started', intro: 'Signing in, the app, Home, your role and where to get help.', s: [
+    { id: 'signin', who: 'all', h: 'Signing in', b: [
+      { ol: ['Open the GEM link or the GEM app on your phone or computer.',
+        'Tap your name under the Name box (or type it). The last name used on this device is already filled in.',
+        'Type your PIN. GEM signs you in by itself when the last digit is typed.'] },
+      { ul: ['**5 wrong PINs** lock your name for 10 minutes.',
+        'Forgot your PIN? Ask an Admin to set a new one. To change it yourself: tap your initials (top right) › **Change my PIN**.',
+        'On a shared computer, tap your initials › **Sign out** when you leave.',
+        'Never tell anyone your PIN: your name is saved on everything you do.'] }] },
+    { id: 'app', who: 'all', h: 'The GEM app and updates', b: [
+      { ul: ['Install it once: in Chrome, menu ⋮ › **Install app** (computer) or **Add to Home screen** (phone).',
+        'GEM updates itself: it checks every 30 minutes and reloads at a quiet moment, on the same page.',
+        'To update at once: press F5 (computer) or pull the page down (phone).',
+        'The version is shown at the bottom right (now v{ver}).'] }] },
+    { id: 'home', who: 'all', h: 'Home', b: [
+      { ul: ['**Search** (press / on a keyboard): find a guest, room or voucher number in every booking.',
+        '**To do**: only what needs doing now: bookings without a voucher number, holds running, scooters overdue or not posted, cancellations (Managers), new messages (Admin). Nothing to do = "All done for now".',
+        '**Service cards**: only your modules. **Book spa** and **Rent scooter** open the form straight away.'] }] },
+    { id: 'roles', who: 'all', h: 'Your role', b: [
+      { tb: [['Role', 'What you can do'],
+        ['Viewer', 'Look only (for example Accounting).'],
+        ['Staff (GSA)', 'Book, change and cancel bookings before they start; fill in voucher numbers; rent and return scooters.'],
+        ['Senior GSA', 'Like Staff, and: correct bookings, approve scooter cancellations, enter POS void numbers, mark no-shows.'],
+        ['Manager (Front Desk Manager)', 'Like Senior GSA, and: Admin › Bookings, settings and the Cancellations list.'],
+        ['Admin', 'Everything, also People and the Tell us messages.']] },
+      'Your **modules** (Spa, Scooter rental, Gala dinners, Accounting) decide which pages you see. A page is missing? Ask an Admin.'] },
+    { id: 'help', who: 'all', h: 'Help and Tell us', b: [
+      { ul: ['The **?** button (top right) opens the guide of the page you are on, or all guides.',
+        'Switch **English / ไทย** at the top of the guide. **Print / PDF** prints it or saves it as a PDF.',
+        '**Tell us** (in the ? menu): send a problem, an idea or a question about a rule. Only the Admin reads it. Your name is sent with it, so the Admin can ask you more.',
+        'Write what you did, what you expected and the room or booking if there is one. Never write a PIN.'] }] },
+    { id: 'admin', who: 'admin', h: 'Reading the messages (Admin)', b: [
+      'New messages show as a count on the Admin menu and in Home To do. Open **Admin › Tell us**, mark them **Seen** or **Done** and add a short note.'] }
+  ] },
+
+  spa: { tab: 'Spa', title: 'Spa', intro: 'Booking treatments, holds, voucher numbers, changing and cancelling.', s: [
+    { id: 'page', who: 'all', h: 'The Spa page', b: [
+      { ul: ['Open {open}–{close}. Up to **{cap} guests** at the same time. Lengths: {lengths} minutes.',
+        '**Day / Week / Month**. Day view: the places in rows, the hours across, a line for now. Tap an empty spot to book, a booking to open it.',
+        '**Find a free time**: date, guests, treatment and length → the free start times. Tap one to book it.',
+        'The page refreshes by itself every 30 seconds; ⟳ reads it again at once.'] }] },
+    { id: 'book', who: 'gsa', h: 'Book a treatment', b: [
+      { ol: ['Tap **Book spa** (or an empty spot on the chart).',
+        'Start time: tap the clock, or type 815 or 8.15. Times that are not possible are crossed out with the reason.',
+        'One row per guest: treatment and length. The price follows the menu.',
+        'Room number and guest name.',
+        'Payment: **Room**, **Cash** or **Free**.',
+        'Voucher / bill number: now or later (type only the 5 digits).',
+        '**Save**. Print the Thai slip for the masseuse from the booking window when needed.'] }] },
+    { id: 'hold', who: 'gsa', h: 'Hold the time (grace period)', b: [
+      'For a guest who is still deciding. Only the time, the guests and the length; the treatment stays **Not chosen yet**, no payment, no voucher.',
+      { ul: ['The place is kept until **{hold} minutes after the start time**, then it frees itself (listed as "Holds released").',
+        'When the guest comes: open the hold › **Confirm booking** › choose the treatment and payment.',
+        'A guest who already knows the treatment is booked with **Book**, not Hold.'] }] },
+    { id: 'voucher', who: 'gsa', h: 'Voucher and bill numbers', b: [
+      { tb: [['Payment', 'Bill number', 'You type'], ['Room or Free', 'FOROOM-XXXXX-SP', '5 digits, e.g. 05322'], ['Cash', 'ABB-XXXXX-SP', '5 digits, e.g. 00412']] },
+      { ul: ['A cash number on a room booking (or the other way round) is refused.',
+        'Every booking without a number (yesterday, today and upcoming) shows in orange: the count on the Spa menu, Home To do, and **Fill in now** (one list for all numbers; Enter goes to the next row).'] }] },
+    { id: 'change', who: 'gsa', h: 'Changing a booking', b: [
+      { tb: [['What', 'Who', 'When'],
+        ['Date, time, room, guest, note', 'Any GSA', 'Before the treatment starts'],
+        ['Treatment, length, payment, promotion', 'Nobody: cancel and book again', 'A hold can still be changed'],
+        ['Anything after the start', 'Senior GSA / Front Desk Manager (Correct booking, No-show)', 'Any time']] },
+      { tip: 'A typo in the guest name is a change, not a cancellation.' }] },
+    { id: 'cancel', who: 'gsa', h: 'Cancelling a spa booking', b: [
+      { ol: ['Open the booking › **Cancel** › choose or type the reason.',
+        'Bill already posted (voucher number entered)? Void it in the POS first, then type the **POS void number** in the Cancel window. Without it the booking stays booked.',
+        'No bill posted yet, or a hold: the reason is enough.'] },
+      'After the treatment has started nobody can cancel; only a no-show can be marked. See also the **Cancellations** guide.'] },
+    { id: 'senior', who: 'senior', h: 'Senior GSA and Front Desk Manager', b: [
+      { ul: ['**Correct booking**: treatment, length, payment, promotion and bill number, also after the start. A reason is required; Accounting sees a purple "Corrected" mark.',
+        'Correct a voucher number that was already entered.',
+        'Mark a **no-show** (and undo it).',
+        'Old cancellations still waiting for a POS void number: banner on the Spa page.'] }] },
+    { id: 'manager', who: 'manager', h: 'Managers', b: [
+      { ul: ['**Time off** (⋯ on the Spa page): a masseuse\'s holiday or break. It takes a place on the chart.',
+        '**Admin › Spa settings**: opening hours, places, grace period, menu and prices, masseuses, promotions, commission.'] }] }
+  ] },
+
+  scooter: { tab: 'Scooters', title: 'Scooter rental', intro: 'Renting, reserving, returning, charges and cancelling.', s: [
+    { id: 'board', who: 'all', h: 'The board', b: [
+      { tb: [['Colour', 'Means'], ['White', 'Available'], ['Blue', 'Out (room and time back)'], ['Red', 'Overdue'], ['Yellow', 'Reserved (pick-up within the hour)'], ['Grey, dashed', 'Out of service']] },
+      'Filter 125 / 160 cc. The board refreshes by itself every 30 seconds.'] },
+    { id: 'rates', who: 'all', h: 'Rates and charges (THB)', b: [{ rates: 1 },
+      { ul: ['**Hourly**: at least 1 hour; after that 1–30 extra minutes = +½ hour, 31–59 = +1 hour (2 h 20 min = 2½ hours).',
+        '**12 hours / 24 hours × days**: the package price. Back late = the late fee for every started hour.',
+        '**Best price** is {best}: the guest never pays more than the next package.',
+        'Fuel is not included. GEM works out the charge at the return.'] }] },
+    { id: 'rent', who: 'gsa', h: 'Rent a scooter now', b: [
+      { ol: ['Tap a white scooter (or **Rent scooter** on Home).',
+        'Room number and guest name.',
+        'Rate: **Hourly** (with the expected time back), **12 hours** or **24 hours × days**.',
+        'Promotion, if the rental is long enough.',
+        'Payment: **Room** or **Cash**.',
+        'Tick **Rental agreement signed (paper form)** › **Rent out**.'] }] },
+    { id: 'reserve', who: 'gsa', h: 'Reserve ahead', b: [
+      { ul: ['**Reserve** › a scooter number or **Any 125 / 160 cc** › date and time › rate, guest and payment.',
+          'Kept until **{scoHold} minutes after the booked time**, then released by itself.',
+          'At pick-up: open the reservation (yellow) › **Pick up now** › choose the scooter if only a size was booked › tick the agreement › **Hand out the key**.'] }] },
+    { id: 'return', who: 'gsa', h: 'Return', b: [
+      { ol: ['Tap the blue or red scooter › **Return**.',
+        'Check the time back (now, or change it). GEM shows the time used, what it is charged as, late hours, promotion and the total.',
+        'Room or Cash. Tick **Charged to the room in the PMS** or **Cash received** if done now.'] },
+      'Not ticked = it stays on the **not posted yet** list (Scooter page and Home To do) until someone ticks it.'] },
+    { id: 'other', who: 'gsa', h: 'Also', b: [
+      { ul: ['**Extend / change**: more days or a later time back.',
+        '**Swap scooter** (breakdown): the rental moves to another scooter; the old one can go out of service.',
+        '**Out of service** with the reason, and back in service. Plate number: tap the scooter.',
+        '**History** per rental and per scooter; ⋯ › **History and report** (Room and Cash totals, not posted, Excel).'] }] },
+    { id: 'cancel', who: 'gsa', h: 'Cancelling a scooter', b: [
+      { tb: [['Situation', 'What to do'],
+        ['Reservation not picked up', 'Any GSA: **Cancel** with the reason.'],
+        ['Test ride: out less than {test} minutes, nothing paid or posted', 'Any GSA: **Cancel – not used (test ride)**. No charge.'],
+        ['Out longer, or money already taken', 'The GSA cannot cancel alone: **Return instead (charged)**, or cancel with the approval of a Senior GSA / Front Desk Manager.']] },
+      'Lowering the price of a paid rental (fewer days, a promotion, a return total below what was paid) needs the same approval.'] },
+    { id: 'approve', who: 'senior', h: 'Approving (Senior GSA, Front Desk Manager)', b: [
+      { ol: ['Come to the GSA\'s screen. Check the reason with the GSA and the guest.',
+        'Type **your own name and PIN** in the approval box.',
+        'If money was taken: refund the cash or reverse the PMS charge first, then tick **Cash refunded / PMS charge reversed**.'] },
+      { ul: ['You cannot approve your own cancellation. 5 wrong PINs lock your name for 10 minutes.',
+        'Every approval is listed in **Admin › Cancellations** with your name.'] }] },
+    { id: 'settings', who: 'manager', h: 'Scooter settings (Managers)', b: [
+      '**Admin › Scooter settings**: rates, best price on or off, reservation kept ({scoHold} min), test ride ({test} min), promotions by number of days, scooters and plate numbers.'] }
+  ] },
+
+  gala: { tab: 'Gala', title: 'Gala dinners', intro: 'Table bookings for the Christmas and New Year gala dinners.', s: [
+    { id: 'floor', who: 'all', h: 'The floor map', b: [
+      { ul: ['Switch Christmas / New Year at the top. Zones as tabs, or **Whole floor**.',
+        'Colours: **Available**, **Reserved**, **On dine** (seated). The list on the side shows every booking.'] }] },
+    { id: 'book', who: 'gsa', h: 'Book a table', b: [
+      { ol: ['Tap a free table.', 'Guest name, room number, adults and children, phone, note (e.g. vegetarian, high chair).', '**Save**.'] },
+      { ul: ['One booking = the whole table.', 'More guests than seats is allowed: GEM says how many chairs to add.'] }] },
+    { id: 'night', who: 'gsa', h: 'On the night', b: [
+      { ul: ['**Seat guests** when they arrive (On dine).', '**Mark left** when they leave; **Seat again** if needed.'] }] },
+    { id: 'change', who: 'gsa', h: 'Changing and cancelling', b: [
+      { ul: ['Staff and Managers change or cancel **their own** bookings. An Admin can change anyone\'s (for example when the booker is off duty).',
+        'Anyone on staff can seat a party.'] }] },
+    { id: 'manager', who: 'manager', h: 'Managers', b: [
+      { ul: ['**Admin › Galas**: create a gala, open or close it, price per guest.', '**Edit floor plan** on the Gala page: tables, seats and zones.'] }] }
+  ] },
+
+  cancels: { tab: 'Cancellations', title: 'Cancellations and approvals', intro: 'All cancelling rules in one place. Every cancellation shows who, when, why and what happened to the money.', s: [
+    { id: 'why', who: 'all', h: 'Why these rules', b: [
+      'A booking that was paid and then cancelled must always show where the money went: a POS void number (spa) or a refund / reversed charge (scooter). This protects the guest, the resort and you.'] },
+    { id: 'spa', who: 'gsa', h: 'Spa', b: [
+      { tb: [['Booking', 'Who can cancel', 'What is needed'],
+        ['Not started, no bill posted (or a hold)', 'Any GSA, Senior GSA, Front Desk Manager', 'The reason'],
+        ['Not started, bill posted', 'Any GSA, Senior GSA, Front Desk Manager', 'The reason + the **POS void number** (void in the POS first)'],
+        ['Treatment started', 'Nobody', 'Only a **no-show** (Senior GSA / Front Desk Manager)']] }] },
+    { id: 'scooter', who: 'gsa', h: 'Scooter', b: [
+      { tb: [['Rental', 'Who can cancel', 'What is needed'],
+        ['Reservation not picked up', 'Any GSA', 'The reason'],
+        ['Out less than {test} min, nothing paid or posted', 'Any GSA', 'The reason (test ride); no charge'],
+        ['Out longer, or paid / posted', 'GSA + approval', 'Name and PIN of a Senior GSA / Front Desk Manager / Admin; **Cash refunded** tick if money was taken'],
+        ['Lowering a paid price', 'GSA + approval', 'The same approval and refund tick']] }] },
+    { id: 'approver', who: 'senior', h: 'If you approve', b: [
+      { ul: ['Approve only what you have checked yourself. Your name is saved on it.',
+        'Never give your PIN to a GSA to type for you.',
+        'Refund or reverse the charge first, then tick.'] }] },
+    { id: 'list', who: 'manager', h: 'The Cancellations list (Managers, Admin)', b: [
+      { ul: ['**Admin › Cancellations**: choose the dates, Spa or Scooter; count per person; Excel (.csv).',
+        'Highlighted rows: an approval, a refund, or a posted spa bill still without a void number.',
+        'Home To do shows "N cancellations today" with **Review**.',
+        'Good habit: check yesterday\'s list every morning. Many cancellations by one person = talk with them.'] }] }
+  ] },
+
+  accounting: { tab: 'Accounting', title: 'Accounting', intro: 'Spa commission, voucher history, the PMS check and scooter money.', s: [
+    { id: 'page', who: 'all', h: 'The Accounting page', b: [
+      'Tabs: **Spa commission** · **Voucher history** · **PMS check**. Outsource payments come later with Activities and Transportation.'] },
+    { id: 'commission', who: 'all', h: 'Spa commission (every 15 days)', b: [
+      { ol: ['Choose the period with ‹ › (1–15 and 16–end of the month, by treatment date).',
+        'Tick the vouchers of one masseuse (or type the bill number and press Enter).',
+        'Tap her name once: every ticked voucher is marked. **Tick all without a masseuse** selects every open voucher.',
+        'Marked vouchers move down. Tap another name to change it, the same name to move it back.'] },
+      { tb: [['Item', 'Rule'],
+        ['Base', 'Price ÷ 1.177 (before 10% service and 7% VAT)'],
+        ['Commission', '{rate}% of the base, or the promotion\'s fixed amount (complimentary 15 min = fixed amount)'],
+        ['Withholding tax', '{wht}%'],
+        ['Free (FOC)', 'Uses the treatment value; can be switched off one by one']] }] },
+    { id: 'check', who: 'all', h: 'Double check with the POS / PMS', b: [
+      'Treatments in the period − those sold in an earlier period + those sold now for later dates = the expected POS / PMS spa total (before 10% + 7%, FOC = 0).',
+      'Type the POS / PMS total: the difference shows at once. **Save the check** keeps it (who, when, difference, note).'] },
+    { id: 'attach', who: 'all', h: 'A voucher that is on no booking', b: [
+      'Type the bill number from the voucher copy. If no booking has it, GEM lists the bookings of the period without a number: pick the right one › **Attach**.',
+      'A purple **Corrected** mark = a Senior GSA / Front Desk Manager corrected the booking. Its History shows old → new and why.'] },
+    { id: 'pms', who: 'all', h: 'PMS check', b: [
+      { ol: ['Download the PMS spa **outlet reservation** report (Excel .xlsx is best).',
+        'Accounting › **PMS check** › upload it.',
+        'GEM sorts every bill: Matched · Amount differs · In the PMS, not in GEM · In GEM, not in the PMS · Voids · Bookings without a number · Cash, day by day.',
+        '**Excel (to check)** downloads every line that needs attention.'] }] },
+    { id: 'history', who: 'all', h: 'Voucher history and reports', b: [
+      { ul: ['**Voucher history**: by month or year; filter by masseuse, status (Marked, Not marked, No-show, Cancelled) and bill / room / guest; totals.',
+        '**Print / PDF**: A4, summary first, then one page per masseuse with tax, net and a signature line.',
+        '**Excel**: download a .csv, or copy the table and paste it into Excel.'] }] },
+    { id: 'scooter', who: 'all', h: 'Scooter money', b: [
+      { ul: ['Room charges are posted by hand in the PMS (no bill number); cash is ticked **Cash received**.',
+        'Scooter page › ⋯ **History and report**: Room and Cash totals, discounts, not posted yet, Excel (needs the Scooter module).',
+        'Cancelled rentals with a refund are in **Admin › Cancellations** (Managers).'] }] },
+    { id: 'close', who: 'all', h: 'End of period checklist', b: [
+      { ol: ['No booking without a voucher number (orange count = 0).',
+        'Every cancelled posted bill has its POS void number.',
+        'PMS check: nothing left that needs attention, or each line explained.',
+        'Every voucher marked to a masseuse; **Save the check**.',
+        'Print the report; the masseuses sign.'] }] }
+  ] },
+
+  admin: { tab: 'Admin', title: 'Admin', intro: 'Bookings, settings, people and messages.', s: [
+    { id: 'bookings', who: 'manager', h: 'Bookings', b: [
+      '**Admin › Bookings**: every booking of every service by dates, service, guest, room or voucher; cancelled ones too; Excel.'] },
+    { id: 'settings', who: 'manager', h: 'Settings', b: [
+      { ul: ['**Spa settings**: open {open}–{close}, {cap} places, grace period {hold} min, lengths, menu and prices, masseuses, promotions, commission {rate}%, tax {wht}%.',
+        '**Scooter settings**: rates, best price, reservation kept {scoHold} min, test ride {test} min, promotions, scooters and plates.',
+        '**Galas**: create, open or close.'] }] },
+    { id: 'people', who: 'admin', h: 'People', b: [
+      { ul: ['**Add a person**: name (add an initial when two people share a first name), role, PIN, modules.',
+        'The **Spa senior** switch = Senior GSA (correct bookings, approve).',
+        'Someone leaves: switch them off instead of deleting; their name stays on their bookings.',
+        'Forgotten PIN: set a new one; their other devices are signed out.'] }] },
+    { id: 'feedback', who: 'admin', h: 'Tell us messages', b: [
+      { ul: ['**Admin › Tell us**: every message with the name, page, version and type. New ones are counted on the Admin menu and in Home To do.',
+        'Mark **Seen** when read and **Done** when handled; add a short note (e.g. "fixed in 2.10.4").'] }] },
+    { id: 'guide', who: 'admin', h: 'Keeping the guides up to date', b: [
+      { ul: ['Numbers (hours, minutes, rates, commission) come from the settings: change a setting and the guide changes with it.',
+        'Every new GEM version updates the guide texts in English and Thai and adds a line under **What\'s new**.',
+        'A rule changed without a new version? Send it with **Tell us** (type: Rule) so it goes into the next version.'] }] }
+  ] }
+};
+
+/* ------------------------------ ไทย ------------------------------ */
+var GUIDE_TH = {
+  start: { tab: 'เริ่มต้นใช้งาน', title: 'เริ่มต้นใช้งาน', intro: 'การเข้าสู่ระบบ แอป หน้าแรก บทบาทของคุณ และการขอความช่วยเหลือ', s: [
+    { id: 'signin', who: 'all', h: 'การเข้าสู่ระบบ', b: [
+      { ol: ['เปิดลิงก์ GEM หรือแอป GEM บนโทรศัพท์หรือคอมพิวเตอร์',
+        'แตะชื่อของคุณใต้ช่อง Name (หรือพิมพ์ชื่อ) ชื่อล่าสุดที่ใช้บนเครื่องนี้จะกรอกไว้ให้แล้ว',
+        'พิมพ์รหัส PIN ระบบจะเข้าสู่ระบบให้เองเมื่อพิมพ์ตัวเลขตัวสุดท้าย'] },
+      { ul: ['**ใส่ PIN ผิด 5 ครั้ง** ชื่อของคุณจะถูกล็อก 10 นาที',
+        'ลืม PIN? ขอให้ Admin ตั้งรหัสใหม่ให้ เปลี่ยนเอง: แตะตัวอักษรย่อชื่อ (มุมขวาบน) › **Change my PIN**',
+        'ถ้าใช้คอมพิวเตอร์ร่วมกัน ให้แตะตัวอักษรย่อชื่อ › **Sign out** ก่อนลุกออก',
+        'ห้ามบอก PIN กับใคร เพราะชื่อของคุณจะถูกบันทึกในทุกอย่างที่ทำ'] }] },
+    { id: 'app', who: 'all', h: 'แอป GEM และการอัปเดต', b: [
+      { ul: ['ติดตั้งครั้งเดียว: ใน Chrome กดเมนู ⋮ › **Install app** (คอมพิวเตอร์) หรือ **Add to Home screen** (โทรศัพท์)',
+        'GEM อัปเดตตัวเอง: ตรวจทุก 30 นาที และโหลดใหม่ในจังหวะที่ไม่มีใครใช้งาน โดยกลับมาที่หน้าเดิม',
+        'ต้องการอัปเดตทันที: กด F5 (คอมพิวเตอร์) หรือดึงหน้าจอลง (โทรศัพท์)',
+        'เวอร์ชันแสดงที่มุมขวาล่าง (ตอนนี้ v{ver})'] }] },
+    { id: 'home', who: 'all', h: 'หน้าแรก (Home)', b: [
+      { ul: ['**ค้นหา** (กด / บนคีย์บอร์ด): หาชื่อแขก เลขห้อง หรือเลขวอเชอร์ ในการจองทั้งหมด',
+        '**To do**: แสดงเฉพาะงานที่ต้องทำตอนนี้ เช่น การจองที่ยังไม่มีเลขวอเชอร์ การกันเวลาที่ยังค้างอยู่ รถเกินเวลาหรือยังไม่ได้ลงบิล การยกเลิก (ผู้จัดการ) ข้อความใหม่ (Admin) ถ้าไม่มีงาน จะขึ้นว่า "All done for now"',
+        '**การ์ดบริการ**: แสดงเฉพาะโมดูลของคุณ ปุ่ม **Book spa** และ **Rent scooter** เปิดฟอร์มได้ทันที'] }] },
+    { id: 'roles', who: 'all', h: 'บทบาทของคุณ', b: [
+      { tb: [['บทบาท', 'ทำอะไรได้บ้าง'],
+        ['Viewer', 'ดูอย่างเดียว (เช่น ฝ่ายบัญชี)'],
+        ['Staff (GSA)', 'จอง แก้ไข และยกเลิกการจองก่อนเริ่มบริการ กรอกเลขวอเชอร์ ให้เช่าและรับคืนรถ'],
+        ['Senior GSA', 'เหมือน Staff และ: แก้ไขการจอง (Correct booking) อนุมัติการยกเลิกรถ ใส่เลข Void ของ POS บันทึก No-show'],
+        ['Manager (ผู้จัดการแผนกต้อนรับ)', 'เหมือน Senior GSA และ: Admin › Bookings การตั้งค่า และรายการยกเลิก'],
+        ['Admin', 'ทำได้ทุกอย่าง รวมถึง People และข้อความ Tell us']] },
+      '**โมดูล** ของคุณ (Spa, Scooter rental, Gala dinners, Accounting) กำหนดว่าคุณเห็นหน้าไหนบ้าง ถ้าหน้าไหนหายไป ให้ถาม Admin'] },
+    { id: 'help', who: 'all', h: 'ความช่วยเหลือ และ Tell us', b: [
+      { ul: ['ปุ่ม **?** (มุมขวาบน) เปิดคู่มือของหน้าที่คุณอยู่ หรือคู่มือทั้งหมด',
+        'สลับ **English / ไทย** ได้ที่ด้านบนของคู่มือ ปุ่ม **Print / PDF** ใช้พิมพ์หรือบันทึกเป็น PDF',
+        '**Tell us** (ในเมนู ?): ส่งปัญหา ไอเดีย หรือคำถามเรื่องกฎ มีเพียง Admin ที่อ่านได้ ชื่อของคุณจะส่งไปด้วย เพื่อให้ Admin ถามรายละเอียดเพิ่มได้',
+        'เขียนว่าทำอะไร คาดว่าจะเกิดอะไร และเลขห้องหรือการจองถ้ามี ห้ามเขียน PIN'] }] },
+    { id: 'admin', who: 'admin', h: 'การอ่านข้อความ (Admin)', b: [
+      'ข้อความใหม่จะแสดงเป็นตัวเลขที่เมนู Admin และใน To do ของหน้าแรก เปิด **Admin › Tell us** แล้วกด **Seen** หรือ **Done** พร้อมเขียนบันทึกสั้น ๆ'] }
+  ] },
+
+  spa: { tab: 'สปา', title: 'สปา', intro: 'การจองทรีตเมนต์ การกันเวลา เลขวอเชอร์ การแก้ไข และการยกเลิก', s: [
+    { id: 'page', who: 'all', h: 'หน้าสปา', b: [
+      { ul: ['เปิด {open}–{close} รับแขกพร้อมกันได้สูงสุด **{cap} คน** ระยะเวลา: {lengths} นาที',
+        '**Day / Week / Month** มุมมองรายวัน: แถวคือที่นวด คอลัมน์คือชั่วโมง มีเส้นบอกเวลาปัจจุบัน แตะช่องว่างเพื่อจอง แตะการจองเพื่อเปิดดู',
+        '**Find a free time**: เลือกวันที่ จำนวนแขก ทรีตเมนต์ และระยะเวลา → ระบบแสดงเวลาว่าง แตะเพื่อจองได้เลย',
+        'หน้านี้รีเฟรชเองทุก 30 วินาที ปุ่ม ⟳ โหลดใหม่ทันที'] }] },
+    { id: 'book', who: 'gsa', h: 'จองทรีตเมนต์', b: [
+      { ol: ['กด **Book spa** (หรือแตะช่องว่างในตาราง)',
+        'เวลาเริ่ม: แตะรูปนาฬิกา หรือพิมพ์ 815 หรือ 8.15 เวลาที่จองไม่ได้จะถูกขีดฆ่าพร้อมเหตุผล',
+        'หนึ่งแถวต่อแขกหนึ่งคน: ทรีตเมนต์และระยะเวลา ราคาจะตามเมนู',
+        'เลขห้องและชื่อแขก',
+        'การชำระ: **Room** (ลงห้อง) **Cash** (เงินสด) หรือ **Free** (ฟรี)',
+        'เลขวอเชอร์ / เลขบิล: ใส่ตอนนี้หรือภายหลังก็ได้ (พิมพ์แค่ตัวเลข 5 หลัก)',
+        'กด **Save** พิมพ์ใบสั่งนวดภาษาไทยให้หมอนวดได้จากหน้าต่างการจอง'] }] },
+    { id: 'hold', who: 'gsa', h: 'กันเวลาไว้ (Grace period)', b: [
+      'สำหรับแขกที่ยังตัดสินใจไม่ได้ ใส่แค่เวลา จำนวนแขก และระยะเวลา ทรีตเมนต์ให้เป็น **Not chosen yet** ไม่ต้องใส่การชำระเงินหรือวอเชอร์',
+      { ul: ['ระบบกันที่ไว้จนถึง **{hold} นาทีหลังเวลาเริ่ม** จากนั้นจะปล่อยเอง (แสดงใน "Holds released")',
+        'เมื่อแขกมา: เปิดรายการที่กันไว้ › **Confirm booking** › เลือกทรีตเมนต์และการชำระ',
+        'แขกที่รู้แล้วว่าจะทำทรีตเมนต์อะไร ให้จองด้วย **Book** ไม่ใช่ Hold'] }] },
+    { id: 'voucher', who: 'gsa', h: 'เลขวอเชอร์และเลขบิล', b: [
+      { tb: [['การชำระ', 'เลขบิล', 'สิ่งที่พิมพ์'], ['Room หรือ Free', 'FOROOM-XXXXX-SP', 'ตัวเลข 5 หลัก เช่น 05322'], ['Cash', 'ABB-XXXXX-SP', 'ตัวเลข 5 หลัก เช่น 00412']] },
+      { ul: ['เลขบิลเงินสดในการจองแบบลงห้อง (หรือกลับกัน) ระบบจะไม่รับ',
+        'การจองที่ยังไม่มีเลข (เมื่อวาน วันนี้ และวันถัดไป) จะแสดงเป็นสีส้ม: ตัวเลขที่เมนู Spa, To do ในหน้าแรก และปุ่ม **Fill in now** (กรอกทุกเลขในรายการเดียว กด Enter เพื่อไปแถวถัดไป)'] }] },
+    { id: 'change', who: 'gsa', h: 'การแก้ไขการจอง', b: [
+      { tb: [['แก้อะไร', 'ใครทำได้', 'เมื่อไร'],
+        ['วันที่ เวลา ห้อง ชื่อแขก หมายเหตุ', 'GSA ทุกคน', 'ก่อนเริ่มทรีตเมนต์'],
+        ['ทรีตเมนต์ ระยะเวลา การชำระ โปรโมชั่น', 'ไม่มีใครแก้ได้: ยกเลิกแล้วจองใหม่', 'รายการที่กันเวลาไว้ยังแก้ได้'],
+        ['ทุกอย่างหลังเริ่มทรีตเมนต์', 'Senior GSA / ผู้จัดการแผนกต้อนรับ (Correct booking, No-show)', 'ได้ทุกเวลา']] },
+      { tip: 'พิมพ์ชื่อแขกผิด ให้แก้ไข ไม่ต้องยกเลิก' }] },
+    { id: 'cancel', who: 'gsa', h: 'การยกเลิกการจองสปา', b: [
+      { ol: ['เปิดการจอง › **Cancel** › เลือกหรือพิมพ์เหตุผล',
+        'ถ้าลงบิลแล้ว (มีเลขวอเชอร์): ให้ Void บิลใน POS ก่อน แล้วพิมพ์ **เลข Void ของ POS** ในหน้าต่าง Cancel ถ้าไม่มีเลขนี้ การจองจะยังไม่ถูกยกเลิก',
+        'ยังไม่ได้ลงบิล หรือเป็นรายการกันเวลา: ใส่เหตุผลอย่างเดียวพอ'] },
+      'เมื่อทรีตเมนต์เริ่มแล้ว ไม่มีใครยกเลิกได้ บันทึกได้แค่ No-show ดูเพิ่มเติมในคู่มือ **การยกเลิก**'] },
+    { id: 'senior', who: 'senior', h: 'Senior GSA และผู้จัดการแผนกต้อนรับ', b: [
+      { ul: ['**Correct booking**: แก้ทรีตเมนต์ ระยะเวลา การชำระ โปรโมชั่น และเลขบิล ได้แม้หลังเริ่มแล้ว ต้องใส่เหตุผล ฝ่ายบัญชีจะเห็นเครื่องหมาย "Corrected" สีม่วง',
+        'แก้เลขวอเชอร์ที่กรอกไปแล้ว',
+        'บันทึก **No-show** (และยกเลิกการบันทึกได้)',
+        'การยกเลิกเก่าที่ยังรอเลข Void ของ POS: มีแถบแจ้งเตือนในหน้าสปา'] }] },
+    { id: 'manager', who: 'manager', h: 'ผู้จัดการ', b: [
+      { ul: ['**Time off** (⋯ ในหน้าสปา): วันหยุดหรือเวลาพักของหมอนวด จะกินที่ในตาราง',
+        '**Admin › Spa settings**: เวลาเปิดปิด จำนวนที่ Grace period เมนูและราคา หมอนวด โปรโมชั่น ค่าคอมมิชชั่น'] }] }
+  ] },
+
+  scooter: { tab: 'รถจักรยานยนต์', title: 'เช่ารถจักรยานยนต์', intro: 'การให้เช่า การจองล่วงหน้า การรับคืน ค่าเช่า และการยกเลิก', s: [
+    { id: 'board', who: 'all', h: 'กระดานรถ', b: [
+      { tb: [['สี', 'ความหมาย'], ['ขาว', 'ว่าง'], ['ฟ้า', 'ออกไปแล้ว (เลขห้องและเวลาคืน)'], ['แดง', 'เกินเวลา'], ['เหลือง', 'จองไว้ (มารับภายในชั่วโมงนี้)'], ['เทา เส้นประ', 'งดใช้งาน']] },
+      'กรอง 125 / 160 cc กระดานรีเฟรชเองทุก 30 วินาที'] },
+    { id: 'rates', who: 'all', h: 'อัตราค่าเช่า (บาท)', b: [{ rates: 1 },
+      { ul: ['**รายชั่วโมง**: ขั้นต่ำ 1 ชั่วโมง หลังจากนั้นเกิน 1–30 นาที = +ครึ่งชั่วโมง, 31–59 นาที = +1 ชั่วโมง (2 ชม. 20 นาที = 2 ชม. ครึ่ง)',
+        '**12 ชั่วโมง / 24 ชั่วโมง × วัน**: ราคาแพ็กเกจ คืนช้า = ค่าปรับทุกชั่วโมงที่เริ่มนับ',
+        '**ราคาดีที่สุด (Best price)** {best}: แขกจะไม่จ่ายเกินราคาแพ็กเกจถัดไป',
+        'ไม่รวมน้ำมัน ระบบคิดค่าเช่าให้ตอนรับคืน'] }] },
+    { id: 'rent', who: 'gsa', h: 'ให้เช่าตอนนี้', b: [
+      { ol: ['แตะรถสีขาว (หรือ **Rent scooter** ในหน้าแรก)',
+        'เลขห้องและชื่อแขก',
+        'อัตรา: **Hourly** (ใส่เวลาที่คาดว่าจะคืน) **12 hours** หรือ **24 hours × days**',
+        'โปรโมชั่น ถ้าเช่านานพอ',
+        'การชำระ: **Room** หรือ **Cash**',
+        'ติ๊ก **Rental agreement signed (paper form)** › **Rent out**'] }] },
+    { id: 'reserve', who: 'gsa', h: 'จองล่วงหน้า', b: [
+      { ul: ['**Reserve** › เลือกเลขรถ หรือ **Any 125 / 160 cc** › วันที่และเวลา › อัตรา แขก และการชำระ',
+        'ระบบเก็บไว้จนถึง **{scoHold} นาทีหลังเวลาที่จอง** แล้วปล่อยเอง',
+        'ตอนมารับ: เปิดรายการจอง (สีเหลือง) › **Pick up now** › เลือกคันถ้าจองแค่ขนาด › ติ๊กสัญญา › **Hand out the key**'] }] },
+    { id: 'return', who: 'gsa', h: 'รับคืน', b: [
+      { ol: ['แตะรถสีฟ้าหรือแดง › **Return**',
+        'ตรวจเวลาคืน (ตอนนี้ หรือแก้ได้) ระบบแสดงเวลาที่ใช้ คิดเป็นแบบไหน ชั่วโมงที่เกิน โปรโมชั่น และยอดรวม',
+        'Room หรือ Cash ติ๊ก **Charged to the room in the PMS** หรือ **Cash received** ถ้าทำแล้ว'] },
+      'ถ้าไม่ติ๊ก รายการจะค้างอยู่ใน **not posted yet** (หน้ารถและ To do ในหน้าแรก) จนกว่าจะมีคนติ๊ก'] },
+    { id: 'other', who: 'gsa', h: 'อื่น ๆ', b: [
+      { ul: ['**Extend / change**: เพิ่มวัน หรือเลื่อนเวลาคืน',
+        '**Swap scooter** (รถเสีย): ย้ายการเช่าไปรถคันอื่น คันเดิมตั้งเป็นงดใช้งานได้',
+        '**Out of service** พร้อมเหตุผล และนำกลับมาใช้งาน เลขทะเบียน: แตะที่รถ',
+        '**History** ของแต่ละการเช่าและแต่ละคัน; ⋯ › **History and report** (ยอดลงห้องและเงินสด ยังไม่ลงบิล Excel)'] }] },
+    { id: 'cancel', who: 'gsa', h: 'การยกเลิกรถ', b: [
+      { tb: [['สถานการณ์', 'สิ่งที่ต้องทำ'],
+        ['จองไว้แต่ยังไม่มารับ', 'GSA ทุกคน: **Cancel** พร้อมเหตุผล'],
+        ['ทดลองขับ: ออกไปไม่ถึง {test} นาที ยังไม่ได้จ่ายหรือลงบิล', 'GSA ทุกคน: **Cancel – not used (test ride)** ไม่คิดเงิน'],
+        ['ออกไปนานกว่านั้น หรือรับเงินแล้ว', 'GSA ยกเลิกเองไม่ได้: กด **Return instead (charged)** หรือยกเลิกโดยให้ Senior GSA / ผู้จัดการแผนกต้อนรับ อนุมัติ']] },
+      'การลดราคาของการเช่าที่จ่ายแล้ว (ลดวัน ใส่โปรโมชั่น หรือยอดตอนคืนต่ำกว่าที่จ่าย) ต้องได้รับการอนุมัติแบบเดียวกัน'] },
+    { id: 'approve', who: 'senior', h: 'การอนุมัติ (Senior GSA, ผู้จัดการแผนกต้อนรับ)', b: [
+      { ol: ['มาที่หน้าจอของ GSA ตรวจเหตุผลกับ GSA และแขก',
+        'พิมพ์ **ชื่อและ PIN ของคุณเอง** ในช่องอนุมัติ',
+        'ถ้ารับเงินไปแล้ว: คืนเงินสดหรือยกเลิกรายการใน PMS ก่อน แล้วติ๊ก **Cash refunded / PMS charge reversed**'] },
+      { ul: ['อนุมัติการยกเลิกของตัวเองไม่ได้ ใส่ PIN ผิด 5 ครั้ง ชื่อจะถูกล็อก 10 นาที',
+        'ทุกการอนุมัติจะแสดงใน **Admin › Cancellations** พร้อมชื่อของคุณ'] }] },
+    { id: 'settings', who: 'manager', h: 'การตั้งค่ารถ (ผู้จัดการ)', b: [
+      '**Admin › Scooter settings**: อัตราค่าเช่า เปิด/ปิดราคาดีที่สุด เวลาเก็บการจอง ({scoHold} นาที) เวลาทดลองขับ ({test} นาที) โปรโมชั่นตามจำนวนวัน รถและเลขทะเบียน'] }
+  ] },
+
+  gala: { tab: 'กาลาดินเนอร์', title: 'กาลาดินเนอร์', intro: 'การจองโต๊ะงานกาลาดินเนอร์คริสต์มาสและปีใหม่', s: [
+    { id: 'floor', who: 'all', h: 'ผังโต๊ะ', b: [
+      { ul: ['สลับคริสต์มาส / ปีใหม่ ด้านบน โซนเป็นแท็บ หรือดู **Whole floor** (ทั้งงาน)',
+        'สี: **Available** (ว่าง) **Reserved** (จองแล้ว) **On dine** (นั่งแล้ว) รายการด้านข้างแสดงทุกการจอง'] }] },
+    { id: 'book', who: 'gsa', h: 'จองโต๊ะ', b: [
+      { ol: ['แตะโต๊ะที่ว่าง', 'ชื่อแขก เลขห้อง ผู้ใหญ่และเด็ก เบอร์โทร หมายเหตุ (เช่น มังสวิรัติ เก้าอี้เด็ก)', 'กด **Save**'] },
+      { ul: ['หนึ่งการจอง = ทั้งโต๊ะ', 'แขกมากกว่าที่นั่งได้: ระบบจะบอกว่าต้องเพิ่มเก้าอี้กี่ตัว'] }] },
+    { id: 'night', who: 'gsa', h: 'ในคืนงาน', b: [
+      { ul: ['**Seat guests** เมื่อแขกมาถึง (On dine)', '**Mark left** เมื่อแขกกลับ; **Seat again** ถ้าจำเป็น'] }] },
+    { id: 'change', who: 'gsa', h: 'การแก้ไขและยกเลิก', b: [
+      { ul: ['Staff และผู้จัดการ แก้ไขหรือยกเลิกได้เฉพาะ **การจองของตัวเอง** Admin แก้ของทุกคนได้ (เช่น เมื่อคนจองไม่อยู่)',
+        'พนักงานทุกคนพาแขกเข้านั่งได้'] }] },
+    { id: 'manager', who: 'manager', h: 'ผู้จัดการ', b: [
+      { ul: ['**Admin › Galas**: สร้างงาน เปิดหรือปิดการจอง ราคาต่อท่าน', '**Edit floor plan** ในหน้ากาลา: โต๊ะ ที่นั่ง และโซน'] }] }
+  ] },
+
+  cancels: { tab: 'การยกเลิก', title: 'การยกเลิกและการอนุมัติ', intro: 'กฎการยกเลิกทั้งหมดในที่เดียว ทุกการยกเลิกบันทึกว่าใคร เมื่อไร เพราะอะไร และเงินไปที่ไหน', s: [
+    { id: 'why', who: 'all', h: 'ทำไมต้องมีกฎนี้', b: [
+      'การจองที่จ่ายเงินแล้วถูกยกเลิก ต้องบอกได้เสมอว่าเงินไปที่ไหน: เลข Void ของ POS (สปา) หรือการคืนเงิน / ยกเลิกรายการใน PMS (รถ) เพื่อปกป้องแขก รีสอร์ท และตัวคุณเอง'] },
+    { id: 'spa', who: 'gsa', h: 'สปา', b: [
+      { tb: [['การจอง', 'ใครยกเลิกได้', 'ต้องมีอะไร'],
+        ['ยังไม่เริ่ม ยังไม่ลงบิล (หรือกันเวลาไว้)', 'GSA, Senior GSA, ผู้จัดการแผนกต้อนรับ', 'เหตุผล'],
+        ['ยังไม่เริ่ม ลงบิลแล้ว', 'GSA, Senior GSA, ผู้จัดการแผนกต้อนรับ', 'เหตุผล + **เลข Void ของ POS** (Void ใน POS ก่อน)'],
+        ['ทรีตเมนต์เริ่มแล้ว', 'ไม่มีใคร', 'บันทึกได้แค่ **No-show** (Senior GSA / ผู้จัดการแผนกต้อนรับ)']] }] },
+    { id: 'scooter', who: 'gsa', h: 'รถจักรยานยนต์', b: [
+      { tb: [['การเช่า', 'ใครยกเลิกได้', 'ต้องมีอะไร'],
+        ['จองไว้แต่ยังไม่มารับ', 'GSA ทุกคน', 'เหตุผล'],
+        ['ออกไปไม่ถึง {test} นาที ยังไม่จ่ายหรือลงบิล', 'GSA ทุกคน', 'เหตุผล (ทดลองขับ) ไม่คิดเงิน'],
+        ['ออกไปนานกว่านั้น หรือจ่าย / ลงบิลแล้ว', 'GSA + ผู้อนุมัติ', 'ชื่อและ PIN ของ Senior GSA / ผู้จัดการแผนกต้อนรับ / Admin; ติ๊ก **Cash refunded** ถ้ารับเงินแล้ว'],
+        ['ลดราคาการเช่าที่จ่ายแล้ว', 'GSA + ผู้อนุมัติ', 'อนุมัติและติ๊กคืนเงินแบบเดียวกัน']] }] },
+    { id: 'approver', who: 'senior', h: 'ถ้าคุณเป็นผู้อนุมัติ', b: [
+      { ul: ['อนุมัติเฉพาะสิ่งที่คุณตรวจด้วยตัวเองแล้ว ชื่อของคุณจะถูกบันทึกไว้',
+        'ห้ามให้ PIN กับ GSA พิมพ์แทน',
+        'คืนเงินหรือยกเลิกรายการใน PMS ก่อน แล้วจึงติ๊ก'] }] },
+    { id: 'list', who: 'manager', h: 'รายการยกเลิก (ผู้จัดการ, Admin)', b: [
+      { ul: ['**Admin › Cancellations**: เลือกวันที่ สปาหรือรถ จำนวนต่อคน Excel (.csv)',
+        'แถวที่ไฮไลต์: มีการอนุมัติ มีการคืนเงิน หรือบิลสปาที่ลงแล้วแต่ยังไม่มีเลข Void',
+        'To do ในหน้าแรกแสดง "N cancellations today" พร้อมปุ่ม **Review**',
+        'นิสัยที่ดี: ตรวจรายการของเมื่อวานทุกเช้า ถ้าคนเดียวยกเลิกบ่อย ให้คุยกับเขา'] }] }
+  ] },
+
+  accounting: { tab: 'บัญชี', title: 'บัญชี', intro: 'ค่าคอมมิชชั่นสปา ประวัติวอเชอร์ การตรวจกับ PMS และเงินค่าเช่ารถ', s: [
+    { id: 'page', who: 'all', h: 'หน้าบัญชี', b: [
+      'แท็บ: **Spa commission** · **Voucher history** · **PMS check** ส่วน Outsource payments จะมาพร้อมโมดูลกิจกรรมและการรับส่ง'] },
+    { id: 'commission', who: 'all', h: 'ค่าคอมมิชชั่นสปา (ทุก 15 วัน)', b: [
+      { ol: ['เลือกรอบด้วย ‹ › (วันที่ 1–15 และ 16–สิ้นเดือน ตามวันที่ทำทรีตเมนต์)',
+        'ติ๊กวอเชอร์ของหมอนวดหนึ่งคน (หรือพิมพ์เลขบิลแล้วกด Enter)',
+        'แตะชื่อหมอนวดหนึ่งครั้ง: วอเชอร์ที่ติ๊กทั้งหมดจะถูกบันทึก **Tick all without a masseuse** เลือกทุกวอเชอร์ที่ยังไม่มีหมอนวด',
+        'วอเชอร์ที่บันทึกแล้วจะย้ายลงด้านล่าง แตะชื่ออื่นเพื่อเปลี่ยน แตะชื่อเดิมเพื่อย้ายกลับ'] },
+      { tb: [['รายการ', 'หลักการ'],
+        ['ราคาฐาน', 'ราคา ÷ 1.177 (ก่อนเซอร์วิสชาร์จ 10% และ VAT 7%)'],
+        ['ค่าคอมมิชชั่น', '{rate}% ของราคาฐาน หรือจำนวนคงที่ของโปรโมชั่น (ฟรี 15 นาที = จำนวนคงที่)'],
+        ['ภาษีหัก ณ ที่จ่าย', '{wht}%'],
+        ['ฟรี (FOC)', 'ใช้มูลค่าทรีตเมนต์ ปิดได้ทีละรายการ']] }] },
+    { id: 'check', who: 'all', h: 'ตรวจยอดกับ POS / PMS', b: [
+      'ทรีตเมนต์ในรอบ − ที่ขายในรอบก่อน + ที่ขายตอนนี้สำหรับวันถัดไป = ยอดสปาที่ควรเป็นใน POS / PMS (ก่อน 10% + 7%, FOC = 0)',
+      'พิมพ์ยอดจาก POS / PMS ระบบแสดงส่วนต่างทันที **Save the check** เก็บผลไว้ (ใคร เมื่อไร ส่วนต่าง หมายเหตุ)'] },
+    { id: 'attach', who: 'all', h: 'วอเชอร์ที่ไม่อยู่ในการจองไหนเลย', b: [
+      'พิมพ์เลขบิลจากสำเนาวอเชอร์ ถ้าไม่มีการจองไหนใช้เลขนี้ ระบบจะแสดงการจองในรอบที่ยังไม่มีเลข: เลือกรายการที่ถูกต้อง › **Attach**',
+      'เครื่องหมาย **Corrected** สีม่วง = Senior GSA / ผู้จัดการแผนกต้อนรับ แก้ไขการจองนี้ ดูค่าเดิม → ค่าใหม่ และเหตุผลได้ใน History'] },
+    { id: 'pms', who: 'all', h: 'ตรวจกับ PMS (PMS check)', b: [
+      { ol: ['ดาวน์โหลดรายงาน **outlet reservation** ของสปาจาก PMS (ไฟล์ Excel .xlsx ดีที่สุด)',
+        'บัญชี › **PMS check** › อัปโหลดไฟล์',
+        'ระบบจัดทุกบิลเป็นกลุ่ม: ตรงกัน · ยอดต่าง · มีใน PMS ไม่มีใน GEM · มีใน GEM ไม่มีใน PMS · Void · การจองที่ยังไม่มีเลข · เงินสดรายวัน',
+        '**Excel (to check)** ดาวน์โหลดทุกบรรทัดที่ต้องตรวจ'] }] },
+    { id: 'history', who: 'all', h: 'ประวัติวอเชอร์และรายงาน', b: [
+      { ul: ['**Voucher history**: รายเดือนหรือรายปี กรองตามหมอนวด สถานะ (Marked, Not marked, No-show, Cancelled) และเลขบิล / ห้อง / แขก พร้อมยอดรวม',
+        '**Print / PDF**: กระดาษ A4 สรุปก่อน แล้วหมอนวดคนละหน้า มีภาษี ยอดสุทธิ และช่องลงชื่อ',
+        '**Excel**: ดาวน์โหลดไฟล์ .csv หรือคัดลอกตารางไปวางใน Excel'] }] },
+    { id: 'scooter', who: 'all', h: 'เงินค่าเช่ารถ', b: [
+      { ul: ['ค่าเช่าที่ลงห้อง ลงใน PMS ด้วยมือ (ไม่มีเลขบิล) เงินสดจะติ๊ก **Cash received**',
+        'หน้ารถ › ⋯ **History and report**: ยอดลงห้องและเงินสด ส่วนลด ยังไม่ลงบิล Excel (ต้องมีโมดูล Scooter)',
+        'การเช่าที่ยกเลิกและคืนเงิน ดูได้ใน **Admin › Cancellations** (ผู้จัดการ)'] }] },
+    { id: 'close', who: 'all', h: 'รายการตรวจปิดรอบ', b: [
+      { ol: ['ไม่มีการจองที่ไม่มีเลขวอเชอร์ (ตัวเลขสีส้ม = 0)',
+        'ทุกบิลที่ลงแล้วและถูกยกเลิก มีเลข Void ของ POS',
+        'PMS check: ไม่มีรายการค้างตรวจ หรืออธิบายได้ทุกบรรทัด',
+        'ทุกวอเชอร์บันทึกหมอนวดแล้ว; กด **Save the check**',
+        'พิมพ์รายงาน ให้หมอนวดลงชื่อ'] }] }
+  ] },
+
+  admin: { tab: 'Admin', title: 'Admin', intro: 'การจอง การตั้งค่า พนักงาน และข้อความ', s: [
+    { id: 'bookings', who: 'manager', h: 'การจอง (Bookings)', b: [
+      '**Admin › Bookings**: ทุกการจองของทุกบริการ ค้นตามวันที่ บริการ แขก ห้อง หรือวอเชอร์ รวมที่ยกเลิกแล้ว; Excel'] },
+    { id: 'settings', who: 'manager', h: 'การตั้งค่า', b: [
+      { ul: ['**Spa settings**: เปิด {open}–{close}, {cap} ที่, Grace period {hold} นาที, ระยะเวลา, เมนูและราคา, หมอนวด, โปรโมชั่น, คอมมิชชั่น {rate}%, ภาษี {wht}%',
+        '**Scooter settings**: อัตราค่าเช่า, ราคาดีที่สุด, เก็บการจอง {scoHold} นาที, ทดลองขับ {test} นาที, โปรโมชั่น, รถและเลขทะเบียน',
+        '**Galas**: สร้างงาน เปิดหรือปิดการจอง'] }] },
+    { id: 'people', who: 'admin', h: 'พนักงาน (People)', b: [
+      { ul: ['**Add a person**: ชื่อ (ใส่อักษรนามสกุลถ้าชื่อซ้ำกัน) บทบาท PIN โมดูล',
+        'สวิตช์ **Spa senior** = Senior GSA (แก้ไขการจอง อนุมัติ)',
+        'พนักงานลาออก: ปิดการใช้งานแทนการลบ ชื่อจะยังอยู่ในการจองเดิม',
+        'ลืม PIN: ตั้งรหัสใหม่ให้ อุปกรณ์อื่นของเขาจะออกจากระบบ'] }] },
+    { id: 'feedback', who: 'admin', h: 'ข้อความ Tell us', b: [
+      { ul: ['**Admin › Tell us**: ทุกข้อความพร้อมชื่อ หน้า เวอร์ชัน และประเภท ข้อความใหม่นับเป็นตัวเลขที่เมนู Admin และใน To do',
+        'กด **Seen** เมื่ออ่านแล้ว และ **Done** เมื่อจัดการแล้ว เขียนบันทึกสั้น ๆ (เช่น "แก้แล้วใน 2.10.4")'] }] },
+    { id: 'guide', who: 'admin', h: 'การอัปเดตคู่มือ', b: [
+      { ul: ['ตัวเลข (เวลา นาที อัตรา คอมมิชชั่น) มาจากการตั้งค่า เปลี่ยนการตั้งค่า คู่มือก็เปลี่ยนตาม',
+        'ทุกเวอร์ชันใหม่ของ GEM จะอัปเดตข้อความคู่มือทั้งภาษาอังกฤษและไทย และเพิ่มบรรทัดใน **What\'s new**',
+        'ถ้ากฎเปลี่ยนแต่ยังไม่มีเวอร์ชันใหม่ ให้ส่งผ่าน **Tell us** (ประเภท: กฎ) เพื่อใส่ในเวอร์ชันถัดไป'] }] }
+  ] }
+};
+
+/* What's new (newest first). g = the guides it belongs to. */
+var GUIDE_NEWS = [
+  { ver: '2.10.3', g: ['start', 'admin'], en: 'New: the ? button with these guides (English and Thai, Print / PDF) and Tell us.', th: 'ใหม่: ปุ่ม ? พร้อมคู่มือนี้ (อังกฤษและไทย พิมพ์ / PDF) และ Tell us' },
+  { ver: '2.10.2', g: ['scooter', 'cancels', 'admin'], en: 'Scooter cancelling: test ride {test} min; later or paid needs a Senior GSA / Front Desk Manager approval and the refund tick. Cancellations list for Managers.', th: 'การยกเลิกรถ: ทดลองขับ {test} นาที; หลังจากนั้นหรือจ่ายแล้ว ต้องให้ Senior GSA / ผู้จัดการแผนกต้อนรับ อนุมัติและติ๊กคืนเงิน รายการยกเลิกสำหรับผู้จัดการ' },
+  { ver: '2.10.1', g: ['spa', 'cancels'], en: 'A spa booking with a posted bill is cancelled only with the POS void number.', th: 'การจองสปาที่ลงบิลแล้ว ยกเลิกได้เมื่อใส่เลข Void ของ POS เท่านั้น' },
+  { ver: '2.10.0', g: ['scooter', 'accounting'], en: 'Scooter rental: board, rent, reserve, return, charges and history.', th: 'เช่ารถจักรยานยนต์: กระดานรถ ให้เช่า จองล่วงหน้า รับคืน ค่าเช่า และประวัติ' },
+  { ver: '2.9.4', g: ['start', 'spa'], en: 'Names remembered on each device; the PIN signs in by itself. Voucher reminders include upcoming bookings.', th: 'เครื่องจำชื่อไว้; พิมพ์ PIN ครบแล้วเข้าระบบเอง การเตือนเลขวอเชอร์รวมการจองล่วงหน้าด้วย' },
+  { ver: '2.9.2', g: ['spa', 'accounting', 'start'], en: 'Bill numbers FOROOM (Room / Free) and ABB (Cash); Correct booking for seniors; grace period after the start; the new Home.', th: 'เลขบิล FOROOM (ลงห้อง / ฟรี) และ ABB (เงินสด); Correct booking สำหรับ Senior; Grace period หลังเวลาเริ่ม; หน้าแรกแบบใหม่' }
+];
+
+var GUIDE_WHO = {
+  en: { senior: 'Senior GSA · Front Desk Manager · Admin', manager: 'Managers · Admin', admin: 'Admin' },
+  th: { senior: 'Senior GSA · ผู้จัดการแผนกต้อนรับ · Admin', manager: 'ผู้จัดการ · Admin', admin: 'Admin' }
+};
+var GUIDE_LV = { all: 0, gsa: 1, senior: 2, manager: 3, admin: 4 };
+var GUIDE_AS = [[0, 'Viewer / Accounting'], [1, 'GSA'], [2, 'Senior GSA'], [3, 'Front Desk Manager'], [4, 'Admin']];
+var HG = { g: null, as: null, facts: null };
+
+function myGuideLevel() {
+  var r = state.user ? state.user.role : 'VIEWER';
+  return r === 'ADMIN' ? 4 : r === 'MANAGER' ? 3 : r === 'STAFF' ? (hasMod('SPASENIOR') ? 2 : 1) : 0;
+}
+function guideLang() { try { return localStorage.getItem('adlt_glang') === 'th' ? 'th' : 'en'; } catch (e) { return 'en'; } }
+function setGuideLang(l) { try { localStorage.setItem('adlt_glang', l); } catch (e) {} }
+function guidesForMe() { return GUIDE_LIST.filter(function (x) { return x.show(); }); }
+/** The guide that belongs to the page the person is on. */
+function guideForView() {
+  var m = { home: 'start', spa: 'spa', scooter: 'scooter', gala: 'gala', accounting: 'accounting', admin: state.adminTab === 'cancels' ? 'cancels' : 'admin' };
+  var id = state.view === 'guide' ? HG.g : m[state.view];
+  return guidesForMe().some(function (x) { return x.id === id; }) ? id : 'start';
+}
+
+/* Live numbers, with the defaults until the server answers */
+function guideFacts() {
+  var f = HG.facts || {}, s = f.spa || (state.boot && state.boot.spa && state.boot.spa.settings) || {}, c = f.sco || {}, th = guideLang() === 'th';
+  return { ver: UI_VER, open: s.open || '07:00', close: s.close || '22:00', cap: s.cap || 3, hold: s.hold === undefined ? 10 : s.hold,
+    rate: s.rate === undefined ? 30 : s.rate, wht: s.wht === undefined ? 3 : s.wht, lengths: (s.lengths || [30, 60, 90, 120]).join(' / '),
+    scoHold: c.hold === undefined ? 30 : c.hold, test: c.test === undefined ? 10 : c.test,
+    best: c.best === false ? (th ? 'ปิดอยู่' : 'off') : (th ? 'เปิดอยู่' : 'on'), rates: c.rates || { '125': { hour: 50, half: 25, h12: 250, h24: 400, late: 50 }, '160': { hour: 80, half: 40, h12: 450, h24: 600, late: 80 } } };
+}
+function gText(t, F) {
+  return esc(String(t).replace(/\{(\w+)\}/g, function (m, k) { return F[k] === undefined ? m : F[k]; })).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+}
+function gBlock(b, F, lang) {
+  if (typeof b === 'string') return '<p>' + gText(b, F) + '</p>';
+  if (b.ol || b.ul) { var tag = b.ol ? 'ol' : 'ul'; return '<' + tag + '>' + (b.ol || b.ul).map(function (x) { return '<li>' + gText(x, F) + '</li>'; }).join('') + '</' + tag + '>'; }
+  if (b.tip) return '<p class="g-tip">' + IC('help') + '<span>' + gText(b.tip, F) + '</span></p>';
+  if (b.tb) return '<div class="scroll-x"><table class="data g-tb"><thead><tr>' + b.tb[0].map(function (h) { return '<th>' + gText(h, F) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    b.tb.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + gText(c, F) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  if (b.rates) {
+    var h = lang === 'th' ? ['ขนาด', '1 ชั่วโมง', 'เพิ่ม ½ ชั่วโมง', '12 ชั่วโมง', '24 ชั่วโมง', 'เกินเวลา / ชั่วโมง'] : ['Size', '1 hour', 'Extra ½ hour', '12 hours', '24 hours', 'Late, per hour'];
+    return gBlock({ tb: [h].concat(['125', '160'].map(function (k) { var r = F.rates[k] || {}; return [k + ' cc', r.hour, r.half, r.h12, r.h24, r.late].map(String); })) }, F, lang);
+  }
+  return '';
+}
+/** One guide as HTML: title, intro, What's new, contents, sections for level lv. */
+function guideHtml(id, lang, lv, forPrint) {
+  var G = (lang === 'th' ? GUIDE_TH : GUIDE_EN)[id], F = guideFacts(), W = GUIDE_WHO[lang];
+  var secs = G.s.filter(function (x) { return GUIDE_LV[x.who] <= lv; });
+  var news = GUIDE_NEWS.filter(function (n) { return n.g.indexOf(id) >= 0; }).slice(0, 4);
+  return '<article class="g-doc" data-g="' + id + '"><h2 class="g-title">' + esc(G.title) + '</h2><p class="g-intro">' + esc(G.intro) + '</p>' +
+    (news.length ? '<details class="g-news"' + (forPrint ? ' open' : '') + '><summary>' + (lang === 'th' ? 'มีอะไรใหม่' : 'What\'s new') + ' <small>v' + esc(news[0].ver) + '</small></summary><ul>' +
+      news.map(function (n) { return '<li><b>' + esc(n.ver) + '</b> ' + gText(n[lang], F) + '</li>'; }).join('') + '</ul></details>' : '') +
+    (forPrint || secs.length < 4 ? '' : '<nav class="g-toc">' + secs.map(function (x) { return '<a href="#" data-s="' + id + '-' + x.id + '">' + esc(x.h) + '</a>'; }).join('') + '</nav>') +
+    secs.map(function (x) {
+      return '<section class="g-sec" id="g-' + id + '-' + x.id + '"><h3>' + esc(x.h) + (W[x.who] ? ' <span class="g-who">' + esc(W[x.who]) + '</span>' : '') + '</h3>' +
+        x.b.map(function (b) { return gBlock(b, F, lang); }).join('') + '</section>';
+    }).join('') + '</article>';
+}
+
+/* ---------------- The Guide page ---------------- */
+VIEWS.guide = function (v, opts) {
+  var mine = guidesForMe(), lv = myGuideLevel();
+  if (opts.g && mine.some(function (x) { return x.id === opts.g; })) HG.g = opts.g;
+  if (!HG.g || !mine.some(function (x) { return x.id === HG.g; })) HG.g = 'start';
+  if (HG.as === null || HG.as > lv) HG.as = lv;
+  var lang = guideLang();
+  v.innerHTML = '<div class="page guide-page"><div class="g-head"><div class="spa-title"><h1>' + (lang === 'th' ? 'คู่มือ <span class="th">Guide</span>' : 'Guide <span class="th">คู่มือ</span>') + '</h1>' +
+    '<p>' + (lang === 'th' ? 'วิธีใช้ GEM และกฎต่าง ๆ ตามบทบาทของคุณ' : 'How GEM works and the rules, for your role.') + '</p></div>' +
+    '<div class="g-tools"><div class="seg" id="gLang"><button type="button" data-l="en">English</button><button type="button" data-l="th">ไทย</button></div>' +
+    (lv >= 2 ? '<div id="gAs" class="g-as" data-tip="See the guide as another role sees it (for training)"></div>' : '') +
+    '<button class="btn sm" id="gPrint">' + IC('list') + 'Print / PDF</button><button class="btn sm" id="gTell">' + IC('chat') + 'Tell us</button></div></div>' +
+    '<div class="tabs g-tabs" role="tablist">' + mine.map(function (x) {
+      return '<button type="button" role="tab" data-g="' + x.id + '" class="' + (x.id === HG.g ? 'on' : '') + '">' + IC(x.icon) + esc((lang === 'th' ? GUIDE_TH : GUIDE_EN)[x.id].tab) + '</button>'; }).join('') + '</div>' +
+    '<section class="glass panel g-body" id="gBody"></section></div>';
+  v.querySelectorAll('#gLang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === lang); });
+  $('gLang').onclick = function (e) { var b = e.target.closest('button'); if (b) { setGuideLang(b.dataset.l); go('guide'); } };
+  v.querySelector('.g-tabs').onclick = function (e) { var b = e.target.closest('[data-g]'); if (b) go('guide', { g: b.dataset.g }); };
+  if ($('gAs')) dd($('gAs'), { value: HG.as, options: GUIDE_AS.filter(function (a) { return a[0] <= lv; }).map(function (a) { return { value: a[0], label: (lang === 'th' ? 'มุมมอง: ' : 'Show as: ') + a[1] }; }),
+    onChange: function (x) { HG.as = +x; draw(); } });
+  $('gPrint').onclick = function () { printGuideMenu(this); };
+  $('gTell').onclick = function () { tellUs(); };
+  function draw() {
+    $('gBody').innerHTML = guideHtml(HG.g, guideLang(), HG.as, false);
+    $('gBody').onclick = function (e) {
+      var a = e.target.closest('[data-s]'); if (!a) return;
+      e.preventDefault(); var t = $('g-' + a.dataset.s); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+  draw();
+  if (!HG.facts) apiQuiet('getGuideFacts').then(function (f) { HG.facts = f; if (state.view === 'guide' && $('gBody')) draw(); }).catch(function () {});
+};
+
+function printGuideMenu(anchor) {
+  var th = guideLang() === 'th';
+  menu(anchor, [{ group: th ? 'พิมพ์ / บันทึกเป็น PDF' : 'Print or save as PDF' },
+    { icon: 'book', label: th ? 'คู่มือนี้' : 'This guide', run: function () { printGuides([HG.g]); } },
+    { icon: 'list', label: th ? 'คู่มือทั้งหมดของฉัน' : 'All my guides', run: function () { printGuides(guidesForMe().map(function (x) { return x.id; })); } }]);
+}
+function printGuides(ids) {
+  var lang = guideLang(), as = GUIDE_AS.filter(function (a) { return a[0] === HG.as; })[0];
+  var head = '<div class="g-ph"><b>ADLT GEM · ' + (lang === 'th' ? 'คู่มือ' : 'Guide') + '</b><span>v' + esc(UI_VER) + ' · ' + esc(as ? as[1] : '') + ' · ' +
+    (lang === 'th' ? 'พิมพ์เมื่อ ' : 'printed ') + fmtDate(state.boot.today) + '</span></div>';
+  printHtml(head + ids.map(function (id) { return guideHtml(id, lang, HG.as, true); }).join(''), 'guide');
+}
+
+/* ---------------- The ? button ---------------- */
+function helpMenu(anchor) {
+  var th = guideLang() === 'th', id = guideForView(), G = (th ? GUIDE_TH : GUIDE_EN)[id];
+  menu(anchor, [{ group: th ? 'ความช่วยเหลือ' : 'Help' },
+    { icon: 'book', label: (th ? 'คู่มือ: ' : 'Guide: ') + G.tab, run: function () { go('guide', { g: id }); } },
+    { icon: 'list', label: th ? 'คู่มือทั้งหมด' : 'All guides', run: function () { go('guide', { g: 'start' }); } },
+    { icon: 'chat', label: th ? 'Tell us · แจ้งปัญหา / ไอเดีย' : 'Tell us · a problem or an idea', run: tellUs }]);
+}
+
+/* ---------------- Tell us ---------------- */
+var FB_TYPES = [['PROBLEM', 'Problem', 'ปัญหา'], ['IDEA', 'Idea', 'ไอเดีย'], ['RULE', 'Question about a rule', 'ถามเรื่องกฎ'], ['OTHER', 'Other', 'อื่น ๆ']];
+var VIEW_NAMES = { home: 'Home', spa: 'Spa', scooter: 'Scooters', gala: 'Gala dinners', accounting: 'Accounting', admin: 'Admin', guide: 'Guide' };
+function tellUs() {
+  var page = (VIEW_NAMES[state.view] || state.view) + (state.view === 'admin' && state.adminTab ? ' › ' + state.adminTab : '') + (state.view === 'guide' && HG.g ? ' › ' + HG.g : ''), kind = 'PROBLEM';
+  var m = openModal('<h3>Tell us <span class="th">บอกเรา</span></h3>' +
+    '<p class="sub">A problem, an idea or a question about a rule. Only the Admin reads it. Your name is sent with it.<br><span class="th">ปัญหา ไอเดีย หรือคำถามเรื่องกฎ มีเพียง Admin ที่อ่าน ชื่อของคุณจะส่งไปด้วย</span></p>' +
+    '<div class="field"><span>Type · ประเภท</span><div class="chips" id="fbKind">' + FB_TYPES.map(function (t) {
+      return '<button type="button" class="chip-btn' + (t[0] === kind ? ' on' : '') + '" data-k="' + t[0] + '">' + t[1] + ' · ' + t[2] + '</button>'; }).join('') + '</div></div>' +
+    '<label class="field full"><span>Message · ข้อความ</span><textarea class="input" id="fbText" rows="5" maxlength="1500" placeholder="What happened, what did you expect, which room or booking? · เกิดอะไรขึ้น คาดว่าจะเป็นอย่างไร ห้องหรือการจองไหน?"></textarea>' +
+    '<small>Page: ' + esc(page) + ' · GEM v' + esc(UI_VER) + ' · ' + esc(state.user.userName) + '. Never write a PIN. · ห้ามเขียน PIN</small></label>' +
+    '<p class="err" id="fbErr"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="fbGo">' + IC('chat') + 'Send</button></div>', { wide: false });
+  var q = function (s) { return m.box.querySelector(s); };
+  q('#fbKind').onclick = function (e) { var b = e.target.closest('[data-k]'); if (!b) return; kind = b.dataset.k; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); };
+  setTimeout(function () { q('#fbText').focus(); }, 50);
+  q('#fbGo').onclick = function () {
+    var text = q('#fbText').value.trim();
+    if (text.length < 3) { q('#fbErr').textContent = 'Please write a few words. · กรุณาเขียนข้อความ'; return; }
+    act(function () { return api('sendFeedback', { kind: kind, page: page, text: text, ver: UI_VER }); }, this, 'Sending...').then(function () {
+      m.close(); toast('Thank you! Your message was sent. · ขอบคุณ ส่งข้อความแล้ว');
+    }).catch(function (e) { q('#fbErr').textContent = e.message; });
+  };
+}
+
+/* ---------------- Admin › Tell us ---------------- */
+function fbKindName(k) { var t = FB_TYPES.filter(function (x) { return x[0] === k; })[0]; return t ? t[1] : k; }
+ADMIN.feedback = function (box) {
+  var f = state.fbFilter || (state.fbFilter = { st: 'OPEN' }), rows = [];
+  box.innerHTML = '<section class="glass panel filters"><div class="field"><span>Show</span><div class="seg" id="fbSt"><button type="button" data-s="OPEN">New and seen</button><button type="button" data-s="NEW">New</button>' +
+    '<button type="button" data-s="DONE">Done</button><button type="button" data-s="">All</button></div></div>' +
+    '<button class="btn sm" id="fbCsv">' + IC('list') + 'Excel (.csv)</button></section>' +
+    '<section class="glass panel" style="margin-top:14px"><p class="count-line" id="fbCount"></p><div id="fbBox" class="fb-list" style="min-height:140px"></div></section>';
+  function marks() { $('fbSt').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.s === f.st); }); }
+  $('fbSt').onclick = function (e) { var b = e.target.closest('button'); if (b) { f.st = b.dataset.s; marks(); draw(); } };
+  var list = function () { return rows.filter(function (r) { return !f.st || (f.st === 'OPEN' ? r.status !== 'DONE' : r.status === f.st); }); };
+  $('fbCsv').onclick = function () {
+    downloadCsv('tell_us.csv', ['Sent', 'Name', 'Role', 'Type', 'Page', 'Version', 'Message', 'Status', 'Note', 'Handled by'],
+      list().map(function (r) { return [String(r.at).replace('T', ' ').slice(0, 16), r.userName, r.role, fbKindName(r.kind), r.page, r.ver, r.text, r.status, r.note, r.doneBy]; }));
+  };
+  function draw() {
+    var L = list(), n = rows.filter(function (r) { return r.status === 'NEW'; }).length;
+    $('fbCount').textContent = (L.length ? L.length + ' message' + (L.length > 1 ? 's' : '') : 'No messages here.') + (n ? ' · ' + n + ' new' : '');
+    $('fbBox').innerHTML = L.map(function (r) {
+      return '<div class="fb-row st-' + r.status + '" data-id="' + esc(r.fbId) + '"><div class="fb-meta"><b>' + esc(r.userName) + '</b> <span>' + esc(roleName(r.role)) + '</span>' +
+        '<span class="pill ' + (r.status === 'NEW' ? 'hold' : r.status === 'SEEN' ? 'rs' : 'done') + '">' + (r.status === 'NEW' ? 'New' : r.status === 'SEEN' ? 'Seen' : 'Done') + '</span>' +
+        '<small>' + esc(fbKindName(r.kind)) + ' · ' + esc(r.page) + ' · v' + esc(r.ver) + ' · ' + esc(String(r.at).replace('T', ' ').slice(0, 16)) + '</small></div>' +
+        '<p class="fb-text">' + esc(r.text) + '</p>' +
+        '<div class="fb-act"><input class="input" maxlength="300" placeholder="Note (what was done)" value="' + esc(r.note) + '">' +
+        (r.status !== 'SEEN' ? '<button type="button" class="btn sm" data-st="SEEN">Seen</button>' : '') +
+        (r.status !== 'DONE' ? '<button type="button" class="btn sm primary" data-st="DONE">Done</button>' : '<button type="button" class="btn sm" data-st="NEW">Back to new</button>') +
+        (r.doneBy ? '<small>' + esc(r.doneBy) + '</small>' : '') + '</div></div>';
+    }).join('');
+  }
+  $('fbBox').onclick = function (e) {
+    var b = e.target.closest('[data-st]'); if (!b) return;
+    var row = b.closest('.fb-row'), id = row.dataset.id, note = row.querySelector('input').value;
+    act(function () { return api('setFeedback', id, b.dataset.st, note); }, b, '...').then(function (r) {
+      rows = rows.map(function (x) { return x.fbId === id ? r : x; });
+      state.boot.feedbackNew = rows.filter(function (x) { return x.status === 'NEW'; }).length; drawNav(); draw();
+    }).catch(function (e) { toast(e.message, true); });
+  };
+  function load() {
+    var done = secLoad($('fbBox'), 'load', 'Loading');
+    api('listFeedback').then(function (r) { rows = r; state.boot.feedbackNew = r.filter(function (x) { return x.status === 'NEW'; }).length; drawNav(); draw(); })
+      .catch(function (e) { if (!e.handled) $('fbBox').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }).then(done);
+  }
+  marks(); load();
+};
+/** Home To do for the Admin: new Tell us messages. */
+function fbTodoRows() {
+  var n = state.boot && state.boot.feedbackNew;
+  if (!can('ADMIN') || !n) return Promise.resolve([]);
+  return Promise.resolve(['<div class="todo-row"><span class="ti">' + IC('chat') + '</span><span class="tx"><b>' + n + ' new message' + (n > 1 ? 's' : '') + ' from staff</b><small>Tell us</small></span>' +
+    '<button type="button" class="btn sm" data-do="fb">Read</button></div>']);
+}
 </script>
 
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
