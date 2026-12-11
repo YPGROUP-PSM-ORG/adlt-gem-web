@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.10.3 · built 2026-12-07 09:14 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.11.0 · built 2026-12-11 04:15 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.10.3";
+  --styles-build:"2.11.0";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -1039,6 +1039,51 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
   #printArea.guide th,#printArea.guide td{border:1px solid #888;padding:1.2mm 2mm;text-align:left;vertical-align:top}#printArea.guide th{background:#EFEFEF}
   #printArea.guide .g-tip{border:1px solid #bbb;border-radius:2mm;padding:1.5mm 3mm}#printArea.guide .g-tip svg{display:none}
 }
+
+/* ===== 2.11.0 People and Positions ===== */
+.ppl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ppl-search{position:relative;flex:1 1 220px;max-width:320px}
+.ppl-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint)}
+.ppl-search .input{padding-left:38px;height:42px}
+.ppl-bar .btn.primary{margin-left:auto}
+.ppl-head .count-line{margin:10px 0 0}
+.pp-group+.pp-group{margin-top:18px}
+.pp-group h3{font-size:16px;font-weight:600;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pp-group h3 small{color:var(--faint);font-weight:500}
+.pp-group.needs h3{color:#B45F06}
+.pp-row,.ps-row{display:grid;grid-template-columns:minmax(140px,1.1fr) minmax(130px,.9fr) minmax(200px,2.4fr) 130px 54px auto;gap:12px;align-items:center;padding:10px 6px;border-top:1px solid var(--line)}
+.pp-row.off,.ps-row.off{opacity:.62}
+.pp-row.flash{animation:flash 1.6s ease-out}
+.pp-name,.pp-pos{display:flex;flex-direction:column;min-width:0}
+.pp-name b{font-weight:600;overflow-wrap:anywhere}.pp-name small,.pp-pos small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.pp-pos{font-size:14.5px}.pp-pos .pill{align-self:flex-start}
+.pp-acc,.ac-list{display:flex;flex-wrap:wrap;gap:5px}
+.pp-seen{font-size:13px;color:var(--muted)}
+.ac{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:500;background:var(--surface-2);border:1px solid var(--line);color:var(--text);white-space:nowrap}
+.ac.xtra{background:#EDE7F8;border-color:#CDBDF0;color:#5B3FA0}
+[data-dark="1"] .ac.xtra{background:rgba(160,130,230,.22);border-color:rgba(160,130,230,.45);color:#D5C8F5}
+.ac.old{border-style:dashed;color:var(--muted);background:transparent}
+.ac-list.pick .ac{height:30px;cursor:pointer;font-size:13px}
+.ac-list.pick .ac.off{background:transparent;color:var(--muted)}
+.ac-list.pick .ac.on:not(.xtra){background:var(--accent-grad);color:#fff;border-color:transparent}
+.ac-list.pick .ac[disabled]{opacity:.4;cursor:not-allowed}
+.pp-pin{display:flex;gap:8px;align-items:center}.pp-pin .input{max-width:220px}
+.overlay:has(.side-panel){place-items:stretch end;padding:0}
+.modal.side-panel{max-width:480px;max-height:none;height:100%;border-radius:var(--radius-lg) 0 0 var(--radius-lg);animation:slideIn .22s ease-out}
+.side-panel .field{margin-bottom:12px}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:1100px){
+  .pp-row,.ps-row{grid-template-columns:minmax(120px,1fr) minmax(120px,1fr) auto;grid-template-areas:"n p e" "a a a" "s s s"}
+  .pp-row .pp-name,.ps-row .pp-name{grid-area:n}.pp-row .pp-pos,.ps-row .pp-pos{grid-area:p}.pp-row>.btn,.ps-row>.btn{grid-area:e}
+  .pp-row .pp-acc,.ps-row .pp-acc{grid-area:a}
+  .pp-row .pp-seen,.ps-row .pp-seen{grid-area:s;display:inline}.pp-row .pp-st,.ps-row .pp-st{display:none}
+}
+@media (max-width:719px){
+  .pp-row,.ps-row{grid-template-columns:1fr auto;grid-template-areas:"n e" "p p" "a a" "s s"}
+  .modal.side-panel{max-width:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;height:auto;max-height:92vh;margin-top:auto}
+  .overlay:has(.side-panel){place-items:end stretch}
+  .ppl-bar .btn.primary{margin-left:0}
+}
 </style>
 
 </head>
@@ -1134,7 +1179,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.10.3';
+var UI_VER = '2.11.0';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1193,7 +1238,10 @@ function initials(n) { return String(n || '?').trim().split(/\s+/).map(function 
 function can(role) { var r = { VIEWER: 1, STAFF: 2, MANAGER: 3, ADMIN: 4 }; return state.user && r[state.user.role] >= r[role]; }
 /** Module switched on for this person (Admin > People). Admins have every module. */
 function hasMod(m) { return !!(state.user && (state.user.role === 'ADMIN' || (state.user.modules || []).indexOf(m) >= 0)); }
-var MODULE_LABEL = { GALA: 'Gala dinners', SPA: 'Spa', SPASENIOR: 'Spa senior (fix vouchers, late changes)', COMMISSION: 'Accounting', ACTIVITY: 'Activities', TRANSPORT: 'Transportation', SCOOTER: 'Scooter rental' };
+var MODULE_LABEL = { GALA: 'Gala dinners', SPA: 'Spa', SPASENIOR: 'Senior GSA powers', SCOOTER: 'Scooters', ACTIVITY: 'Activities', TRANSPORT: 'Transportation', COMMISSION: 'Accounting',
+  COMSET: 'Commission settings', BOOKINGS: 'Bookings list', CANCELS: 'Cancellations list', PEOPLE: 'Manage department people' };
+var MODULE_HELP = { SPASENIOR: 'Correct bookings and voucher numbers, no-shows, approve scooter cancellations', COMSET: 'Change commission %, tax and promotion amounts (with a reason)',
+  BOOKINGS: 'Admin › Bookings: every booking of every service', CANCELS: 'Admin › Cancellations: who cancelled what, approvals, refunds', PEOPLE: 'Add, edit, new PIN, on / off for people of their own department below Manager' };
 
 /* ================= State ================= */
 var state = { token: null, user: null, boot: null, floors: {}, view: 'home' };
@@ -1213,6 +1261,9 @@ var ERR = {
   E_NAME_TAKEN: 'Another user already has that name.',
   E_SPA_NEEDVOID: 'Type the POS void number to cancel this booking.', E_APPROVAL: 'Ask a Senior GSA or the Front Desk Manager to type their name and PIN.',
   E_APPROVER_PIN: 'The approver’s name or PIN is not right.', E_APPROVER_SELF: 'You cannot approve your own cancellation. Ask another Senior GSA or the Front Desk Manager.',
+  E_POSITION: 'Choose a position.', E_POS_NAME: 'Type the position and its department.', E_POS_TAKEN: 'There is already a position with this name.',
+  E_POS_USED: 'People still have this position. Give them another position first.', E_POS_PEOPLE: 'Only a Manager position can manage people.',
+  E_REASON: 'Please write the reason for the change.', E_NO_CHANGE: 'Nothing was changed.',
   E_FB_TEXT: 'Please write a few words.', E_FB_MANY: 'Too many messages today. Please try again tomorrow.', E_FB_NOTFOUND: 'This message is no longer there.', E_FB_STATUS: 'Choose New, Seen or Done.',
   E_APPROVER_ROLE: 'Only a Senior GSA, the Front Desk Manager or an Admin can approve.', E_SCO_REFUND: 'Tick that the money was refunded / the PMS charge was reversed.', E_SCO_TEST: 'Test ride: 0 to 60 minutes.', E_SPA_VOIDSAME: 'Check the void number.',
   E_SCO_NO: 'Choose a scooter.', E_SCO_PAY: 'Choose how the guest pays: Room or Cash.', E_SCO_AGREE: 'Tick "Rental agreement signed" once the guest has signed the paper form.',
@@ -1843,9 +1894,16 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 function savedView() { try { return JSON.parse(store.get('adlt_view') || 'null'); } catch (e) { return null; } }
 
 /* Top navigation pills (like the Meeting Room system) */
-var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['scooter', 'Scooters', 'VIEWER', 'SCOOTER'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION'], ['admin', 'Admin', 'MANAGER', '']];
+var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['scooter', 'Scooters', 'VIEWER', 'SCOOTER'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION'], ['admin', 'Admin', 'VIEWER', '']];
+/* 2.11.0 Admin tabs follow the access switches, not only the role */
+function adminTabs() {
+  if (!state.user) return [];
+  return [['bookings', 'Bookings', hasMod('BOOKINGS')], ['galas', 'Galas', can('MANAGER') && hasMod('GALA')], ['spa', 'Spa settings', can('MANAGER') && hasMod('SPA')],
+    ['scooter', 'Scooter settings', can('MANAGER') && hasMod('SCOOTER')], ['cancels', 'Cancellations', hasMod('CANCELS')], ['people', 'People', can('ADMIN') || (can('MANAGER') && hasMod('PEOPLE'))],
+    ['positions', 'Positions', can('ADMIN')], ['feedback', 'Tell us', can('ADMIN')]].filter(function (t) { return t[2]; });
+}
 function drawNav() {
-  $('nav').innerHTML = NAV.filter(function (n) { return can(n[2]) && (!n[3] || n[3].split('|').some(hasMod)); }).map(function (n) {
+  $('nav').innerHTML = NAV.filter(function (n) { return can(n[2]) && (!n[3] || n[3].split('|').some(hasMod)) && (n[0] !== 'admin' || adminTabs().length); }).map(function (n) {
     var miss = n[0] === 'spa' && state.boot && state.boot.spa && can('STAFF') ? state.boot.spa.missingToday || 0 : 0;
     var fbn = n[0] === 'admin' && can('ADMIN') && state.boot ? state.boot.feedbackNew || 0 : 0;   // 2.10.3 new Tell us messages
     if (fbn) return '<button type="button" data-v="admin" class="' + (state.view === 'admin' ? 'on' : '') + '">' + n[1] +
@@ -1871,7 +1929,7 @@ function roleName(r) { return { VIEWER: 'Viewer', STAFF: 'Staff', MANAGER: 'Mana
 
 function meMenu(anchor) {
   var dark = document.documentElement.getAttribute('data-dark') === '1';
-  var items = [{ group: state.user.userName + ' · ' + roleName(state.user.role) }, { icon: 'key', label: 'Change my PIN', run: changePinModal },
+  var items = [{ group: state.user.userName + ' · ' + (state.user.positionName || roleName(state.user.role)) }, { icon: 'key', label: 'Change my PIN', run: changePinModal },
     { icon: dark ? 'sun' : 'moon', label: dark ? 'Light theme' : 'Dark theme', run: toggleTheme },
     { icon: 'book', label: 'Guide · คู่มือ', run: function () { go('guide', { g: guideForView() }); } }, { icon: 'chat', label: 'Tell us · บอกเรา', run: tellUs }];
   items.push({ icon: 'door2', label: 'Sign out', run: signOutNow });
@@ -1908,7 +1966,7 @@ function go(view, opts) {
     var g = state.leaveGuard;
     return g().then(function (ok) { if (ok) { state.leaveGuard = null; go(view, opts); } });
   }
-  if (view === 'admin' && !can('MANAGER')) view = 'home';
+  if (view === 'admin' && !adminTabs().length) view = 'home';
   if (view === 'gala' && !hasMod('GALA')) view = 'home';
   state.view = view;
   rememberView();
@@ -1998,11 +2056,11 @@ function refreshStats() {
 /* ================= Admin (Bookings · Galas · People) ================= */
 var SERVICES = [['', 'All services'], ['RESTAURANT', 'Gala dinners'], ['SPA', 'Spa'], ['ACTIVITY', 'Outsource activities'], ['TRANSPORT', 'Transportation'], ['SCOOTER', 'Scooter rental']];
 VIEWS.admin = function (v, opts) {
-  var tabs = [['bookings', 'Bookings', 'MANAGER', ''], ['galas', 'Galas', 'MANAGER', 'GALA'], ['spa', 'Spa settings', 'MANAGER', 'SPA'], ['scooter', 'Scooter settings', 'MANAGER', 'SCOOTER'], ['cancels', 'Cancellations', 'MANAGER', ''], ['people', 'People', 'ADMIN', ''], ['feedback', 'Tell us', 'ADMIN', '']].filter(function (t) { return can(t[2]) && (!t[3] || hasMod(t[3])); });
-  var tab = opts.tab && tabs.some(function (t) { return t[0] === opts.tab; }) ? opts.tab : (state.adminTab || 'bookings');
-  if (!tabs.some(function (t) { return t[0] === tab; })) tab = 'bookings';
+  var tabs = adminTabs();
+  var tab = opts.tab && tabs.some(function (t) { return t[0] === opts.tab; }) ? opts.tab : (state.adminTab || tabs[0][0]);
+  if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0][0];
   state.adminTab = tab;
-  v.innerHTML = '<div class="page"><div class="admin-head"><h1>Admin</h1><p>Manage bookings, gala dinners and who can sign in.</p>' +
+  v.innerHTML = '<div class="page"><div class="admin-head"><h1>Admin</h1><p>Bookings, settings, cancellations and people.</p>' +
     '<div class="tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') +
     '</div></div><div id="adminBody"></div></div>';
   v.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) go('admin', { tab: b.dataset.t }); };
@@ -2100,18 +2158,17 @@ ADMIN.spa = function (box) {
   box.innerHTML = '<section class="glass panel"><h2 class="ph">Opening hours and places</h2><div class="set-grid">' +
     inp('ssOpen', 'Opens', c.open, '', 120) + inp('ssClose', 'Closes', c.close, '', 120) + inp('ssBreaks', 'Breaks (every day)', c.breaks, 'e.g. 12:00-13:00. Several: 12:00-13:00, 17:00-17:15') +
     inp('ssCap', 'Guests at the same time', c.cap, 'Number of masseuses / beds', 120) + inp('ssHold', 'Grace period (minutes after the start)', c.hold, 'A held time stays until this many minutes after its start time, then frees itself', 120) +
-    inp('ssRate', 'Commission %', c.rate, 'Of the price before 10% service and 7% VAT', 120) + inp('ssWht', 'Withholding tax %', c.wht, '', 120) +
     inp('ssLen', 'Lengths sold (minutes)', (c.lengths || []).join(', '), 'Price follows the length: 30 min = half the menu price', 200) +
-    inp('ssComp', 'Complimentary option', (c.comp ? c.comp.codes.join(',') + ':' + c.comp.minutes + ':' + c.comp.commission : 'GT,RT:15:50'), 'Treatment codes : minutes : fixed commission (THB). Free for the guest.', 220) +
-    '</div><p class="err" id="ssErr"></p><button class="btn primary" id="ssSave">Save hours and rates</button></section>' +
+    '</div><p class="count-line" style="margin-top:10px">Commission ' + c.rate + '% · withholding tax ' + c.wht + '% · complimentary ' + (c.comp ? c.comp.minutes + ' min = ' + c.comp.commission + ' THB' : '') +
+    '. These are changed in <b>Accounting › Commission settings</b> (Accounting Manager, with a reason).</p><p class="err" id="ssErr"></p><button class="btn primary" id="ssSave">Save hours and places</button></section>' +
     '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Treatments <span class="th">Thai names are printed for the masseuses. Other lengths are priced from the menu length and price.</span></h2><div class="scroll-x"><table class="data" id="mnT"><thead><tr><th>English</th><th>Thai</th><th>Menu length (min)</th><th>Menu price (THB)</th><th>On</th><th></th></tr></thead><tbody></tbody></table></div>' +
     '<button class="btn sm" id="mnAdd" style="margin-top:10px">' + IC('plus') + 'Add treatment</button></section>' +
     '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Masseuses</h2><div id="msBox"></div><button class="btn sm" id="msAdd" style="margin-top:10px">' + IC('plus') + 'Add masseuse</button></section>' +
-    '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Promotions <span class="th">fixed commission per treatment instead of 30%</span></h2><div id="prBox"></div><button class="btn sm" id="prAdd" style="margin-top:10px">' + IC('plus') + 'Add promotion</button></section>';
+    '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Promotions <span class="th">the commission amount of each promotion is set in Accounting › Commission settings</span></h2><div id="prBox"></div><button class="btn sm" id="prAdd" style="margin-top:10px">' + IC('plus') + 'Add promotion</button></section>';
   $('ssSave').onclick = function () {
     var g = function (id) { return $(id).value.trim(); };
-    act(function () { return api('saveSpaSettings', { open: g('ssOpen'), close: g('ssClose'), breaks: g('ssBreaks'), cap: g('ssCap'), hold: g('ssHold'), rate: g('ssRate'), wht: g('ssWht'), lengths: g('ssLen'), comp: g('ssComp') }); }, this, 'Saving...')
-      .then(function (r) { spa().settings = r; $('ssErr').textContent = ''; toast('Spa hours and rates saved.'); }).catch(function (e) { $('ssErr').textContent = e.message; });
+    act(function () { return api('saveSpaSettings', { open: g('ssOpen'), close: g('ssClose'), breaks: g('ssBreaks'), cap: g('ssCap'), hold: g('ssHold'), lengths: g('ssLen') }); }, this, 'Saving...')
+      .then(function (r) { spa().settings = r; $('ssErr').textContent = ''; toast('Spa hours and places saved.'); }).catch(function (e) { $('ssErr').textContent = e.message; });
   };
   function sw(on, k) { return '<label class="switch-wrap" style="height:auto"><span class="switch"><input type="checkbox" data-k="' + k + '"' + (on ? ' checked' : '') + '><i></i></span></label>'; }
   function menuRows() {
@@ -2154,12 +2211,12 @@ ADMIN.spa = function (box) {
     };
   }
   var MS_F = [['name', 'Full name (Thai)', '', 'e.g. น.ส. บัวไข สระบัว'], ['nickname', 'Nickname', '', 'e.g. บัว'], ['active', 'Working', 'sw']];
-  var PR_F = [['name', 'Promotion', '', 'e.g. Songkran 2027'], ['commission', 'Commission (THB)', '', 'e.g. 50'], ['note', 'Note', '', 'optional'], ['active', 'On', 'sw']];
+  var PR_F = [['name', 'Promotion', '', 'e.g. Songkran 2027'], ['note', 'Note', '', 'optional'], ['active', 'On', 'sw']];
   function drawMs() { listRows('msBox', spa().masseuses, MS_F, 'masseuseId', 'saveMasseuse', function (r) { spa().masseuses = r; drawMs(); }); }
   function drawPr() { listRows('prBox', spa().promos, PR_F, 'promoId', 'saveSpaPromo', function (r) { spa().promos = r; drawPr(); }); }
   drawMs(); drawPr();
   $('msAdd').onclick = function () { spa().masseuses.push({ masseuseId: '', name: '', nickname: '', active: true }); drawMs(); };
-  $('prAdd').onclick = function () { spa().promos.push({ promoId: '', name: '', commission: 50, note: '', active: true }); drawPr(); };
+  $('prAdd').onclick = function () { spa().promos.push({ promoId: '', name: '', commission: null, note: '', active: true }); drawPr(); };
 };
 
 /* ---------- People (ADMIN): add row + inline editing, like the Meeting Room system ---------- */
@@ -2227,77 +2284,7 @@ function mgrTodoRows() {
   }).catch(function () { return []; });
 }
 
-ADMIN.people = function (box) {
-  var len = state.boot.pinLen || 6;
-  box.innerHTML = '<section class="glass panel add-person"><div class="ap-head"><h2>Add a person</h2>' +
-    '<p>They sign in with this name and PIN. Names must be different, so add a surname or initial when two people share a first name.</p></div>' +
-    '<div class="ap-row"><label class="field"><span>Name</span><input class="input" id="apName" maxlength="40" placeholder="e.g. Nok S."></label>' +
-    '<div class="field"><span>Role</span><div id="apRole"></div></div>' +
-    '<label class="field"><span>PIN</span><input class="input pin-show" id="apPin" inputmode="numeric" maxlength="' + len + '" value="' + newPin(len) + '"></label>' +
-    '<button type="button" class="btn round" id="apNew" data-tip="Make a new random PIN">New</button>' +
-    '<button type="button" class="btn primary" id="apAdd">Add person</button></div>' +
-    '<div class="mods" id="apMods"><span>Modules</span>' + modChips(['GALA', 'SPA']) + '</div><p class="err" id="apErr"></p></section>' +
-    '<section class="glass panel" style="margin-top:14px"><p class="count-line">Role = what they may do. Viewer: sees · Staff: books · Manager: also settings, time off, floor plans and Admin bookings · Admin: everything, also people. Modules = where (accounting team: Viewer + Accounting).</p>' +
-    '<div id="pplBox" style="min-height:140px;position:relative"></div></section>';
-  var role = dd($('apRole'), { value: 'STAFF', options: roleOpts(false) });
-  $('apNew').onclick = function () { $('apPin').value = newPin(len); };
-  $('apAdd').onclick = function () {
-    var name = $('apName').value.trim(), pin = $('apPin').value.trim();
-    if (!name) { $('apErr').textContent = ERR.E_NAME; $('apName').focus(); return; }
-    var mods = pickedMods($('apMods'));
-    act(function () { return api('saveUser', { userName: name, role: role.value, active: true, pin: pin, modules: mods }); }, this, 'Adding...').then(function (u) {
-      $('apErr').textContent = '';
-      toast('Added ' + u.userName + ' with PIN ' + pin + '. Give it to them privately.');
-      $('apName').value = ''; $('apPin').value = newPin(len);
-      load(u.userId);
-    }).catch(function (e) { $('apErr').textContent = e.message; });
-  };
-  function load(flash) {
-    var done = secLoad($('pplBox'), 'admin', 'Loading people');
-    var host = $('pplBox');
-    api('listUsers').then(function (r) {
-      if (!document.contains(host)) return;   // page was left while loading
-      len = r.pinLen;
-      var admins = r.users.filter(function (u) { return u.role === 'ADMIN' && u.active; }).length;
-      $('pplBox').innerHTML = r.users.map(function (u) {
-        var last = u.role === 'ADMIN' && u.active && admins <= 1;
-        return '<div class="person' + (u.userId === flash ? ' flash' : '') + '" data-u="' + esc(u.userId) + '">' +
-          '<label class="field"><span>Name</span><input class="input" data-k="name" maxlength="40" value="' + esc(u.userName) + '"></label>' +
-          '<div class="field"><span>Role</span><div data-k="role"></div></div>' +
-          '<label class="field"><span>New PIN</span><input class="input pin-show" data-k="pin" inputmode="numeric" maxlength="' + len + '" placeholder="Keep current"></label>' +
-          '<button type="button" class="btn round" data-a="new" data-tip="Make a new random PIN">New</button>' +
-          '<label class="switch-wrap"' + (last ? ' data-tip="The last admin must stay on"' : '') + '><span class="switch"><input type="checkbox" data-k="on"' + (u.active ? ' checked' : '') + (last ? ' disabled' : '') + '><i></i></span>' + (u.active ? 'On' : 'Off') + '</label>' +
-          '<span class="p-acts"><button type="button" class="btn sm primary" data-a="save">Save</button>' +
-          (last ? '<span class="th" style="font-size:13px">Last admin</span>' : '<button type="button" class="btn sm danger" data-a="del">Delete</button>') + '</span>' +
-          '<div class="mods" data-k="mods"><span>Modules</span>' + (u.role === 'ADMIN' ? '<span class="th">Admins have every module</span>' : modChips(u.modules)) + '</div>' +
-          '<span class="p-meta">' + (u.lastLogin ? 'Last sign-in ' + esc(String(u.lastLogin).replace('T', ' ').slice(0, 16)) : 'Not signed in yet') + '</span></div>';
-      }).join('');
-      $('pplBox').querySelectorAll('.person').forEach(function (row) {
-        var u = r.users.filter(function (x) { return x.userId === row.dataset.u; })[0];
-        var last = u.role === 'ADMIN' && u.active && admins <= 1;
-        var rc = dd(row.querySelector('[data-k="role"]'), { value: u.role, options: roleOpts(last) });
-        var on = row.querySelector('[data-k="on"]');
-        on.onchange = function () { on.closest('.switch-wrap').lastChild.textContent = on.checked ? 'On' : 'Off'; };
-        row.querySelector('[data-a="new"]').onclick = function () { row.querySelector('[data-k="pin"]').value = newPin(len); };
-        row.querySelector('[data-a="save"]').onclick = function () {
-          var pin = row.querySelector('[data-k="pin"]').value.trim();
-          act(function () { return api('saveUser', { userId: u.userId, userName: row.querySelector('[data-k="name"]').value, role: rc.value, active: on.checked, note: u.note, pin: pin, modules: u.role === 'ADMIN' ? null : pickedMods(row.querySelector('[data-k="mods"]')) }); }, this, 'Saving...')
-            .then(function (nu) { toast(pin ? 'Saved. New PIN for ' + nu.userName + ': ' + pin : 'Saved ' + nu.userName + '.'); load(u.userId); }).catch(function () {});
-        };
-        var del = row.querySelector('[data-a="del"]');
-        if (del) del.onclick = function () {
-          if (!del.dataset.sure) {   // two clicks, no browser dialog
-            del.dataset.sure = '1'; del.textContent = 'Sure? Delete';
-            setTimeout(function () { if (document.contains(del)) { delete del.dataset.sure; del.textContent = 'Delete'; } }, 4000);
-            return;
-          }
-          act(function () { return api('deleteUser', u.userId); }, del, 'Deleting...').then(function () { toast(u.userName + ' deleted.'); load(); }).catch(function () {});
-        };
-      });
-    }).catch(function (e) { if (!e.handled && document.contains(host)) host.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
-  }
-  load();
-};
+/* ADMIN.people and ADMIN.positions: PeoplePage.html (2.11.0) */
 
 window.addEventListener('scroll', function () { var t = document.querySelector('.topbar'); if (t) t.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
 window.addEventListener('load', boot);
@@ -2998,7 +2985,7 @@ function holdLeft(r) {   // minutes left on a hold, 0 = expired (released)
 }
 function occupies(r) { return r.status === 'BOOKED' || r.status === 'DONE' || (r.status === 'HELD' && holdLeft(r) > 0); }
 /** Spa senior: Senior GSA (module), Front Desk Manager (role Manager) or Admin. */
-function isSpaSenior() { return can('MANAGER') || hasMod('SPASENIOR'); }
+function isSpaSenior() { return hasMod('SPASENIOR'); }   // 2.11.0 the Senior GSA powers switch (Admins have every switch)
 function isMine(r) { return r.staffUserId ? r.staffUserId === state.user.userId : r.staffUser === state.user.userName; }
 /** 2.7: anyone on staff may change or cancel a booking BEFORE it starts; after the start it is locked for everyone. */
 function canChangeSpa(r) {
@@ -3095,7 +3082,7 @@ var HOME_AT = 0;
 /* Home "To do": Spa and Scooter lines together; nothing to do = "All done for now". */
 function homeTodo() {
   var box = $('homeTodo'); if (!box) return;
-  var spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function', mgrOn = can('MANAGER');
+  var spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function', mgrOn = hasMod('CANCELS');
   if (!spaOn && !scoOn && !mgrOn) { box.hidden = true; return; }
   var T = state.boot.today;
   HOME_AT = Date.now();
@@ -3670,7 +3657,7 @@ function correctForm(r) {
   var q = function (s) { return m.box.querySelector(s); };
   dd(q('#cfMenu'), { value: f.menuCode, options: menu.map(function (x) { return { value: x.code, label: x.nameEn, sub: x.nameTh }; }),
     onChange: function (v) { f.menuCode = v; var mi = menuItem(v); if (lengthsFor(mi).indexOf(f.minutes) < 0) f.minutes = mi.minutes; draw(); } });
-  var promo = dd(q('#cfPromo'), { value: r.promoId || '', options: [{ value: '', label: 'None (' + cfg().rate + '% commission)' }].concat(promos.map(function (p) { return { value: p.promoId, label: p.name, sub: money(p.commission) + ' THB commission' }; })) });
+  var promo = dd(q('#cfPromo'), { value: r.promoId || '', options: [{ value: '', label: 'None (' + cfg().rate + '% commission)' }].concat(promos.map(function (p) { return { value: p.promoId, label: p.name, sub: p.commission === null ? cfg().rate + '% commission (amount not set yet)' : money(p.commission) + ' THB commission' }; })) });
   q('#cfLen').onclick = function (e) { var b = e.target.closest('button'); if (b) { f.minutes = +b.dataset.n; draw(); } };
   q('#cfPay').onclick = function (e) { var b = e.target.closest('button'); if (b) { f.payment = b.dataset.p; draw(); } };
   q('#cfWhy').onclick = function (e) { var b = e.target.closest('button'); if (b) { q('#cfReason').value = b.textContent; q('#cfErr').textContent = ''; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); } };
@@ -3786,7 +3773,7 @@ function spaForm(r, pre) {
     '<div class="foot">' + (r && r.status === 'BOOKED' ? '' : '<button class="btn" id="sfHold" data-tip="' + esc(HOLD_TIP()) + '">' + IC('clock') + (r ? 'Keep holding' : 'Hold the time (grace period)') + '</button>') +
     '<button class="btn primary" id="sfSave">' + (r ? (r.status === 'HELD' ? 'Confirm booking' : 'Save changes') : 'Book') + '</button></div>', { wide: true, cls: 'sf' });
   var q = function (s) { return m.box.querySelector(s); };
-  var promo = dd(q('#sfPromo'), { value: r ? (r.promoId || '') : '', options: [{ value: '', label: 'None (' + cfg().rate + '% commission)' }].concat(promos.map(function (p) { return { value: p.promoId, label: p.name, sub: money(p.commission) + ' THB commission' }; })) });
+  var promo = dd(q('#sfPromo'), { value: r ? (r.promoId || '') : '', options: [{ value: '', label: 'None (' + cfg().rate + '% commission)' }].concat(promos.map(function (p) { return { value: p.promoId, label: p.name, sub: p.commission === null ? cfg().rate + '% commission (amount not set yet)' : money(p.commission) + ' THB commission' }; })) });
   function showDate() { q('#sfDate .v').textContent = fmtDate(date, true); }
   showDate();
   q('#sfDate').onclick = function () { datePicker(this, date, function (d) { date = d; showDate(); ensureDay(d).then(avail); }); };
@@ -3943,11 +3930,13 @@ VIEWS.accounting = function (v, opts) {
     '<div class="tabs" role="tablist"><button type="button" role="tab" data-t="com" class="' + (AC.tab === 'com' ? 'on' : '') + '">Spa commission</button>' +
     '<button type="button" role="tab" data-t="hist" class="' + (AC.tab === 'hist' ? 'on' : '') + '">Voucher history</button>' +
     '<button type="button" role="tab" data-t="pms" class="' + (AC.tab === 'pms' ? 'on' : '') + '">PMS check</button>' +
+    '<button type="button" role="tab" data-t="set" class="' + (AC.tab === 'set' ? 'on' : '') + '">Commission settings</button>' +
     '<button type="button" disabled data-tip="Coming with Outsource activities and Transportation" style="opacity:.55">Outsource payments</button></div></div>' +
     '<div class="spa-tools" id="accTools"></div></div><div id="comBody" style="min-height:200px;position:relative"></div></div>';
   v.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('[data-t]'); if (b) go('accounting', { tab: b.dataset.t }); };
   if (AC.tab === 'hist') return drawHistoryTab();
   if (AC.tab === 'pms') return drawPmsTab();
+  if (AC.tab === 'set') return drawComSetTab();
   $('accTools').innerHTML = '<button class="icon-btn" id="pPrev" aria-label="Earlier period">' + IC('left') + '</button><span class="chip" id="pLabel"></span>' +
     '<button class="icon-btn" id="pNext" aria-label="Later period">' + IC('right') + '</button>' +
     '<button class="btn sm" id="comPrint">' + IC('list') + 'Print / PDF</button><button class="btn sm" id="comXls">' + IC('list') + 'Excel</button>';
@@ -4128,6 +4117,41 @@ function reconCard(rc) {
 }
 
 /* ---------- Voucher history: by month or year, every status ---------- */
+/* 2.11.0 Commission settings: everyone with Accounting sees them and their history; the Accounting Manager (and Admin)
+   changes them, always with a reason. Each changed value is one history line (who, when, was → now, why). */
+function drawComSetTab() {
+  $('accTools').innerHTML = '';
+  var host = $('comBody'), done = secLoad(host, 'load', 'Loading');
+  api('getCommissionSettings').then(function (d) {
+    var ro = d.canEdit ? '' : ' disabled', cp = String(d.comp).split(':');
+    var num = function (id, label, v, help, w) { return '<label class="field"><span>' + label + '</span><input class="input" id="' + id + '" inputmode="decimal" value="' + esc(v) + '" style="max-width:' + (w || 120) + 'px"' + ro + '>' + (help ? '<small>' + help + '</small>' : '') + '</label>'; };
+    host.innerHTML = '<section class="glass panel"><h2 class="ph">Commission settings' + (d.canEdit ? '' : ' <span class="th">read only: the Accounting Manager or an Admin changes them</span>') + '</h2>' +
+      '<div class="set-grid">' + num('csRate', 'Commission %', d.rate, 'Of the price before 10% service and 7% VAT') + num('csWht', 'Withholding tax %', d.wht) +
+      '<label class="field"><span>Complimentary: treatment codes</span><input class="input" id="csCodes" value="' + esc(cp[0]) + '" style="max-width:160px"' + ro + '><small>Free for the guest, e.g. GT,RT</small></label>' +
+      num('csMin', 'Complimentary: minutes', cp[1]) + num('csAmt', 'Complimentary: commission THB', cp[2]) + '</div>' +
+      '<h3 class="ph" style="margin-top:16px">Promotions <span class="th">fixed commission per treatment; empty = the normal %</span></h3>' +
+      '<div class="scroll-x"><table class="data" id="csPr"><thead><tr><th>Promotion</th><th>On</th><th>Commission THB</th></tr></thead><tbody>' +
+      (d.promos.length ? d.promos.map(function (p) {
+        return '<tr data-id="' + esc(p.promoId) + '"><td>' + esc(p.name) + '</td><td>' + (p.active ? 'On' : 'Off') + '</td><td><input class="input" inputmode="decimal" style="width:110px" value="' + (p.commission === null ? '' : p.commission) + '" placeholder="' + d.rate + '%"' + ro + '></td></tr>';
+      }).join('') : '<tr><td colspan="3" class="empty">No promotions yet (Admin › Spa settings).</td></tr>') + '</tbody></table></div>' +
+      (d.canEdit ? '<label class="field full" style="margin-top:14px"><span>Reason for the change (required, shown in the history)</span><textarea class="input" id="csWhy" rows="2" maxlength="300" placeholder="e.g. New contract with the masseuses from 1 Jan 2027"></textarea></label>' +
+        '<p class="err" id="csErr"></p><button class="btn primary" id="csSave">Save changes</button>' : '') + '</section>' +
+      '<section class="glass panel" style="margin-top:14px"><h2 class="ph">History</h2><div class="scroll-x">' + (d.log.length ? '<table class="data"><thead><tr><th>When</th><th>By</th><th>What</th><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody>' +
+        d.log.map(function (l) { return '<tr><td class="mono">' + esc(String(l.at).replace('T', ' ').slice(0, 16)) + '</td><td>' + esc(l.by) + '</td><td>' + esc(l.item) + '</td><td>' + esc(l.was) + '</td><td><b>' + esc(l.now) + '</b></td><td>' + esc(l.reason) + '</td></tr>'; }).join('') +
+        '</tbody></table>' : '<p class="empty">No changes yet.</p>') + '</div></section>';
+    if (!d.canEdit) return;
+    $('csSave').onclick = function () {
+      var v = function (id) { return $(id).value.trim(); };
+      var p = { rate: v('csRate'), wht: v('csWht'), comp: v('csCodes').replace(/\s+/g, '') + ':' + v('csMin') + ':' + v('csAmt'),
+        promos: [].slice.call(host.querySelectorAll('#csPr tr[data-id]')).map(function (tr) { return { promoId: tr.dataset.id, commission: tr.querySelector('input').value.trim() }; }) };
+      if (v('csWhy').length < 3) { $('csErr').textContent = ERR.E_REASON; $('csWhy').focus(); return; }
+      act(function () { return api('saveCommissionSettings', p, v('csWhy')); }, this, 'Saving...').then(function (n) {
+        toast(n + ' change' + (n > 1 ? 's' : '') + ' saved with the reason.');
+        return apiQuiet('getStartup').then(function (b) { if (b.spa && state.boot.spa) { state.boot.spa.settings = b.spa.settings; state.boot.spa.promos = b.spa.promos; } });
+      }).then(function () { drawComSetTab(); }).catch(function (e) { if ($('csErr')) $('csErr').textContent = e.message; });
+    };
+  }).catch(function (e) { if (!e.handled) host.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }).then(done);
+}
 function drawHistoryTab() {
   var H = AC.h || (AC.h = { by: 'month', ref: state.boot.today, ms: '', st: '', q: '', limit: 300 });
   function range() {
@@ -5026,9 +5050,9 @@ var GUIDE_LIST = [
   { id: 'spa', icon: 'spa', show: function () { return hasMod('SPA'); } },
   { id: 'scooter', icon: 'scooter', show: function () { return hasMod('SCOOTER'); } },
   { id: 'gala', icon: 'gala', show: function () { return hasMod('GALA'); } },
-  { id: 'cancels', icon: 'x', show: function () { return hasMod('SPA') || hasMod('SCOOTER') || can('MANAGER'); } },
+  { id: 'cancels', icon: 'x', show: function () { return hasMod('SPA') || hasMod('SCOOTER') || hasMod('CANCELS'); } },
   { id: 'accounting', icon: 'coin', show: function () { return hasMod('COMMISSION'); } },
-  { id: 'admin', icon: 'crown', show: function () { return can('MANAGER'); } }
+  { id: 'admin', icon: 'crown', show: function () { return adminTabs().length > 0; } }
 ];
 
 /* ---------------------------- English ---------------------------- */
@@ -5051,14 +5075,16 @@ var GUIDE_EN = {
       { ul: ['**Search** (press / on a keyboard): find a guest, room or voucher number in every booking.',
         '**To do**: only what needs doing now: bookings without a voucher number, holds running, scooters overdue or not posted, cancellations (Managers), new messages (Admin). Nothing to do = "All done for now".',
         '**Service cards**: only your modules. **Book spa** and **Rent scooter** open the form straight away.'] }] },
-    { id: 'roles', who: 'all', h: 'Your role', b: [
-      { tb: [['Role', 'What you can do'],
-        ['Viewer', 'Look only (for example Accounting).'],
-        ['Staff (GSA)', 'Book, change and cancel bookings before they start; fill in voucher numbers; rent and return scooters.'],
-        ['Senior GSA', 'Like Staff, and: correct bookings, approve scooter cancellations, enter POS void numbers, mark no-shows.'],
-        ['Manager (Front Desk Manager)', 'Like Senior GSA, and: Admin › Bookings, settings and the Cancellations list.'],
-        ['Admin', 'Everything, also People and the Tell us messages.']] },
-      'Your **modules** (Spa, Scooter rental, Gala dinners, Accounting) decide which pages you see. A page is missing? Ask an Admin.'] },
+    { id: 'roles', who: 'all', h: 'Your position', b: [
+      'Everyone has a **position** in a department. The position decides what you see and may do; an Admin can add an extra for one person. Your position is shown when you tap your initials.',
+      { tb: [['Position', 'What you can do'],
+        ['GSA (Front Office)', 'Spa, Scooters, Activities, Transportation: book, change and cancel before the start; voucher numbers; rent and return scooters.'],
+        ['Senior GSA', 'Like GSA, and: correct bookings, approve scooter cancellations, POS void numbers, no-shows.'],
+        ['Front Office Manager', 'Like Senior GSA, and: settings of their services, Bookings and Cancellations lists, Front Office people.'],
+        ['Waiter / F&B Manager', 'Gala dinners: book and seat tables. The F&B Manager also creates galas and edits the floor plan.'],
+        ['Accountant / Accounting Manager', 'Accounting: commission, voucher history, PMS check. The Accounting Manager also changes the commission settings and sees the Bookings and Cancellations lists.'],
+        ['Admin', 'Everything, also People, Positions and the Tell us messages.']] },
+      'A page is missing? Ask an Admin.'] },
     { id: 'help', who: 'all', h: 'Help and Tell us', b: [
       { ul: ['The **?** button (top right) opens the guide of the page you are on, or all guides.',
         'Switch **English / ไทย** at the top of the guide. **Print / PDF** prints it or saves it as a PDF.',
@@ -5109,7 +5135,7 @@ var GUIDE_EN = {
         'Old cancellations still waiting for a POS void number: banner on the Spa page.'] }] },
     { id: 'manager', who: 'manager', h: 'Managers', b: [
       { ul: ['**Time off** (⋯ on the Spa page): a masseuse\'s holiday or break. It takes a place on the chart.',
-        '**Admin › Spa settings**: opening hours, places, grace period, menu and prices, masseuses, promotions, commission.'] }] }
+        '**Admin › Spa settings**: opening hours, places, grace period, menu and prices, masseuses, promotions. The commission is set in Accounting › Commission settings.'] }] }
   ] },
 
   scooter: { tab: 'Scooters', title: 'Scooter rental', intro: 'Renting, reserving, returning, charges and cancelling.', s: [
@@ -5152,7 +5178,8 @@ var GUIDE_EN = {
       { ol: ['Come to the GSA\'s screen. Check the reason with the GSA and the guest.',
         'Type **your own name and PIN** in the approval box.',
         'If money was taken: refund the cash or reverse the PMS charge first, then tick **Cash refunded / PMS charge reversed**.'] },
-      { ul: ['You cannot approve your own cancellation. 5 wrong PINs lock your name for 10 minutes.',
+      { ul: ['Who can approve: a Senior GSA, a Manager who works with scooters (Front Office Manager) or an Admin. The F&B and Accounting Managers cannot.',
+        'You cannot approve your own cancellation. 5 wrong PINs lock your name for 10 minutes.',
         'Every approval is listed in **Admin › Cancellations** with your name.'] }] },
     { id: 'settings', who: 'manager', h: 'Scooter settings (Managers)', b: [
       '**Admin › Scooter settings**: rates, best price on or off, reservation kept ({scoHold} min), test ride ({test} min), promotions by number of days, scooters and plate numbers.'] }
@@ -5192,7 +5219,7 @@ var GUIDE_EN = {
       { ul: ['Approve only what you have checked yourself. Your name is saved on it.',
         'Never give your PIN to a GSA to type for you.',
         'Refund or reverse the charge first, then tick.'] }] },
-    { id: 'list', who: 'manager', h: 'The Cancellations list (Managers, Admin)', b: [
+    { id: 'list', who: 'manager', h: 'The Cancellations list (Front Office Manager, Accounting Manager, Admin)', b: [
       { ul: ['**Admin › Cancellations**: choose the dates, Spa or Scooter; count per person; Excel (.csv).',
         'Highlighted rows: an approval, a refund, or a posted spa bill still without a void number.',
         'Home To do shows "N cancellations today" with **Review**.',
@@ -5215,6 +5242,11 @@ var GUIDE_EN = {
     { id: 'check', who: 'all', h: 'Double check with the POS / PMS', b: [
       'Treatments in the period − those sold in an earlier period + those sold now for later dates = the expected POS / PMS spa total (before 10% + 7%, FOC = 0).',
       'Type the POS / PMS total: the difference shows at once. **Save the check** keeps it (who, when, difference, note).'] },
+    { id: 'comset', who: 'all', h: 'Commission settings', b: [
+      { ul: ['Accounting › **Commission settings**: commission % ({rate}%), withholding tax ({wht}%), the complimentary amount, and the fixed amount of each promotion (empty = the normal %).',
+        'Everyone in Accounting sees them; the **Accounting Manager** (and Admin) changes them.',
+        'Every change needs a **reason**. The history shows who, when, the old and the new value and why.',
+        'A new promotion made in Spa settings uses the normal % until Accounting sets its amount.'] }] },
     { id: 'attach', who: 'all', h: 'A voucher that is on no booking', b: [
       'Type the bill number from the voucher copy. If no booking has it, GEM lists the bookings of the period without a number: pick the right one › **Attach**.',
       'A purple **Corrected** mark = a Senior GSA / Front Desk Manager corrected the booking. Its History shows old → new and why.'] },
@@ -5243,14 +5275,20 @@ var GUIDE_EN = {
     { id: 'bookings', who: 'manager', h: 'Bookings', b: [
       '**Admin › Bookings**: every booking of every service by dates, service, guest, room or voucher; cancelled ones too; Excel.'] },
     { id: 'settings', who: 'manager', h: 'Settings', b: [
-      { ul: ['**Spa settings**: open {open}–{close}, {cap} places, grace period {hold} min, lengths, menu and prices, masseuses, promotions, commission {rate}%, tax {wht}%.',
+      { ul: ['**Spa settings**: open {open}–{close}, {cap} places, grace period {hold} min, lengths, menu and prices, masseuses, promotions (commission {rate}% and tax {wht}%: Accounting › Commission settings).',
         '**Scooter settings**: rates, best price, reservation kept {scoHold} min, test ride {test} min, promotions, scooters and plates.',
         '**Galas**: create, open or close.'] }] },
-    { id: 'people', who: 'admin', h: 'People', b: [
-      { ul: ['**Add a person**: name (add an initial when two people share a first name), role, PIN, modules.',
-        'The **Spa senior** switch = Senior GSA (correct bookings, approve).',
+    { id: 'people', who: 'manager', h: 'People', b: [
+      { ul: ['**Admin › People**: one row per person, grouped by department. Grey = comes with the position, purple = extra for this person.',
+        '**Add person** or **Edit**: name (add an initial when two people share a first name), position, PIN, note, on / off. Admin only: extras and Delete.',
+        'The **Front Office Manager** sees and manages the Front Office people below Manager (GSA, Senior GSA): add, edit, new PIN, on / off.',
         'Someone leaves: switch them off instead of deleting; their name stays on their bookings.',
         'Forgotten PIN: set a new one; their other devices are signed out.'] }] },
+    { id: 'positions', who: 'admin', h: 'Positions', b: [
+      { ul: ['**Admin › Positions**: each position = a department, a base role (Viewer, Staff, Manager) and what it comes with.',
+        'Change a position once: everyone in it follows at once. Add new positions for new services (e.g. an Activities desk).',
+        '"Manage department people" is for Manager positions only. A position that people still have cannot be switched off.',
+        'People from before 2.11.0 without a clear match are listed as **Needs a position** and keep their old access until you choose one.'] }] },
     { id: 'feedback', who: 'admin', h: 'Tell us messages', b: [
       { ul: ['**Admin › Tell us**: every message with the name, page, version and type. New ones are counted on the Admin menu and in Home To do.',
         'Mark **Seen** when read and **Done** when handled; add a short note (e.g. "fixed in 2.10.4").'] }] },
@@ -5281,14 +5319,16 @@ var GUIDE_TH = {
       { ul: ['**ค้นหา** (กด / บนคีย์บอร์ด): หาชื่อแขก เลขห้อง หรือเลขวอเชอร์ ในการจองทั้งหมด',
         '**To do**: แสดงเฉพาะงานที่ต้องทำตอนนี้ เช่น การจองที่ยังไม่มีเลขวอเชอร์ การกันเวลาที่ยังค้างอยู่ รถเกินเวลาหรือยังไม่ได้ลงบิล การยกเลิก (ผู้จัดการ) ข้อความใหม่ (Admin) ถ้าไม่มีงาน จะขึ้นว่า "All done for now"',
         '**การ์ดบริการ**: แสดงเฉพาะโมดูลของคุณ ปุ่ม **Book spa** และ **Rent scooter** เปิดฟอร์มได้ทันที'] }] },
-    { id: 'roles', who: 'all', h: 'บทบาทของคุณ', b: [
-      { tb: [['บทบาท', 'ทำอะไรได้บ้าง'],
-        ['Viewer', 'ดูอย่างเดียว (เช่น ฝ่ายบัญชี)'],
-        ['Staff (GSA)', 'จอง แก้ไข และยกเลิกการจองก่อนเริ่มบริการ กรอกเลขวอเชอร์ ให้เช่าและรับคืนรถ'],
-        ['Senior GSA', 'เหมือน Staff และ: แก้ไขการจอง (Correct booking) อนุมัติการยกเลิกรถ ใส่เลข Void ของ POS บันทึก No-show'],
-        ['Manager (ผู้จัดการแผนกต้อนรับ)', 'เหมือน Senior GSA และ: Admin › Bookings การตั้งค่า และรายการยกเลิก'],
-        ['Admin', 'ทำได้ทุกอย่าง รวมถึง People และข้อความ Tell us']] },
-      '**โมดูล** ของคุณ (Spa, Scooter rental, Gala dinners, Accounting) กำหนดว่าคุณเห็นหน้าไหนบ้าง ถ้าหน้าไหนหายไป ให้ถาม Admin'] },
+    { id: 'roles', who: 'all', h: 'ตำแหน่งของคุณ', b: [
+      'ทุกคนมี **ตำแหน่ง** ในแผนก ตำแหน่งกำหนดว่าคุณเห็นอะไรและทำอะไรได้ Admin เพิ่มสิทธิ์พิเศษให้บางคนได้ ดูตำแหน่งของคุณได้โดยแตะตัวอักษรย่อชื่อ',
+      { tb: [['ตำแหน่ง', 'ทำอะไรได้บ้าง'],
+        ['GSA (แผนกต้อนรับ)', 'สปา รถ กิจกรรม การรับส่ง: จอง แก้ไข และยกเลิกก่อนเริ่ม กรอกเลขวอเชอร์ ให้เช่าและรับคืนรถ'],
+        ['Senior GSA', 'เหมือน GSA และ: แก้ไขการจอง อนุมัติการยกเลิกรถ เลข Void ของ POS บันทึก No-show'],
+        ['ผู้จัดการแผนกต้อนรับ', 'เหมือน Senior GSA และ: ตั้งค่าบริการของแผนก รายการจองและรายการยกเลิก จัดการพนักงานแผนกต้อนรับ'],
+        ['พนักงานเสิร์ฟ / ผู้จัดการ F&B', 'กาลาดินเนอร์: จองโต๊ะและพาแขกเข้านั่ง ผู้จัดการ F&B สร้างงานและแก้ผังโต๊ะได้ด้วย'],
+        ['พนักงานบัญชี / ผู้จัดการบัญชี', 'บัญชี: ค่าคอมมิชชั่น ประวัติวอเชอร์ ตรวจกับ PMS ผู้จัดการบัญชีเปลี่ยนการตั้งค่าคอมมิชชั่น และดูรายการจองและรายการยกเลิกได้ด้วย'],
+        ['Admin', 'ทำได้ทุกอย่าง รวมถึง People, Positions และข้อความ Tell us']] },
+      'ถ้าหน้าไหนหายไป ให้ถาม Admin'] },
     { id: 'help', who: 'all', h: 'ความช่วยเหลือ และ Tell us', b: [
       { ul: ['ปุ่ม **?** (มุมขวาบน) เปิดคู่มือของหน้าที่คุณอยู่ หรือคู่มือทั้งหมด',
         'สลับ **English / ไทย** ได้ที่ด้านบนของคู่มือ ปุ่ม **Print / PDF** ใช้พิมพ์หรือบันทึกเป็น PDF',
@@ -5339,7 +5379,7 @@ var GUIDE_TH = {
         'การยกเลิกเก่าที่ยังรอเลข Void ของ POS: มีแถบแจ้งเตือนในหน้าสปา'] }] },
     { id: 'manager', who: 'manager', h: 'ผู้จัดการ', b: [
       { ul: ['**Time off** (⋯ ในหน้าสปา): วันหยุดหรือเวลาพักของหมอนวด จะกินที่ในตาราง',
-        '**Admin › Spa settings**: เวลาเปิดปิด จำนวนที่ Grace period เมนูและราคา หมอนวด โปรโมชั่น ค่าคอมมิชชั่น'] }] }
+        '**Admin › Spa settings**: เวลาเปิดปิด จำนวนที่ Grace period เมนูและราคา หมอนวด โปรโมชั่น ส่วนค่าคอมมิชชั่นตั้งที่ บัญชี › Commission settings'] }] }
   ] },
 
   scooter: { tab: 'รถจักรยานยนต์', title: 'เช่ารถจักรยานยนต์', intro: 'การให้เช่า การจองล่วงหน้า การรับคืน ค่าเช่า และการยกเลิก', s: [
@@ -5382,7 +5422,8 @@ var GUIDE_TH = {
       { ol: ['มาที่หน้าจอของ GSA ตรวจเหตุผลกับ GSA และแขก',
         'พิมพ์ **ชื่อและ PIN ของคุณเอง** ในช่องอนุมัติ',
         'ถ้ารับเงินไปแล้ว: คืนเงินสดหรือยกเลิกรายการใน PMS ก่อน แล้วติ๊ก **Cash refunded / PMS charge reversed**'] },
-      { ul: ['อนุมัติการยกเลิกของตัวเองไม่ได้ ใส่ PIN ผิด 5 ครั้ง ชื่อจะถูกล็อก 10 นาที',
+      { ul: ['ผู้อนุมัติได้: Senior GSA, ผู้จัดการที่ดูแลรถ (ผู้จัดการแผนกต้อนรับ) หรือ Admin ผู้จัดการ F&B และผู้จัดการบัญชีอนุมัติไม่ได้',
+        'อนุมัติการยกเลิกของตัวเองไม่ได้ ใส่ PIN ผิด 5 ครั้ง ชื่อจะถูกล็อก 10 นาที',
         'ทุกการอนุมัติจะแสดงใน **Admin › Cancellations** พร้อมชื่อของคุณ'] }] },
     { id: 'settings', who: 'manager', h: 'การตั้งค่ารถ (ผู้จัดการ)', b: [
       '**Admin › Scooter settings**: อัตราค่าเช่า เปิด/ปิดราคาดีที่สุด เวลาเก็บการจอง ({scoHold} นาที) เวลาทดลองขับ ({test} นาที) โปรโมชั่นตามจำนวนวัน รถและเลขทะเบียน'] }
@@ -5422,7 +5463,7 @@ var GUIDE_TH = {
       { ul: ['อนุมัติเฉพาะสิ่งที่คุณตรวจด้วยตัวเองแล้ว ชื่อของคุณจะถูกบันทึกไว้',
         'ห้ามให้ PIN กับ GSA พิมพ์แทน',
         'คืนเงินหรือยกเลิกรายการใน PMS ก่อน แล้วจึงติ๊ก'] }] },
-    { id: 'list', who: 'manager', h: 'รายการยกเลิก (ผู้จัดการ, Admin)', b: [
+    { id: 'list', who: 'manager', h: 'รายการยกเลิก (ผู้จัดการแผนกต้อนรับ, ผู้จัดการบัญชี, Admin)', b: [
       { ul: ['**Admin › Cancellations**: เลือกวันที่ สปาหรือรถ จำนวนต่อคน Excel (.csv)',
         'แถวที่ไฮไลต์: มีการอนุมัติ มีการคืนเงิน หรือบิลสปาที่ลงแล้วแต่ยังไม่มีเลข Void',
         'To do ในหน้าแรกแสดง "N cancellations today" พร้อมปุ่ม **Review**',
@@ -5445,6 +5486,11 @@ var GUIDE_TH = {
     { id: 'check', who: 'all', h: 'ตรวจยอดกับ POS / PMS', b: [
       'ทรีตเมนต์ในรอบ − ที่ขายในรอบก่อน + ที่ขายตอนนี้สำหรับวันถัดไป = ยอดสปาที่ควรเป็นใน POS / PMS (ก่อน 10% + 7%, FOC = 0)',
       'พิมพ์ยอดจาก POS / PMS ระบบแสดงส่วนต่างทันที **Save the check** เก็บผลไว้ (ใคร เมื่อไร ส่วนต่าง หมายเหตุ)'] },
+    { id: 'comset', who: 'all', h: 'การตั้งค่าคอมมิชชั่น', b: [
+      { ul: ['บัญชี › **Commission settings**: ค่าคอมมิชชั่น ({rate}%) ภาษีหัก ณ ที่จ่าย ({wht}%) จำนวนเงินของบริการฟรี และจำนวนคงที่ของแต่ละโปรโมชั่น (ว่าง = % ปกติ)',
+        'ทุกคนในฝ่ายบัญชีเห็นได้ **ผู้จัดการบัญชี** (และ Admin) เป็นผู้เปลี่ยน',
+        'ทุกการเปลี่ยนต้องมี **เหตุผล** ประวัติแสดงว่าใคร เมื่อไร ค่าเดิม ค่าใหม่ และเพราะอะไร',
+        'โปรโมชั่นใหม่ที่สร้างใน Spa settings ใช้ % ปกติ จนกว่าฝ่ายบัญชีจะตั้งจำนวนเงิน'] }] },
     { id: 'attach', who: 'all', h: 'วอเชอร์ที่ไม่อยู่ในการจองไหนเลย', b: [
       'พิมพ์เลขบิลจากสำเนาวอเชอร์ ถ้าไม่มีการจองไหนใช้เลขนี้ ระบบจะแสดงการจองในรอบที่ยังไม่มีเลข: เลือกรายการที่ถูกต้อง › **Attach**',
       'เครื่องหมาย **Corrected** สีม่วง = Senior GSA / ผู้จัดการแผนกต้อนรับ แก้ไขการจองนี้ ดูค่าเดิม → ค่าใหม่ และเหตุผลได้ใน History'] },
@@ -5473,14 +5519,20 @@ var GUIDE_TH = {
     { id: 'bookings', who: 'manager', h: 'การจอง (Bookings)', b: [
       '**Admin › Bookings**: ทุกการจองของทุกบริการ ค้นตามวันที่ บริการ แขก ห้อง หรือวอเชอร์ รวมที่ยกเลิกแล้ว; Excel'] },
     { id: 'settings', who: 'manager', h: 'การตั้งค่า', b: [
-      { ul: ['**Spa settings**: เปิด {open}–{close}, {cap} ที่, Grace period {hold} นาที, ระยะเวลา, เมนูและราคา, หมอนวด, โปรโมชั่น, คอมมิชชั่น {rate}%, ภาษี {wht}%',
+      { ul: ['**Spa settings**: เปิด {open}–{close}, {cap} ที่, Grace period {hold} นาที, ระยะเวลา, เมนูและราคา, หมอนวด, โปรโมชั่น (คอมมิชชั่น {rate}% และภาษี {wht}%: บัญชี › Commission settings)',
         '**Scooter settings**: อัตราค่าเช่า, ราคาดีที่สุด, เก็บการจอง {scoHold} นาที, ทดลองขับ {test} นาที, โปรโมชั่น, รถและเลขทะเบียน',
         '**Galas**: สร้างงาน เปิดหรือปิดการจอง'] }] },
-    { id: 'people', who: 'admin', h: 'พนักงาน (People)', b: [
-      { ul: ['**Add a person**: ชื่อ (ใส่อักษรนามสกุลถ้าชื่อซ้ำกัน) บทบาท PIN โมดูล',
-        'สวิตช์ **Spa senior** = Senior GSA (แก้ไขการจอง อนุมัติ)',
+    { id: 'people', who: 'manager', h: 'พนักงาน (People)', b: [
+      { ul: ['**Admin › People**: หนึ่งแถวต่อหนึ่งคน จัดกลุ่มตามแผนก สีเทา = มากับตำแหน่ง สีม่วง = สิทธิ์พิเศษของคนนั้น',
+        '**Add person** หรือ **Edit**: ชื่อ (ใส่อักษรนามสกุลถ้าชื่อซ้ำกัน) ตำแหน่ง PIN หมายเหตุ เปิด / ปิด เฉพาะ Admin: สิทธิ์พิเศษและการลบ',
+        '**ผู้จัดการแผนกต้อนรับ** เห็นและจัดการพนักงานแผนกต้อนรับที่ต่ำกว่าผู้จัดการ (GSA, Senior GSA): เพิ่ม แก้ไข ตั้ง PIN ใหม่ เปิด / ปิด',
         'พนักงานลาออก: ปิดการใช้งานแทนการลบ ชื่อจะยังอยู่ในการจองเดิม',
         'ลืม PIN: ตั้งรหัสใหม่ให้ อุปกรณ์อื่นของเขาจะออกจากระบบ'] }] },
+    { id: 'positions', who: 'admin', h: 'ตำแหน่ง (Positions)', b: [
+      { ul: ['**Admin › Positions**: แต่ละตำแหน่ง = แผนก บทบาทพื้นฐาน (Viewer, Staff, Manager) และสิทธิ์ที่มากับตำแหน่ง',
+        'แก้ตำแหน่งครั้งเดียว ทุกคนในตำแหน่งนั้นเปลี่ยนตามทันที เพิ่มตำแหน่งใหม่สำหรับบริการใหม่ได้ (เช่น โต๊ะกิจกรรม)',
+        '"Manage department people" ใช้ได้กับตำแหน่งผู้จัดการเท่านั้น ตำแหน่งที่ยังมีคนใช้อยู่ปิดไม่ได้',
+        'พนักงานก่อน 2.11.0 ที่จับคู่ไม่ชัด จะอยู่ใน **Needs a position** และใช้สิทธิ์เดิมจนกว่าคุณจะเลือกตำแหน่ง'] }] },
     { id: 'feedback', who: 'admin', h: 'ข้อความ Tell us', b: [
       { ul: ['**Admin › Tell us**: ทุกข้อความพร้อมชื่อ หน้า เวอร์ชัน และประเภท ข้อความใหม่นับเป็นตัวเลขที่เมนู Admin และใน To do',
         'กด **Seen** เมื่ออ่านแล้ว และ **Done** เมื่อจัดการแล้ว เขียนบันทึกสั้น ๆ (เช่น "แก้แล้วใน 2.10.4")'] }] },
@@ -5493,6 +5545,7 @@ var GUIDE_TH = {
 
 /* What's new (newest first). g = the guides it belongs to. */
 var GUIDE_NEWS = [
+  { ver: '2.11.0', g: ['start', 'admin', 'accounting', 'cancels', 'scooter'], en: 'Positions by department (People and Positions). Commission settings moved to Accounting, every change with a reason. Lists and approvals follow the position.', th: 'ตำแหน่งตามแผนก (People และ Positions) การตั้งค่าคอมมิชชั่นย้ายไปที่บัญชี ทุกการเปลี่ยนต้องมีเหตุผล รายการและการอนุมัติเป็นไปตามตำแหน่ง' },
   { ver: '2.10.3', g: ['start', 'admin'], en: 'New: the ? button with these guides (English and Thai, Print / PDF) and Tell us.', th: 'ใหม่: ปุ่ม ? พร้อมคู่มือนี้ (อังกฤษและไทย พิมพ์ / PDF) และ Tell us' },
   { ver: '2.10.2', g: ['scooter', 'cancels', 'admin'], en: 'Scooter cancelling: test ride {test} min; later or paid needs a Senior GSA / Front Desk Manager approval and the refund tick. Cancellations list for Managers.', th: 'การยกเลิกรถ: ทดลองขับ {test} นาที; หลังจากนั้นหรือจ่ายแล้ว ต้องให้ Senior GSA / ผู้จัดการแผนกต้อนรับ อนุมัติและติ๊กคืนเงิน รายการยกเลิกสำหรับผู้จัดการ' },
   { ver: '2.10.1', g: ['spa', 'cancels'], en: 'A spa booking with a posted bill is cancelled only with the POS void number.', th: 'การจองสปาที่ลงบิลแล้ว ยกเลิกได้เมื่อใส่เลข Void ของ POS เท่านั้น' },
@@ -5518,7 +5571,7 @@ function setGuideLang(l) { try { localStorage.setItem('adlt_glang', l); } catch 
 function guidesForMe() { return GUIDE_LIST.filter(function (x) { return x.show(); }); }
 /** The guide that belongs to the page the person is on. */
 function guideForView() {
-  var m = { home: 'start', spa: 'spa', scooter: 'scooter', gala: 'gala', accounting: 'accounting', admin: state.adminTab === 'cancels' ? 'cancels' : 'admin' };
+  var m = { home: 'start', spa: 'spa', scooter: 'scooter', gala: 'gala', accounting: 'accounting', admin: state.adminTab === 'cancels' ? 'cancels' : 'admin' };   // 2.11.0: People / Positions are in the Admin guide
   var id = state.view === 'guide' ? HG.g : m[state.view];
   return guidesForMe().some(function (x) { return x.id === id; }) ? id : 'start';
 }
@@ -5690,6 +5743,214 @@ function fbTodoRows() {
   if (!can('ADMIN') || !n) return Promise.resolve([]);
   return Promise.resolve(['<div class="todo-row"><span class="ti">' + IC('chat') + '</span><span class="tx"><b>' + n + ' new message' + (n > 1 ? 's' : '') + ' from staff</b><small>Tell us</small></span>' +
     '<button type="button" class="btn sm" data-do="fb">Read</button></div>']);
+}
+</script>
+
+<!-- PeoplePage.html -->
+<script>
+/* =====================================================================
+   2.11.0 Admin › People and Admin › Positions.
+   People: one row per person, grouped by department. Access chips:
+   grey = comes with the position, purple = extra for this person.
+   Edit opens a side panel. A Manager with "Manage department people"
+   sees and edits only their own department below Manager (the server
+   checks the same, People.gs).
+   Positions (Admin): department + base role + what it comes with.
+   ===================================================================== */
+var PP = { q: '', dept: '' };
+var ROLE_HELP = { VIEWER: 'Looks only', STAFF: 'Books, changes and cancels', MANAGER: 'Also the settings of their services (time off, floor plan, rates)', ADMIN: 'Everything' };
+
+function accessChips(u) {
+  if (u.role === 'ADMIN') return '<span class="ac">Everything</span>';
+  var pos = PP.data && PP.data.positions.filter(function (p) { return p.posId === u.position; })[0];
+  if (!pos) return u.modules.map(function (m) { return '<span class="ac old">' + esc(MODULE_LABEL[m] || m) + '</span>'; }).join('');
+  return pos.modules.map(function (m) { return '<span class="ac">' + esc(MODULE_LABEL[m] || m) + '</span>'; }).join('') +
+    (u.extraModules || []).map(function (m) { return '<span class="ac xtra" data-tip="Extra for this person">+ ' + esc(MODULE_LABEL[m] || m) + '</span>'; }).join('');
+}
+function posChips(mods, cls) { return mods.length ? mods.map(function (m) { return '<span class="ac' + (cls || '') + '"' + (MODULE_HELP[m] ? ' data-tip="' + esc(MODULE_HELP[m]) + '"' : '') + '>' + esc(MODULE_LABEL[m] || m) + '</span>'; }).join('') : '<span class="ac old">Nothing yet</span>'; }
+function lastSeen(u) { return u.lastLogin ? String(u.lastLogin).replace('T', ' ').slice(0, 16) : 'Not signed in yet'; }
+
+ADMIN.people = function (box) {
+  var admin = can('ADMIN');
+  box.innerHTML = '<section class="glass panel ppl-head"><div class="ppl-bar"><label class="ppl-search">' + IC('search') + '<input class="input" id="pSearch" placeholder="Search a name" value="' + esc(PP.q) + '" autocomplete="off"></label>' +
+    '<div class="seg" id="pDept"></div><button type="button" class="btn primary" id="pAdd">' + IC('plus') + 'Add person</button></div>' +
+    '<p class="count-line" id="pNote"></p></section><section class="glass panel" style="margin-top:14px"><div id="pplBox" style="min-height:160px;position:relative"></div></section>';
+  $('pSearch').oninput = function () { PP.q = this.value; draw(); };
+  $('pAdd').onclick = function () { personPanel(null, load); };
+  function draw() {
+    var d = PP.data; if (!d || !$('pplBox')) return;
+    var posOf = function (u) { return d.positions.filter(function (p) { return p.posId === u.position; })[0]; };
+    var depts = [];
+    d.positions.forEach(function (p) { if (depts.indexOf(p.dept) < 0 && (d.scope === '*' || p.dept === d.scope)) depts.push(p.dept); });
+    var needs = d.users.filter(function (u) { return !posOf(u); });
+    $('pDept').innerHTML = (depts.length > 1 || needs.length ? '<button type="button" data-d="">All</button>' + depts.map(function (x) { return '<button type="button" data-d="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') : '');
+    $('pDept').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.d === PP.dept); });
+    $('pDept').onclick = function (e) { var b = e.target.closest('button'); if (b) { PP.dept = b.dataset.d; draw(); } };
+    $('pNote').innerHTML = d.scope === '*' ? 'Each person has a <b>position</b> (Admin › Positions) and may get <b>extras</b>. Grey = comes with the position · <span class="ac xtra" style="height:20px">+ purple</span> = extra.'
+      : 'You manage the <b>' + esc(d.scope) + '</b> people below Manager: add, edit, new PIN, on / off. Extras and deleting: an Admin.';
+    var q = PP.q.trim().toLowerCase(), match = function (u) { return !q || u.userName.toLowerCase().indexOf(q) >= 0 || (u.positionName || '').toLowerCase().indexOf(q) >= 0; };
+    var groups = (needs.length ? [['Needs a position', needs, true]] : []).concat(depts.map(function (dp) {
+      var ps = d.positions.filter(function (p) { return p.dept === dp; }).map(function (p) { return p.posId; });
+      return [dp, d.users.filter(function (u) { return ps.indexOf(u.position) >= 0; }).sort(function (a, b) { return ps.indexOf(a.position) - ps.indexOf(b.position) || a.userName.localeCompare(b.userName); }), false];
+    })).filter(function (g) { return (!PP.dept || g[0] === PP.dept || (g[2] && !PP.dept)) && g[1].some(match); });
+    $('pplBox').innerHTML = groups.length ? groups.map(function (g) {
+      var list = g[1].filter(match);
+      return '<div class="pp-group' + (g[2] ? ' needs' : '') + '"><h3>' + esc(g[0]) + ' <small>' + list.length + '</small>' + (g[2] ? ' <span class="th">kept their old access until you choose a position</span>' : '') + '</h3>' +
+        list.map(function (u) {
+          var p = posOf(u);
+          return '<div class="pp-row' + (u.active ? '' : ' off') + '" data-u="' + esc(u.userId) + '"><div class="pp-name"><b>' + esc(u.userName) + '</b>' + (u.note ? '<small>' + esc(u.note) + '</small>' : '') + '</div>' +
+            '<div class="pp-pos">' + (p ? esc(p.name) + '<small>' + roleName(p.role) + '</small>' : '<span class="pill hold">Needs a position</span><small>' + roleName(u.role) + '</small>') + '</div>' +
+            '<div class="pp-acc">' + accessChips(u) + '</div><div class="pp-seen">' + esc(lastSeen(u)) + '</div>' +
+            '<div class="pp-st"><span class="pill ' + (u.active ? 'rs' : 'done') + '">' + (u.active ? 'On' : 'Off') + '</span></div>' +
+            '<button type="button" class="btn sm" data-a="edit">' + IC('edit') + 'Edit</button></div>';
+        }).join('') + '</div>';
+    }).join('') : '<div class="empty">' + (q ? 'Nobody matches “' + esc(PP.q) + '”.' : 'Nobody here yet.') + '</div>';
+    $('pplBox').onclick = function (e) {
+      var b = e.target.closest('[data-a="edit"]'); if (!b) return;
+      var u = d.users.filter(function (x) { return x.userId === b.closest('.pp-row').dataset.u; })[0];
+      personPanel(u, load);
+    };
+  }
+  function load(flash) {
+    var host = $('pplBox'), done = secLoad(host, 'admin', 'Loading people');
+    api('listUsers').then(function (r) {
+      PP.data = r; state.boot.pinLen = r.pinLen;
+      if (document.contains(host)) { draw(); if (flash) { var row = host.querySelector('[data-u="' + flash + '"]'); if (row) row.classList.add('flash'); } }
+    }).catch(function (e) { if (!e.handled && document.contains(host)) host.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+  }
+  load();
+};
+
+/** Side panel: add (u = null) or edit a person. */
+function personPanel(u, after) {
+  var d = PP.data, admin = d.scope === '*', len = d.pinLen || 6, isNew = !u;
+  var cur = u || { userName: '', position: '', extraModules: [], note: '', active: true, role: 'STAFF', modules: [] };
+  var admins = d.users.filter(function (x) { return x.role === 'ADMIN' && x.active; }).length, lastAdmin = !isNew && cur.role === 'ADMIN' && cur.active && admins <= 1;
+  var opts = d.positions.filter(function (p) { return p.assignable || p.posId === cur.position; }).map(function (p) {
+    return { value: p.posId, label: p.name, sub: roleName(p.role) + (p.people ? ' · ' + p.people + ' people' : ''), group: p.dept, disabled: !p.assignable && p.posId !== cur.position };
+  });
+  var m = openModal('<h3>' + (isNew ? 'Add a person' : esc(cur.userName)) + '</h3><p class="sub">' + (isNew ? 'They sign in with this name and PIN. Add an initial when two people share a first name.' : 'Last sign-in: ' + esc(lastSeen(cur))) + '</p>' +
+    '<label class="field"><span>Name</span><input class="input" id="ppName" maxlength="40" value="' + esc(cur.userName) + '" placeholder="e.g. Nok S."></label>' +
+    '<div class="field"><span>Position</span><div id="ppPos"></div></div>' +
+    '<div class="field"><span>Comes with the position</span><div class="ac-list" id="ppFrom"></div></div>' +
+    (admin ? '<div class="field" id="ppExtraF"><span>Extra for this person</span><div class="ac-list pick" id="ppExtra"></div><small>Tap to add or remove, e.g. a GSA who also books gala tables.</small></div>' : '') +
+    '<label class="field"><span>Note</span><input class="input" id="ppNote" maxlength="200" value="' + esc(cur.note || '') + '" placeholder="optional"></label>' +
+    '<div class="field"><span>' + (isNew ? 'PIN' : 'New PIN') + '</span><div class="pp-pin"><input class="input pin-show" id="ppPin" inputmode="numeric" maxlength="' + len + '" value="' + (isNew ? newPin(len) : '') + '" placeholder="' + (isNew ? '' : 'Keep the current PIN') + '">' +
+    '<button type="button" class="btn round" id="ppNew" data-tip="Make a new random PIN">New</button></div><small>Give it to them privately.</small></div>' +
+    (isNew ? '' : '<label class="switch-wrap"' + (lastAdmin ? ' data-tip="The last admin must stay on"' : '') + '><span class="switch"><input type="checkbox" id="ppOn"' + (cur.active ? ' checked' : '') + (lastAdmin ? ' disabled' : '') + '><i></i></span><span id="ppOnT">' + (cur.active ? 'On: can sign in' : 'Off: cannot sign in') + '</span></label>') +
+    '<p class="err" id="ppErr"></p><div class="foot">' + (admin && !isNew && !lastAdmin ? '<button class="btn danger" id="ppDel" style="margin-right:auto">' + IC('trash') + 'Delete</button>' : '') +
+    '<button class="btn" data-close>Cancel</button><button class="btn primary" id="ppSave">' + (isNew ? 'Add person' : 'Save') + '</button></div>', { cls: 'side-panel' });
+  var q = function (s) { return m.box.querySelector(s); }, extras = (cur.extraModules || []).slice();
+  var pos = dd(q('#ppPos'), { value: cur.position, options: opts, placeholder: 'Needs a position', onChange: function () { drawAccess(); } });
+  function drawAccess() {
+    var p = d.positions.filter(function (x) { return x.posId === pos.value; })[0], from = p ? p.modules : [];
+    q('#ppFrom').innerHTML = p ? (p.role === 'ADMIN' ? '<span class="ac">Everything</span>' : posChips(from)) : posChips(cur.modules || [], ' old') + ' <small class="th">old access, until a position is chosen</small>';
+    if (!q('#ppExtra')) return;
+    q('#ppExtraF').hidden = !p || p.role === 'ADMIN';
+    extras = extras.filter(function (x) { return from.indexOf(x) < 0; });
+    q('#ppExtra').innerHTML = d.modules.filter(function (x) { return from.indexOf(x) < 0; }).map(function (x) {
+      return '<button type="button" class="ac' + (extras.indexOf(x) >= 0 ? ' xtra on' : ' off') + '" data-x="' + x + '"' + (MODULE_HELP[x] ? ' data-tip="' + esc(MODULE_HELP[x]) + '"' : '') + '>' + (extras.indexOf(x) >= 0 ? '+ ' : '') + esc(MODULE_LABEL[x] || x) + '</button>';
+    }).join('');
+  }
+  if (q('#ppExtra')) q('#ppExtra').onclick = function (e) {
+    var b = e.target.closest('[data-x]'); if (!b) return;
+    var x = b.dataset.x, i = extras.indexOf(x); if (i >= 0) extras.splice(i, 1); else extras.push(x); drawAccess();
+  };
+  drawAccess();
+  q('#ppNew').onclick = function () { q('#ppPin').value = newPin(len); };
+  if (q('#ppOn')) q('#ppOn').onchange = function () { q('#ppOnT').textContent = this.checked ? 'On: can sign in' : 'Off: cannot sign in'; };
+  q('#ppSave').onclick = function () {
+    var name = q('#ppName').value.trim(), pin = q('#ppPin').value.trim();
+    if (!name) { q('#ppErr').textContent = ERR.E_NAME; return; }
+    if (!pos.value) { q('#ppErr').textContent = ERR.E_POSITION; return; }
+    var body = { userId: u ? u.userId : '', userName: name, position: pos.value, note: q('#ppNote').value, active: q('#ppOn') ? q('#ppOn').checked : true, pin: pin };
+    if (admin) body.extraModules = extras;
+    act(function () { return api('saveUser', body); }, this, 'Saving...').then(function (nu) {
+      m.close();
+      toast(isNew ? 'Added ' + nu.userName + ' with PIN ' + pin + '. Give it to them privately.' : pin ? 'Saved. New PIN for ' + nu.userName + ': ' + pin : 'Saved ' + nu.userName + '.');
+      after(nu.userId);
+    }).catch(function (e) { q('#ppErr').textContent = e.message; });
+  };
+  var del = q('#ppDel');
+  if (del) del.onclick = function () {
+    if (!del.dataset.sure) { del.dataset.sure = '1'; del.lastChild.textContent = 'Sure? Delete'; setTimeout(function () { if (document.contains(del)) { delete del.dataset.sure; del.lastChild.textContent = 'Delete'; } }, 4000); return; }
+    act(function () { return api('deleteUser', u.userId); }, del, 'Deleting...').then(function () { m.close(); toast(u.userName + ' deleted.'); after(); }).catch(function (e) { q('#ppErr').textContent = e.message; });
+  };
+  setTimeout(function () { if (isNew) q('#ppName').focus(); }, 50);
+}
+
+/* ---------------- Admin › Positions ---------------- */
+ADMIN.positions = function (box) {
+  box.innerHTML = '<section class="glass panel ppl-head"><div class="ppl-bar"><p class="count-line" style="margin:0;flex:1">A position = a department, a base role and what it comes with. Change it here once: everyone in it follows at once. Extras per person are in People.</p>' +
+    '<button type="button" class="btn primary" id="psAdd">' + IC('plus') + 'Add position</button></div></section>' +
+    '<section class="glass panel" style="margin-top:14px"><div id="psBox" style="min-height:160px;position:relative"></div></section>';
+  $('psAdd').onclick = function () { positionPanel(null, load); };
+  function draw() {
+    var d = PP.data, depts = [];
+    d.positions.forEach(function (p) { if (depts.indexOf(p.dept) < 0) depts.push(p.dept); });
+    $('psBox').innerHTML = depts.map(function (dp) {
+      var list = d.positions.filter(function (p) { return p.dept === dp; });
+      return '<div class="pp-group"><h3>' + esc(dp) + ' <small>' + list.length + '</small></h3>' + list.map(function (p) {
+        return '<div class="ps-row' + (p.active ? '' : ' off') + '" data-p="' + esc(p.posId) + '"><div class="pp-name"><b>' + esc(p.name) + '</b>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</div>' +
+          '<div class="pp-pos">' + roleName(p.role) + '<small>' + esc(ROLE_HELP[p.role]) + '</small></div>' +
+          '<div class="pp-acc">' + (p.locked ? '<span class="ac">Everything</span>' : posChips(p.modules)) + '</div>' +
+          '<div class="pp-seen">' + p.people + ' ' + (p.people === 1 ? 'person' : 'people') + '</div><div class="pp-st"><span class="pill ' + (p.active ? 'rs' : 'done') + '">' + (p.active ? 'On' : 'Off') + '</span></div>' +
+          '<button type="button" class="btn sm" data-a="edit">' + IC('edit') + 'Edit</button></div>';
+      }).join('') + '</div>';
+    }).join('');
+    $('psBox').onclick = function (e) {
+      var b = e.target.closest('[data-a="edit"]'); if (!b) return;
+      positionPanel(d.positions.filter(function (p) { return p.posId === b.closest('.ps-row').dataset.p; })[0], load);
+    };
+  }
+  function load() {
+    var host = $('psBox'), done = secLoad(host, 'admin', 'Loading positions');
+    api('listUsers').then(function (r) { PP.data = r; if (document.contains(host)) draw(); })
+      .catch(function (e) { if (!e.handled && document.contains(host)) host.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+  }
+  load();
+};
+
+function positionPanel(p, after) {
+  var d = PP.data, isNew = !p, depts = [];
+  d.positions.forEach(function (x) { if (depts.indexOf(x.dept) < 0) depts.push(x.dept); });
+  var cur = p || { name: '', dept: '', role: 'STAFF', modules: [], note: '', active: true, sort: '', people: 0 };
+  var mods = cur.modules.slice(), role = cur.role;
+  var m = openModal('<h3>' + (isNew ? 'Add a position' : esc(cur.name)) + '</h3>' +
+    (cur.locked ? '<p class="sub">The Admin position always has everything. Only its note can change.</p>' : '<p class="sub">' + (cur.people ? cur.people + ' ' + (cur.people === 1 ? 'person has' : 'people have') + ' this position: a change applies to them at once.' : 'Nobody has this position yet.') + '</p>') +
+    '<label class="field"><span>Position</span><input class="input" id="psName" maxlength="40" value="' + esc(cur.name) + '" placeholder="e.g. Activities desk"' + (cur.locked ? ' disabled' : '') + '></label>' +
+    '<label class="field"><span>Department</span><input class="input" id="psDept" maxlength="30" value="' + esc(cur.dept) + '" placeholder="e.g. Front Office"' + (cur.locked ? ' disabled' : '') + '></label>' +
+    (cur.locked ? '' : '<div class="chips" id="psDepts">' + depts.map(function (x) { return '<button type="button" class="chip-btn" data-d="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+      '<div class="field"><span>Base role</span><div class="seg" id="psRole">' + ['VIEWER', 'STAFF', 'MANAGER'].map(function (r) { return '<button type="button" data-r="' + r + '">' + roleName(r) + '</button>'; }).join('') + '</div><small id="psRoleH"></small></div>' +
+      '<div class="field"><span>Comes with</span><div class="ac-list pick" id="psMods"></div><small>Tap to switch on or off. Hover a switch to see what it allows.</small></div>') +
+    '<label class="field"><span>Note</span><input class="input" id="psNote" maxlength="200" value="' + esc(cur.note || '') + '" placeholder="optional"></label>' +
+    (cur.locked ? '' : '<label class="field"><span>Order in the list</span><input class="input" id="psSort" inputmode="numeric" style="max-width:100px" value="' + esc(cur.sort) + '"></label>' +
+      '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="psOn"' + (cur.active ? ' checked' : '') + '><i></i></span>On (can be given to people)</label>') +
+    '<p class="err" id="psErr"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="psSave">' + (isNew ? 'Add position' : 'Save') + '</button></div>', { cls: 'side-panel' });
+  var q = function (s) { return m.box.querySelector(s); };
+  function drawRole() {
+    if (!q('#psRole')) return;
+    q('#psRole').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.r === role); });
+    q('#psRoleH').textContent = ROLE_HELP[role];
+    if (role !== 'MANAGER') mods = mods.filter(function (x) { return x !== 'PEOPLE'; });
+    q('#psMods').innerHTML = d.modules.map(function (x) {
+      var dis = x === 'PEOPLE' && role !== 'MANAGER';
+      return '<button type="button" class="ac' + (mods.indexOf(x) >= 0 ? ' on' : ' off') + '" data-x="' + x + '"' + (dis ? ' disabled' : '') + ' data-tip="' + esc((MODULE_HELP[x] || MODULE_LABEL[x]) + (dis ? ' (Manager positions only)' : '')) + '">' + esc(MODULE_LABEL[x] || x) + '</button>';
+    }).join('');
+  }
+  if (!cur.locked) {
+    q('#psRole').onclick = function (e) { var b = e.target.closest('button'); if (b) { role = b.dataset.r; drawRole(); } };
+    q('#psMods').onclick = function (e) { var b = e.target.closest('[data-x]'); if (!b || b.disabled) return; var x = b.dataset.x, i = mods.indexOf(x); if (i >= 0) mods.splice(i, 1); else mods.push(x); drawRole(); };
+    q('#psDepts').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) q('#psDept').value = b.dataset.d; };
+    drawRole();
+  }
+  q('#psSave').onclick = function () {
+    var body = cur.locked ? { posId: cur.posId, name: cur.name, dept: cur.dept, note: q('#psNote').value } :
+      { posId: p ? p.posId : '', name: q('#psName').value, dept: q('#psDept').value, role: role, modules: d.modules.filter(function (x) { return mods.indexOf(x) >= 0; }), note: q('#psNote').value, sort: q('#psSort').value, active: q('#psOn').checked };
+    act(function () { return api('savePosition', body); }, this, 'Saving...').then(function (np) {
+      m.close(); toast(np.name + ' saved' + (np.people ? ': ' + np.people + ' ' + (np.people === 1 ? 'person follows' : 'people follow') + ' it now.' : '.')); after();
+    }).catch(function (e) { q('#psErr').textContent = e.message; });
+  };
 }
 </script>
 
