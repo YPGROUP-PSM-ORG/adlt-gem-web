@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.11.0 · built 2026-12-11 04:16 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.12.0 · built 2026-12-12 08:32 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.11.0";
+  --styles-build:"2.12.0";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -484,11 +484,11 @@ html[data-dark="1"] .st-outline{background:transparent}
   .pday-title{display:flex;gap:8px;align-items:baseline;margin:10px 2px 8px;font-size:16px}
   .plabel{font-size:12px;font-weight:700;color:var(--muted);margin:10px 2px 6px;text-transform:none}
   .phours{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .ph{height:50px;border-radius:12px;border:1px solid var(--rs-line);background:var(--rs-bg);color:var(--rs);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.2}
-  .ph b{font-size:14px;font-variant-numeric:tabular-nums}.ph small{font-size:11px}
-  .ph.some{background:#FDF5D8;border-color:#E9CF7A;color:#8A6A10}
-  .ph.full{background:var(--surface-2);border-color:var(--line);color:var(--danger);opacity:.8}
-  .ph.past{background:transparent;border-color:var(--line);color:var(--faint);opacity:.6}
+  .phours .ph{height:50px;border-radius:12px;border:1px solid var(--rs-line);background:var(--rs-bg);color:var(--rs);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.2}
+  .phours .ph b{font-size:14px;font-variant-numeric:tabular-nums}.phours .ph small{font-size:11px}
+  .phours .ph.some{background:#FDF5D8;border-color:#E9CF7A;color:#8A6A10}
+  .phours .ph.full{background:var(--surface-2);border-color:var(--line);color:var(--danger);opacity:.8}
+  .phours .ph.past{background:transparent;border-color:var(--line);color:var(--faint);opacity:.6}
   .plist{display:flex;flex-direction:column;gap:8px}
   .pcard{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--rs-line);background:var(--rs-bg);text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;position:relative}
   .pcard .pt{display:flex;flex-direction:column;line-height:1.2;font-variant-numeric:tabular-nums}.pcard .pt b{font-size:17px}.pcard .pt small{color:var(--muted);font-size:12px}
@@ -1084,6 +1084,33 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
   .overlay:has(.side-panel){place-items:end stretch}
   .ppl-bar .btn.primary{margin-left:0}
 }
+
+/* ===== 2.12.0 Transport ===== */
+.tr-row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px}
+.tr-row:first-of-type{border-top:0}.tr-row:hover{background:var(--accent-soft)}.tr-row.off{opacity:.55}
+.tr-att .tr-row{border-top-color:rgba(180,95,6,.2)}
+.tr-time b{font-size:17px;font-variant-numeric:tabular-nums}.tr-time small{display:block;color:var(--muted);font-size:12px}
+.tr-what{display:flex;flex-direction:column;min-width:0}.tr-what b{display:flex;align-items:center;gap:7px;font-weight:600}.tr-what b svg{width:17px;height:17px;color:var(--muted);flex:none}
+.tr-what small{color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.tr-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill.tr-ok{background:#D7F0EA;color:#1F6B5E}
+.tr-h{font-size:18px;font-weight:600;margin:0 0 8px}
+.tr-day{font-size:14px;color:var(--muted);font-weight:600;margin:16px 0 4px}
+.tr-att{border:1px solid rgba(232,170,90,.55)}
+.tf-pax{display:flex;gap:10px;flex-wrap:wrap}.tf-step small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.tf-step .stepper .input{width:54px;text-align:center}
+.tf-hint{font-size:12.5px;color:#2E7D63;margin:-4px 0 8px;min-height:0}
+.tr-net{color:#5B3FA0;font-weight:600}
+.tr-fee{padding:12px 14px;border-radius:14px;background:var(--accent-soft);margin:0 0 12px}.tr-fee.due{background:#FDF1C7}.tr-fee b{display:block;font-size:17px}.tr-fee small{color:var(--muted)}
+.tr-mini{display:flex;gap:10px;align-items:flex-end;margin-top:10px}.tr-mini .field{flex:1;margin:0}
+.tr-tot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;margin-top:10px;font-size:14px;color:var(--muted)}.tr-tot b{color:var(--text);margin-left:6px;font-variant-numeric:tabular-nums}
+.data.tr-st td,.data.tr-pl td{font-size:14px}.data.tr-st td.n,.data.tr-pl td.n,.data.tr-pl th.n,.data.tr-st th.n{text-align:right}
+.linkish{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.tr-line{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.tr-line .field{flex:1 1 320px;margin:0}
+.tr-code{font-size:22px;letter-spacing:3px;padding:2px 10px;border-radius:8px;background:#FDF1C7;color:#6B520C}
+@media (max-width:719px){
+  .tr-row{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"t w" "t g"}.tr-row .tr-time{grid-area:t}.tr-row .tr-what{grid-area:w}.tr-row .tr-tags{grid-area:g;justify-content:flex-start}
+  .tf-pax{gap:6px}.tf-step .stepper .input{width:44px}
+}
 </style>
 
 </head>
@@ -1179,7 +1206,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.11.0';
+var UI_VER = '2.12.0';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1239,9 +1266,9 @@ function can(role) { var r = { VIEWER: 1, STAFF: 2, MANAGER: 3, ADMIN: 4 }; retu
 /** Module switched on for this person (Admin > People). Admins have every module. */
 function hasMod(m) { return !!(state.user && (state.user.role === 'ADMIN' || (state.user.modules || []).indexOf(m) >= 0)); }
 var MODULE_LABEL = { GALA: 'Gala dinners', SPA: 'Spa', SPASENIOR: 'Senior GSA powers', SCOOTER: 'Scooters', ACTIVITY: 'Activities', TRANSPORT: 'Transportation', COMMISSION: 'Accounting',
-  COMSET: 'Commission settings', BOOKINGS: 'Bookings list', CANCELS: 'Cancellations list', PEOPLE: 'Manage department people' };
+  COMSET: 'Commission settings', BOOKINGS: 'Bookings list', CANCELS: 'Cancellations list', PEOPLE: 'Manage department people', TRANSNET: 'See net prices (transport)' };
 var MODULE_HELP = { SPASENIOR: 'Correct bookings and voucher numbers, no-shows, approve scooter cancellations', COMSET: 'Change commission %, tax and promotion amounts (with a reason)',
-  BOOKINGS: 'Admin › Bookings: every booking of every service', CANCELS: 'Admin › Cancellations: who cancelled what, approvals, refunds', PEOPLE: 'Add, edit, new PIN, on / off for people of their own department below Manager' };
+  BOOKINGS: 'Admin › Bookings: every booking of every service', TRANSNET: 'Transport net prices, margins and the vendor statement', CANCELS: 'Admin › Cancellations: who cancelled what, approvals, refunds', PEOPLE: 'Add, edit, new PIN, on / off for people of their own department below Manager' };
 
 /* ================= State ================= */
 var state = { token: null, user: null, boot: null, floors: {}, view: 'home' };
@@ -1264,6 +1291,10 @@ var ERR = {
   E_POSITION: 'Choose a position.', E_POS_NAME: 'Type the position and its department.', E_POS_TAKEN: 'There is already a position with this name.',
   E_POS_USED: 'People still have this position. Give them another position first.', E_POS_PEOPLE: 'Only a Manager position can manage people.',
   E_REASON: 'Please write the reason for the change.', E_NO_CHANGE: 'Nothing was changed.',
+  E_TR_CLOSED: 'This trip is closed.', E_TR_KIND: 'Choose the kind of trip.', E_TR_DIR: 'Choose the direction.', E_TR_ROUTE: 'Choose the route.', E_TR_TIME: 'Type the pick-up time, e.g. 13:40.',
+  E_TR_FLIGHT: 'Type the flight number.', E_TR_FLIGHTTIME: 'Type the flight time, e.g. 13:10.', E_TR_PAX: 'At least 1 adult.', E_TR_PAXMAX: 'A van takes at most 7 guests (6 normally).', E_TR_PAY: 'Choose the payment.',
+  E_TR_PAST: 'That pick-up time has already passed.', E_TR_NOTYET: 'The trip has not started yet.', E_TR_REASON: 'Please give the reason.', E_TR_PRICE: 'Check the prices.', E_TR_SETTING: 'Check the numbers.',
+  E_LINE_TOKEN: 'That does not look like a LINE channel access token.', E_LINE: 'LINE did not accept the message.',
   E_FB_TEXT: 'Please write a few words.', E_FB_MANY: 'Too many messages today. Please try again tomorrow.', E_FB_NOTFOUND: 'This message is no longer there.', E_FB_STATUS: 'Choose New, Seen or Done.',
   E_APPROVER_ROLE: 'Only a Senior GSA, the Front Desk Manager or an Admin can approve.', E_SCO_REFUND: 'Tick that the money was refunded / the PMS charge was reversed.', E_SCO_TEST: 'Test ride: 0 to 60 minutes.', E_SPA_VOIDSAME: 'Check the void number.',
   E_SCO_NO: 'Choose a scooter.', E_SCO_PAY: 'Choose how the guest pays: Room or Cash.', E_SCO_AGREE: 'Tick "Rental agreement signed" once the guest has signed the paper form.',
@@ -1894,12 +1925,12 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 function savedView() { try { return JSON.parse(store.get('adlt_view') || 'null'); } catch (e) { return null; } }
 
 /* Top navigation pills (like the Meeting Room system) */
-var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['scooter', 'Scooters', 'VIEWER', 'SCOOTER'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION'], ['admin', 'Admin', 'VIEWER', '']];
+var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['scooter', 'Scooters', 'VIEWER', 'SCOOTER'], ['transport', 'Transport', 'VIEWER', 'TRANSPORT|TRANSNET'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION'], ['admin', 'Admin', 'VIEWER', '']];
 /* 2.11.0 Admin tabs follow the access switches, not only the role */
 function adminTabs() {
   if (!state.user) return [];
   return [['bookings', 'Bookings', hasMod('BOOKINGS')], ['galas', 'Galas', can('MANAGER') && hasMod('GALA')], ['spa', 'Spa settings', can('MANAGER') && hasMod('SPA')],
-    ['scooter', 'Scooter settings', can('MANAGER') && hasMod('SCOOTER')], ['cancels', 'Cancellations', hasMod('CANCELS')], ['people', 'People', can('ADMIN') || (can('MANAGER') && hasMod('PEOPLE'))],
+    ['scooter', 'Scooter settings', can('MANAGER') && hasMod('SCOOTER')], ['transport', 'Transport settings', can('MANAGER') && hasMod('TRANSPORT')], ['cancels', 'Cancellations', hasMod('CANCELS')], ['people', 'People', can('ADMIN') || (can('MANAGER') && hasMod('PEOPLE'))],
     ['positions', 'Positions', can('ADMIN')], ['feedback', 'Tell us', can('ADMIN')]].filter(function (t) { return t[2]; });
 }
 function drawNav() {
@@ -1994,9 +2025,11 @@ VIEWS.home = function (v) {
       return shortGala(g.name) + ' ' + g.booked + '/' + g.tables + ' tables'; }).join(' · ') : 'No gala scheduled', go: function () { go('gala'); } } : null,
     hasMod('SCOOTER') ? { key: 'scooter', icon: 'scooter', name: 'Scooter rental', th: 'เช่ารถจักรยานยนต์', sub: '15 scooters · 125 and 160 cc', go: function () { go('scooter'); },
       book: can('STAFF') ? { label: 'Rent scooter', run: function () { go('scooter'); var w = function () { if (SC && SC.board) scRentForm({}); else setTimeout(w, 150); }; w(); } } : null } : null,
+    hasMod('TRANSPORT') ? { key: 'transport', icon: 'car', name: 'Transport', th: 'รถรับส่ง', sub: (state.boot.transport ? state.boot.transport.today + ' trips today' + (state.boot.transport.attention ? ' · ' + state.boot.transport.attention + ' need attention' : '') : 'Airport, van and island taxi'), go: function () { go('transport'); },
+      book: can('STAFF') ? { label: 'Book transport', run: function () { go('transport'); var w = function () { if (TR.board) trNewMenu($('trNew') || document.body); else setTimeout(w, 150); }; setTimeout(w, 200); } } : null } : null,
     hasMod('COMMISSION') ? { key: 'acc', icon: 'coin', name: 'Accounting', th: 'บัญชี', sub: 'Spa commission every 15 days, later outsource payments', go: function () { go('accounting'); } } : null
   ].filter(Boolean);
-  var soon = [['Outsource activities', 'Phase 3'], ['Transportation', 'Phase 4']].concat(hasMod('SCOOTER') ? [] : [['Scooter rental', 'ask an admin']]);
+  var soon = [['Outsource activities', 'Phase 3']].concat(hasMod('SCOOTER') ? [] : [['Scooter rental', 'ask an admin']]);
   var qd = quoteOfDay();
   v.innerHTML = '<div class="page"><div class="hero">' +
     '<p class="greet"><b>' + greeting() + ', ' + esc(state.user.userName) + '</b><span class="dot-sep">·</span><span data-tip="' + esc(qd[1]) + '">' + esc(qd[0]) + '</span></p>' +
@@ -3082,13 +3115,13 @@ var HOME_AT = 0;
 /* Home "To do": Spa and Scooter lines together; nothing to do = "All done for now". */
 function homeTodo() {
   var box = $('homeTodo'); if (!box) return;
-  var spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function', mgrOn = hasMod('CANCELS');
-  if (!spaOn && !scoOn && !mgrOn) { box.hidden = true; return; }
+  var trOn = hasMod('TRANSPORT') && can('STAFF'), spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function', mgrOn = hasMod('CANCELS');
+  if (!spaOn && !scoOn && !mgrOn && !trOn) { box.hidden = true; return; }
   var T = state.boot.today;
   HOME_AT = Date.now();
-  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : [], typeof fbTodoRows === 'function' ? fbTodoRows() : []]).then(function (parts) {
+  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : [], typeof fbTodoRows === 'function' ? fbTodoRows() : [], typeof trTodoRows === 'function' ? trTodoRows() : []]).then(function (parts) {
     var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
-    var rows = parts[3].concat(parts[0], parts[1], parts[2]);
+    var rows = parts[3].concat(parts[4], parts[0], parts[1], parts[2]);
     drawNav();
     box2.classList.toggle('done', !rows.length);
     box2.innerHTML = rows.length ? rows.join('') : '<div class="todo-row"><span class="ti">' + IC('check') + '</span><span class="tx">All done for now</span></div>';
@@ -3099,6 +3132,7 @@ function homeTodo() {
       if (/^sco-/.test(d)) return scoTodoClick(d, b.dataset.id);
       if (d === 'mgr-cx') return go('admin', { tab: 'cancels' });
       if (d === 'fb') return go('admin', { tab: 'feedback' });
+      if (d === 'tr') return go('transport');
       go('spa', { date: T, mode: 'day' });
       if (d === 'fill') quickFill();
       else if (d === 'void') voidList();
@@ -5049,6 +5083,7 @@ var GUIDE_LIST = [
   { id: 'start', icon: 'home', show: function () { return true; } },
   { id: 'spa', icon: 'spa', show: function () { return hasMod('SPA'); } },
   { id: 'scooter', icon: 'scooter', show: function () { return hasMod('SCOOTER'); } },
+  { id: 'transport', icon: 'car', show: function () { return hasMod('TRANSPORT') || hasMod('TRANSNET'); } },
   { id: 'gala', icon: 'gala', show: function () { return hasMod('GALA'); } },
   { id: 'cancels', icon: 'x', show: function () { return hasMod('SPA') || hasMod('SCOOTER') || hasMod('CANCELS'); } },
   { id: 'accounting', icon: 'coin', show: function () { return hasMod('COMMISSION'); } },
@@ -5082,7 +5117,8 @@ var GUIDE_EN = {
         ['Senior GSA', 'Like GSA, and: correct bookings, approve scooter cancellations, POS void numbers, no-shows.'],
         ['Front Office Manager', 'Like Senior GSA, and: settings of their services, Bookings and Cancellations lists, Front Office people.'],
         ['Waiter / F&B Manager', 'Gala dinners: book and seat tables. The F&B Manager also creates galas and edits the floor plan.'],
-        ['Accountant / Accounting Manager', 'Accounting: commission, voucher history, PMS check. The Accounting Manager also changes the commission settings and sees the Bookings and Cancellations lists.'],
+        ['Reservations', 'Transport: book airport transfers, vans and taxis (selling prices only).'],
+        ['Accountant / Accounting Manager', 'Accounting: commission, voucher history, PMS check, the transport vendor statement. The Accounting Manager also changes the commission settings and sees the Bookings and Cancellations lists.'],
         ['Admin', 'Everything, also People, Positions and the Tell us messages.']] },
       'A page is missing? Ask an Admin.'] },
     { id: 'help', who: 'all', h: 'Help and Tell us', b: [
@@ -5183,6 +5219,55 @@ var GUIDE_EN = {
         'Every approval is listed in **Admin › Cancellations** with your name.'] }] },
     { id: 'settings', who: 'manager', h: 'Scooter settings (Managers)', b: [
       '**Admin › Scooter settings**: rates, best price on or off, reservation kept ({scoHold} min), test ride ({test} min), promotions by number of days, scooters and plate numbers.'] }
+  ] },
+
+  transport: { tab: 'Transport', title: 'Transport (van and island taxi)', intro: 'Airport transfers, vans to other places and island taxis with Lanta Jinda. No more handwritten vouchers.', s: [
+    { id: 'page', who: 'all', h: 'The Transport page', b: [
+      { ul: ['**Today / Tomorrow / Next 7 days**: every trip by pick-up time. **Print** gives the list on paper.',
+        '**Needs attention** (top, and in Home To do): the vendor has not answered, the vendor can\'t do it, or a finished trip still has no POS bill number.',
+        'Each trip has a GEM voucher: **V.** numbers for vans (they continue the paper series), **TX-** numbers for island taxis. It replaces the handwritten voucher.'] }] },
+    { id: 'book', who: 'gsa', h: 'Book a van (airport or other route)', b: [
+      { ol: ['**New trip** › **Airport transfer** or **Van · other route**.',
+        'Direction (arriving / departing), the airport or route, the date.',
+        'Airport: flight number, flight time and airline. Arrivals: the pick-up time is the landing time. Departures: GEM suggests the pick-up time before the flight (Krabi 4 h, Phuket 5.5 h): change it if needed.',
+        'Guests: adults, children 4-12, infants 0-3 = PAX. A van takes 6 PAX (7 only if the vendor agrees).',
+        'Children or infants: ask the guest about a **car seat** (forward-facing, rear-facing, booster).',
+        'Guest name (for the name sign), room, hotel, phone, bags and a note for the driver, as far as you know them.',
+        'Payment: **Room**, **Cash** or **Included**. **Save and send to vendor**.'] }] },
+    { id: 'vendor', who: 'gsa', h: 'The vendor\'s answer', b: [
+      { ul: ['The vendor gets a card in LINE with **✅ Confirm** and **❌ Can\'t do**. His answer shows in GEM at once.',
+        'Pick-up less than {urgentH} hours away = **URGENT** (red card).',
+        'No answer, or "can\'t do": the trip goes to **Needs attention**. Phone the vendor (087-286-8522), then open the trip › **Confirmed by phone** (driver name optional), or **Send again**.',
+        'The vendor can tap **Today**, **Tomorrow** or **7 days** in his LINE any time to see his list.'] }] },
+    { id: 'taxi', who: 'gsa', h: 'Island taxi', b: [
+      { ul: ['**Now**: phone the vendor first (he sends a driver in about 10 minutes), then **New trip** › **Island taxi now**: saved as confirmed, no LINE message.',
+        '**In advance**: **New trip** › **Island taxi in advance**: date, time, place, one way or round trip → LINE request with Confirm / Can\'t do.',
+        'Round trip = double the one-way price. Every taxi is in the vendor\'s Today list and in his nightly summary.'] }] },
+    { id: 'bill', who: 'gsa', h: 'POS bill', b: [
+      { ul: ['Post the bill from the POS as usual. For a guest who has not checked in yet, post it at check-in.',
+        'Open the trip › **Add POS bill** › type the 5 digits (FOROOM-… for Room, ABB-… for Cash).',
+        'A finished trip without a POS bill stays in **Needs attention** until the number is typed.'] }] },
+    { id: 'cancel', who: 'gsa', h: 'Changing and cancelling', b: [
+      { ul: ['**Change**: the vendor gets a CHANGED card and confirms again. Room, payment or POS bill only: no message.',
+        'The price is fixed when the trip is booked; it changes only if the route, direction or PAX change.'] },
+      { tb: [['Cancelling', 'Fee (guest / vendor)'],
+        ['Van, {freeH} h or more before pick-up (or not confirmed yet)', 'No charge'],
+        ['Van, {halfH}-{freeH} h before', '{halfPct}%'],
+        ['Van, less than {halfH} h before, or no-show', '100%'],
+        ['Island taxi, driver not sent yet', 'No charge'],
+        ['Island taxi, driver on the way', '{taxiFee} THB']] },
+      'A reason is required. A posted POS bill with no fee needs the POS void number. The vendor gets a CANCELLED message.'] },
+    { id: 'net', who: 'manager', h: 'Net prices and settings', b: [
+      { ul: ['People with **See net prices** (Front Desk Manager, Accounting) see the net price and the margin in the form.',
+        '**Admin › Transport settings**: urgent hours, cancellation rules, voucher numbers, price lists (a change needs a reason; booked trips keep their price) and LINE (Admin).',
+        'The vendor\'s nightly LINE summary runs by itself once it is switched on (SETUP.md, done once by the Admin).'] }] },
+    { id: 'statement', who: 'all', h: 'Vendor statement (See net prices)', b: [
+      { ol: ['**Transport › Vendor statement** › choose the month.',
+        'Lines in Lanta Jinda\'s layout: date, trip, PAX, room, amount, voucher / POS number.',
+        'Tick **On invoice** for each line on the vendor\'s PDF.',
+        'A different amount: tap the amount › type the invoice amount and the **reason** (kept in the history).',
+        'Totals with {trWht}% withholding tax and the resort margin; **Print / PDF** or **Excel**.'] },
+      'Island taxi: the vendor gets the price ÷ 1.07 − {share}% (resort share), as on his invoice.'] }
   ] },
 
   gala: { tab: 'Gala', title: 'Gala dinners', intro: 'Table bookings for the Christmas and New Year gala dinners.', s: [
@@ -5326,7 +5411,8 @@ var GUIDE_TH = {
         ['Senior GSA', 'เหมือน GSA และ: แก้ไขการจอง อนุมัติการยกเลิกรถ เลข Void ของ POS บันทึก No-show'],
         ['ผู้จัดการแผนกต้อนรับ', 'เหมือน Senior GSA และ: ตั้งค่าบริการของแผนก รายการจองและรายการยกเลิก จัดการพนักงานแผนกต้อนรับ'],
         ['พนักงานเสิร์ฟ / ผู้จัดการ F&B', 'กาลาดินเนอร์: จองโต๊ะและพาแขกเข้านั่ง ผู้จัดการ F&B สร้างงานและแก้ผังโต๊ะได้ด้วย'],
-        ['พนักงานบัญชี / ผู้จัดการบัญชี', 'บัญชี: ค่าคอมมิชชั่น ประวัติวอเชอร์ ตรวจกับ PMS ผู้จัดการบัญชีเปลี่ยนการตั้งค่าคอมมิชชั่น และดูรายการจองและรายการยกเลิกได้ด้วย'],
+        ['ฝ่ายสำรองห้องพัก (Reservations)', 'รถรับส่ง: จองรถสนามบิน รถตู้ และแท็กซี่ (เห็นเฉพาะราคาขาย)'],
+        ['พนักงานบัญชี / ผู้จัดการบัญชี', 'บัญชี: ค่าคอมมิชชั่น ประวัติวอเชอร์ ตรวจกับ PMS ใบสรุปผู้ให้บริการรถ ผู้จัดการบัญชีเปลี่ยนการตั้งค่าคอมมิชชั่น และดูรายการจองและรายการยกเลิกได้ด้วย'],
         ['Admin', 'ทำได้ทุกอย่าง รวมถึง People, Positions และข้อความ Tell us']] },
       'ถ้าหน้าไหนหายไป ให้ถาม Admin'] },
     { id: 'help', who: 'all', h: 'ความช่วยเหลือ และ Tell us', b: [
@@ -5427,6 +5513,55 @@ var GUIDE_TH = {
         'ทุกการอนุมัติจะแสดงใน **Admin › Cancellations** พร้อมชื่อของคุณ'] }] },
     { id: 'settings', who: 'manager', h: 'การตั้งค่ารถ (ผู้จัดการ)', b: [
       '**Admin › Scooter settings**: อัตราค่าเช่า เปิด/ปิดราคาดีที่สุด เวลาเก็บการจอง ({scoHold} นาที) เวลาทดลองขับ ({test} นาที) โปรโมชั่นตามจำนวนวัน รถและเลขทะเบียน'] }
+  ] },
+
+  transport: { tab: 'รถรับส่ง', title: 'รถรับส่ง (รถตู้และแท็กซี่บนเกาะ)', intro: 'รถรับส่งสนามบิน รถตู้ไปที่อื่น และแท็กซี่บนเกาะกับลันตาจินดา ไม่ต้องเขียนวอเชอร์ด้วยมืออีกต่อไป', s: [
+    { id: 'page', who: 'all', h: 'หน้ารถรับส่ง', b: [
+      { ul: ['**Today / Tomorrow / Next 7 days**: ทุกทริปเรียงตามเวลารับ ปุ่ม **Print** พิมพ์รายการ',
+        '**Needs attention** (ด้านบน และใน To do หน้าแรก): ผู้ให้บริการยังไม่ตอบ ผู้ให้บริการรับไม่ได้ หรือทริปที่จบแล้วแต่ยังไม่มีเลขบิล POS',
+        'ทุกทริปมีวอเชอร์ของ GEM: เลข **V.** สำหรับรถตู้ (ต่อจากเลขวอเชอร์กระดาษ) และเลข **TX-** สำหรับแท็กซี่ ใช้แทนวอเชอร์เขียนมือ'] }] },
+    { id: 'book', who: 'gsa', h: 'จองรถตู้ (สนามบินหรือเส้นทางอื่น)', b: [
+      { ol: ['**New trip** › **Airport transfer** หรือ **Van · other route**',
+        'ทิศทาง (มาถึง / ออกเดินทาง) สนามบินหรือเส้นทาง และวันที่',
+        'สนามบิน: เลขเที่ยวบิน เวลาเที่ยวบิน และสายการบิน ขามา: เวลารับ = เวลาเครื่องลง ขาไป: GEM แนะนำเวลารับก่อนเที่ยวบิน (กระบี่ 4 ชม. ภูเก็ต 5.5 ชม.) แก้ได้ถ้าจำเป็น',
+        'แขก: ผู้ใหญ่ เด็ก 4-12 ปี ทารก 0-3 ปี = PAX รถตู้หนึ่งคันรับได้ 6 PAX (7 เฉพาะเมื่อผู้ให้บริการตกลง)',
+        'มีเด็กหรือทารก: ถามแขกเรื่อง **คาร์ซีท** (หันหน้า หันหลัง บูสเตอร์)',
+        'ชื่อแขก (สำหรับป้ายชื่อ) ห้อง โรงแรม เบอร์โทร กระเป๋า และหมายเหตุถึงคนขับ เท่าที่ทราบ',
+        'การชำระ: **Room** **Cash** หรือ **Included** แล้วกด **Save and send to vendor**'] }] },
+    { id: 'vendor', who: 'gsa', h: 'คำตอบจากผู้ให้บริการ', b: [
+      { ul: ['ผู้ให้บริการได้รับการ์ดใน LINE พร้อมปุ่ม **✅ Confirm** และ **❌ Can\'t do** คำตอบจะแสดงใน GEM ทันที',
+        'เวลารับน้อยกว่า {urgentH} ชั่วโมง = **URGENT** (การ์ดสีแดง)',
+        'ไม่ตอบ หรือรับไม่ได้: ทริปจะอยู่ใน **Needs attention** ให้โทรหาผู้ให้บริการ (087-286-8522) แล้วเปิดทริป › **Confirmed by phone** (ใส่ชื่อคนขับได้) หรือ **Send again**',
+        'ผู้ให้บริการกด **Today** **Tomorrow** หรือ **7 days** ใน LINE เพื่อดูรายการได้ตลอดเวลา'] }] },
+    { id: 'taxi', who: 'gsa', h: 'แท็กซี่บนเกาะ', b: [
+      { ul: ['**ตอนนี้**: โทรหาผู้ให้บริการก่อน (ส่งคนขับมาในประมาณ 10 นาที) แล้วกด **New trip** › **Island taxi now** บันทึกเป็นยืนยันแล้ว ไม่ส่ง LINE',
+        '**ล่วงหน้า**: **New trip** › **Island taxi in advance**: วันที่ เวลา สถานที่ เที่ยวเดียวหรือไป-กลับ → ส่งคำขอทาง LINE พร้อมปุ่มยืนยัน',
+        'ไป-กลับ = สองเท่าของราคาเที่ยวเดียว ทุกแท็กซี่อยู่ในรายการ Today และสรุปตอนกลางคืนของผู้ให้บริการ'] }] },
+    { id: 'bill', who: 'gsa', h: 'บิล POS', b: [
+      { ul: ['ลงบิลจาก POS ตามปกติ แขกที่ยังไม่เช็คอิน ให้ลงบิลตอนเช็คอิน',
+        'เปิดทริป › **Add POS bill** › พิมพ์ตัวเลข 5 หลัก (FOROOM-… สำหรับลงห้อง ABB-… สำหรับเงินสด)',
+        'ทริปที่จบแล้วแต่ไม่มีบิล POS จะอยู่ใน **Needs attention** จนกว่าจะใส่เลข'] }] },
+    { id: 'cancel', who: 'gsa', h: 'การแก้ไขและการยกเลิก', b: [
+      { ul: ['**Change**: ผู้ให้บริการได้การ์ด CHANGED และต้องยืนยันใหม่ เปลี่ยนแค่ห้อง การชำระ หรือบิล POS: ไม่ส่งข้อความ',
+        'ราคาถูกล็อกตอนจอง เปลี่ยนเฉพาะเมื่อเปลี่ยนเส้นทาง ทิศทาง หรือจำนวน PAX'] },
+      { tb: [['การยกเลิก', 'ค่าธรรมเนียม (แขก / ผู้ให้บริการ)'],
+        ['รถตู้ ก่อนรับ {freeH} ชม. ขึ้นไป (หรือยังไม่ยืนยัน)', 'ไม่คิดเงิน'],
+        ['รถตู้ ก่อนรับ {halfH}-{freeH} ชม.', '{halfPct}%'],
+        ['รถตู้ น้อยกว่า {halfH} ชม. หรือไม่มา', '100%'],
+        ['แท็กซี่ ยังไม่ส่งคนขับ', 'ไม่คิดเงิน'],
+        ['แท็กซี่ คนขับออกมาแล้ว', '{taxiFee} บาท']] },
+      'ต้องใส่เหตุผล ถ้าลงบิล POS แล้วและไม่มีค่าธรรมเนียม ต้องใส่เลข Void ของ POS ผู้ให้บริการได้ข้อความ CANCELLED'] },
+    { id: 'net', who: 'manager', h: 'ราคาทุนและการตั้งค่า', b: [
+      { ul: ['ผู้ที่มีสิทธิ์ **See net prices** (ผู้จัดการแผนกต้อนรับ ฝ่ายบัญชี) เห็นราคาทุนและกำไรในฟอร์ม',
+        '**Admin › Transport settings**: ชั่วโมงด่วน กฎการยกเลิก เลขวอเชอร์ ราคา (เปลี่ยนต้องมีเหตุผล ทริปที่จองแล้วใช้ราคาเดิม) และ LINE (Admin)',
+        'สรุป LINE ตอนกลางคืนของผู้ให้บริการทำงานเองเมื่อ Admin เปิดไว้แล้ว (ครั้งเดียว ตาม SETUP.md)'] }] },
+    { id: 'statement', who: 'all', h: 'ใบสรุปผู้ให้บริการ (See net prices)', b: [
+      { ol: ['**Transport › Vendor statement** › เลือกเดือน',
+        'รายการตามรูปแบบใบแจ้งหนี้ของลันตาจินดา: วันที่ ทริป PAX ห้อง ยอดเงิน เลขวอเชอร์ / POS',
+        'ติ๊ก **On invoice** ทีละบรรทัดเทียบกับ PDF ของผู้ให้บริการ',
+        'ยอดไม่ตรง: แตะยอดเงิน › ใส่ยอดในใบแจ้งหนี้และ **เหตุผล** (เก็บไว้ในประวัติ)',
+        'ยอดรวม ภาษีหัก ณ ที่จ่าย {trWht}% และกำไรของรีสอร์ท; **Print / PDF** หรือ **Excel**'] },
+      'แท็กซี่: ผู้ให้บริการได้ราคา ÷ 1.07 − {share}% (ส่วนแบ่งรีสอร์ท) ตามใบแจ้งหนี้'] }
   ] },
 
   gala: { tab: 'กาลาดินเนอร์', title: 'กาลาดินเนอร์', intro: 'การจองโต๊ะงานกาลาดินเนอร์คริสต์มาสและปีใหม่', s: [
@@ -5545,6 +5680,7 @@ var GUIDE_TH = {
 
 /* What's new (newest first). g = the guides it belongs to. */
 var GUIDE_NEWS = [
+  { ver: '2.12.0', g: ['transport', 'start', 'accounting'], en: 'New: Transport with Lanta Jinda: airport and van trips with a LINE confirm, island taxis, POS bills, cancellation fees, the vendor statement; Reservations position.', th: 'ใหม่: รถรับส่งกับลันตาจินดา: รถสนามบินและรถตู้ยืนยันทาง LINE แท็กซี่บนเกาะ บิล POS ค่ายกเลิก ใบสรุปผู้ให้บริการ และตำแหน่ง Reservations' },
   { ver: '2.11.0', g: ['start', 'admin', 'accounting', 'cancels', 'scooter'], en: 'Positions by department (People and Positions). Commission settings moved to Accounting, every change with a reason. Lists and approvals follow the position.', th: 'ตำแหน่งตามแผนก (People และ Positions) การตั้งค่าคอมมิชชั่นย้ายไปที่บัญชี ทุกการเปลี่ยนต้องมีเหตุผล รายการและการอนุมัติเป็นไปตามตำแหน่ง' },
   { ver: '2.10.3', g: ['start', 'admin'], en: 'New: the ? button with these guides (English and Thai, Print / PDF) and Tell us.', th: 'ใหม่: ปุ่ม ? พร้อมคู่มือนี้ (อังกฤษและไทย พิมพ์ / PDF) และ Tell us' },
   { ver: '2.10.2', g: ['scooter', 'cancels', 'admin'], en: 'Scooter cancelling: test ride {test} min; later or paid needs a Senior GSA / Front Desk Manager approval and the refund tick. Cancellations list for Managers.', th: 'การยกเลิกรถ: ทดลองขับ {test} นาที; หลังจากนั้นหรือจ่ายแล้ว ต้องให้ Senior GSA / ผู้จัดการแผนกต้อนรับ อนุมัติและติ๊กคืนเงิน รายการยกเลิกสำหรับผู้จัดการ' },
@@ -5571,17 +5707,19 @@ function setGuideLang(l) { try { localStorage.setItem('adlt_glang', l); } catch 
 function guidesForMe() { return GUIDE_LIST.filter(function (x) { return x.show(); }); }
 /** The guide that belongs to the page the person is on. */
 function guideForView() {
-  var m = { home: 'start', spa: 'spa', scooter: 'scooter', gala: 'gala', accounting: 'accounting', admin: state.adminTab === 'cancels' ? 'cancels' : 'admin' };   // 2.11.0: People / Positions are in the Admin guide
+  var m = { home: 'start', spa: 'spa', scooter: 'scooter', transport: 'transport', gala: 'gala', accounting: 'accounting', admin: state.adminTab === 'cancels' ? 'cancels' : 'admin' };   // 2.11.0: People / Positions are in the Admin guide
   var id = state.view === 'guide' ? HG.g : m[state.view];
   return guidesForMe().some(function (x) { return x.id === id; }) ? id : 'start';
 }
 
 /* Live numbers, with the defaults until the server answers */
 function guideFacts() {
-  var f = HG.facts || {}, s = f.spa || (state.boot && state.boot.spa && state.boot.spa.settings) || {}, c = f.sco || {}, th = guideLang() === 'th';
+  var f = HG.facts || {}, s = f.spa || (state.boot && state.boot.spa && state.boot.spa.settings) || {}, c = f.sco || {}, tr = f.tr || {}, th = guideLang() === 'th';
   return { ver: UI_VER, open: s.open || '07:00', close: s.close || '22:00', cap: s.cap || 3, hold: s.hold === undefined ? 10 : s.hold,
     rate: s.rate === undefined ? 30 : s.rate, wht: s.wht === undefined ? 3 : s.wht, lengths: (s.lengths || [30, 60, 90, 120]).join(' / '),
     scoHold: c.hold === undefined ? 30 : c.hold, test: c.test === undefined ? 10 : c.test,
+    urgentH: tr.urgent === undefined ? 4 : tr.urgent, freeH: tr.freeH === undefined ? 24 : tr.freeH, halfH: tr.halfH === undefined ? 12 : tr.halfH, halfPct: tr.halfPct === undefined ? 50 : tr.halfPct,
+    taxiFee: tr.taxiFee === undefined ? 100 : tr.taxiFee, share: tr.share === undefined ? 15 : tr.share, trWht: tr.wht === undefined ? 3 : tr.wht,
     best: c.best === false ? (th ? 'ปิดอยู่' : 'off') : (th ? 'เปิดอยู่' : 'on'), rates: c.rates || { '125': { hour: 50, half: 25, h12: 250, h24: 400, late: 50 }, '160': { hour: 80, half: 40, h12: 450, h24: 600, late: 80 } } };
 }
 function gText(t, F) {
@@ -5951,6 +6089,419 @@ function positionPanel(p, after) {
       m.close(); toast(np.name + ' saved' + (np.people ? ': ' + np.people + ' ' + (np.people === 1 ? 'person follows' : 'people follow') + ' it now.' : '.')); after();
     }).catch(function (e) { q('#psErr').textContent = e.message; });
   };
+}
+</script>
+
+<!-- TransportPage.html -->
+<script>
+/* =====================================================================
+   2.12.0 Transport: Today / Tomorrow / Next 7 days board, "Needs attention",
+   the trip form (Airport · Van other route · Island taxi), trip details
+   (confirm by phone, done, no-show, POS bill, cancel with the policy fee),
+   the vendor statement (See net prices) and Admin › Transport settings
+   (prices, policy, voucher numbers, LINE).
+   ===================================================================== */
+var TR = { mode: 'today', board: null, month: null };
+var TR_KIND = { AIRPORT: 'Airport transfer', VAN: 'Van · other route', TAXI: 'Island taxi' };
+var TR_STATUS = { REQUESTED: ['rs', 'Sent · waiting'], CONFIRMED: ['ok', 'Confirmed'], CANTDO: ['ns', 'Vendor can\'t'], DONE: ['done', 'Done'], NOSHOW: ['ns', 'No-show'], CANCELLED: ['done', 'Cancelled'] };
+var TR_PAYS = [['CTR', 'Room', 'door', 'Charge to the room (post the bill from the POS)'], ['CAS', 'Cash', 'coin', 'Cash paid at the desk'], ['FOC', 'Included', 'gift', 'Included in the package / free for the guest']];
+var TR_SEATS = [['NONE', 'No car seat'], ['FWD', 'Forward-facing'], ['REAR', 'Rear-facing'], ['BOOSTER', 'Booster']];
+var TR_WHY = ['Guest changed plans', 'Flight changed / cancelled', 'Booked by mistake', 'Vendor cannot do it'];
+
+function trCanBook() { return hasMod('TRANSPORT') && can('STAFF'); }
+function trPill(t) { var s = TR_STATUS[t.status] || ['done', t.status]; return '<span class="pill ' + (s[0] === 'ok' ? 'rs tr-ok' : s[0]) + '">' + s[1] + '</span>'; }
+function trDay(iso) { var d = parseD(iso); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+function trMoney(n) { return n === undefined || n === null || n === '' ? '' : money(n); }
+function trRange() {
+  var T = state.boot.today;
+  return TR.mode === 'tomorrow' ? [addDays(T, 1), addDays(T, 1)] : TR.mode === 'week' ? [T, addDays(T, 7)] : [T, T];
+}
+function trLoad(quiet) {
+  var r = trRange();
+  return (quiet ? apiQuiet : api)('getTransportBoard', r[0], r[1]).then(function (b) { TR.board = b; return b; });
+}
+
+VIEWS.transport = function (v, opts) {
+  var board = hasMod('TRANSPORT'), stmt = hasMod('TRANSNET');
+  if (!board && !stmt) return go('home');
+  if (opts.mode) TR.mode = opts.mode;
+  if (!board) TR.mode = 'stmt';
+  if (TR.mode === 'stmt' && !stmt) TR.mode = 'today';
+  v.innerHTML = '<div class="page tr-page"><div class="g-head"><div class="spa-title"><h1>Transport <span class="th">รถรับส่ง</span></h1><p>Private van and island taxi with Lanta Jinda.</p></div>' +
+    '<div class="g-tools" id="trTools"></div></div>' +
+    '<div class="tabs" role="tablist" id="trTabs">' + (board ? [['today', 'Today'], ['tomorrow', 'Tomorrow'], ['week', 'Next 7 days']].map(function (x) {
+      return '<button type="button" role="tab" data-m="' + x[0] + '" class="' + (TR.mode === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') : '') +
+    (stmt ? '<button type="button" role="tab" data-m="stmt" class="' + (TR.mode === 'stmt' ? 'on' : '') + '">Vendor statement</button>' : '') + '</div>' +
+    '<div id="trBody" style="min-height:220px;position:relative;margin-top:14px"></div></div>';
+  $('trTabs').onclick = function (e) { var b = e.target.closest('[data-m]'); if (b) go('transport', { mode: b.dataset.m }); };
+  if (TR.mode === 'stmt') return trStatement();
+  $('trTools').innerHTML = (trCanBook() ? '<button class="btn primary" id="trNew">' + IC('plus') + 'New trip</button>' : '') +
+    '<button class="icon-btn" id="trReload" data-tip="Refresh" aria-label="Refresh">' + IC('refresh') + '</button><button class="btn sm" id="trPrint">' + IC('list') + 'Print</button>';
+  if ($('trNew')) $('trNew').onclick = function () { trNewMenu(this); };
+  $('trReload').onclick = function () { trDraw(false); };
+  $('trPrint').onclick = trPrint;
+  trDraw(false);
+};
+function trNewMenu(anchor) {
+  menu(anchor, [{ group: 'New trip' }, { icon: 'car', label: 'Airport transfer', run: function () { trForm({ kind: 'AIRPORT' }); } },
+    { icon: 'car', label: 'Van · other route', run: function () { trForm({ kind: 'VAN' }); } },
+    { icon: 'car', label: 'Island taxi now (phoned the vendor)', run: function () { trForm({ kind: 'TAXI', now: true }); } },
+    { icon: 'cal', label: 'Island taxi in advance', run: function () { trForm({ kind: 'TAXI' }); } }]);
+}
+function trDraw(quiet) {
+  var box = $('trBody'); if (!box) return;
+  var done = quiet ? function () {} : secLoad(box, 'load', 'Loading trips');
+  return trLoad(quiet).then(function (b) {
+    if (state.view !== 'transport' || !$('trBody')) return;
+    var line = b.line, warn = !line.token || !line.vendor;
+    var att = b.attention.slice().sort(function (x, y) { return (x.date + x.pickup).localeCompare(y.date + y.pickup); });
+    var list = b.trips.slice().sort(function (x, y) { return (x.date + x.pickup).localeCompare(y.date + y.pickup); });
+    var html = (warn ? '<div class="alert warn">' + IC('bell') + '<span>Messages to the vendor are not on yet: ' + (!line.token ? 'the LINE account is not set up' : 'the vendor\'s LINE is not linked') +
+      '. Trips are saved; call the vendor. ' + (can('ADMIN') ? '<a href="#" id="trSet">Admin › Transport settings</a>' : 'Ask an Admin.') + '</span></div>' : '') +
+      (att.length ? '<section class="glass panel tr-att"><h2 class="tr-h">Needs attention <span class="th">' + att.length + '</span></h2>' + att.map(trRow).join('') + '</section>' : '') +
+      '<section class="glass panel" style="margin-top:14px">' + (list.length ? trGroups(list) : '<div class="empty">No trips ' + (TR.mode === 'today' ? 'today' : TR.mode === 'tomorrow' ? 'tomorrow' : 'in the next 7 days') + '.</div>') + '</section>';
+    $('trBody').innerHTML = html;
+    $('trBody').onclick = function (e) {
+      if (e.target.id === 'trSet') { e.preventDefault(); return go('admin', { tab: 'transport' }); }
+      var r = e.target.closest('[data-trip]'); if (!r) return;
+      var t = b.trips.concat(b.attention).filter(function (x) { return x.tripId === r.dataset.trip; })[0];
+      if (t) trDetails(t);
+    };
+  }).catch(function (e) { if (!e.handled && $('trBody')) $('trBody').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+}
+function trGroups(list) {
+  var day = '', h = '';
+  list.forEach(function (t) {
+    if (TR.mode === 'week' && t.date !== day) { day = t.date; h += '<h3 class="tr-day">' + esc(trDay(day)) + '</h3>'; }
+    h += trRow(t);
+  });
+  return h;
+}
+function trRow(t) {
+  var sub = [t.vcNo, t.paxTxt, t.roomNo ? 'Rm ' + t.roomNo : '', t.guestName, t.flightNo ? t.flightNo + ' ' + (t.dir === 'IN' ? 'lands ' : 'departs ') + t.flightTime : '', t.carSeat && t.carSeat !== 'NONE' ? 'car seat' : '', t.driver ? 'driver ' + t.driver : ''].filter(Boolean).join(' · ');
+  return '<div class="tr-row' + (t.status === 'CANCELLED' ? ' off' : '') + '" data-trip="' + esc(t.tripId) + '" role="button" tabindex="0"><span class="tr-time"><b>' + esc(t.pickup) + '</b>' +
+    (TR.mode !== 'week' || t.attention ? '<small>' + esc(t.date === state.boot.today ? 'today' : trDay(t.date)) + '</small>' : '') + '</span>' +
+    '<span class="tr-what"><b>' + IC('car') + esc(t.where) + '</b><small>' + esc(sub) + '</small></span><span class="tr-tags">' +
+    (t.urgent && t.status === 'REQUESTED' ? '<span class="pill ns">URGENT</span>' : '') + (t.attention ? '<span class="pill hold">' + esc(t.attention) + '</span>' : trPill(t)) + '</span></div>';
+}
+function trPrint() {
+  var b = TR.board; if (!b) return;
+  var list = b.trips.filter(function (t) { return t.status !== 'CANCELLED'; }).sort(function (x, y) { return (x.date + x.pickup).localeCompare(y.date + y.pickup); });
+  var r = trRange();
+  printHtml('<div class="sheet"><h2>Transport · ' + esc(trDay(r[0])) + (r[1] !== r[0] ? ' – ' + esc(trDay(r[1])) : '') + '</h2><p>Printed ' + esc(new Date().toLocaleString('en-GB')) + ' · ' + list.length + ' trips</p>' +
+    '<table><thead><tr><th>Date</th><th>Pick-up</th><th>Voucher</th><th>Trip</th><th>PAX</th><th>Flight</th><th>Guest / room</th><th>Note</th><th>Status</th></tr></thead><tbody>' +
+    list.map(function (t) {
+      return '<tr><td>' + esc(trDay(t.date)) + '</td><td>' + esc(t.pickup) + '</td><td>' + esc(t.vcNo) + '</td><td>' + esc(t.where) + '</td><td>' + t.pax + '</td><td>' + esc(t.flightNo ? t.flightNo + ' ' + t.flightTime : '') +
+        '</td><td>' + esc([t.guestName, t.roomNo ? 'Rm ' + t.roomNo : '', t.hotel].filter(Boolean).join(' · ')) + '</td><td>' + esc([t.carSeat !== 'NONE' ? 'car seat' : '', t.request].filter(Boolean).join(' · ')) + '</td><td>' + esc((TR_STATUS[t.status] || [0, t.status])[1]) + '</td></tr>';
+    }).join('') + '</tbody></table></div>', 'landscape');
+}
+
+/* ---------------- the trip form ---------------- */
+function trForm(o) {
+  var b = TR.board || { routes: [], canNet: false, settings: { maxPax: 7 } }, cur = o.trip || null, kind = cur ? cur.kind : o.kind, taxiNow = !cur && kind === 'TAXI' && !!o.now;
+  if (!TR.board) return trLoad(true).then(function () { trForm(o); });
+  var f = cur ? Object.assign({}, cur) : { dir: kind === 'TAXI' ? 'ONE' : kind === 'AIRPORT' ? 'IN' : 'OUT', routeId: '', date: state.boot.today, pickup: '', flightNo: '', airline: '', flightTime: '',
+    guestName: '', roomNo: '', hotel: '', phone: '', adults: 2, children: 0, infants: 0, carSeat: 'NONE', luggage: '', request: '', payment: 'CTR', posBill: '' };
+  if (!cur && kind !== 'TAXI') f.date = addDays(state.boot.today, 1);
+  var routes = b.routes.filter(function (r) { return r.kind === kind && (r.active || (cur && cur.routeId === r.routeId)); });
+  var dirs = kind === 'TAXI' ? [['ONE', 'One way'], ['RETURN', 'Round trip']] : kind === 'AIRPORT' ? [['IN', 'Arriving → resort'], ['OUT', 'Resort → airport (departing)']] : [['OUT', 'Resort → place'], ['IN', 'Place → resort']];
+  var title = cur ? 'Change ' + cur.vcNo : taxiNow ? 'Island taxi now' : 'New ' + TR_KIND[kind].toLowerCase();
+  var m = openModal('<div class="sf-head"><h3>' + esc(title) + ' <span class="th">' + (kind === 'TAXI' ? 'แท็กซี่' : 'รถตู้') + '</span></h3><p class="sub">' +
+      (taxiNow ? 'You phoned the vendor and he is sending a driver: this is saved as confirmed (no LINE message).' : cur ? 'Changes to the trip are sent to the vendor to confirm again.' : 'Saved = sent to the vendor\'s LINE with Confirm / Can\'t do buttons.') + '</p></div>' +
+    '<div class="sf-cols"><div class="sf-left">' +
+      '<div class="field"><span>' + (kind === 'TAXI' ? 'Trip' : 'Direction') + '</span><div class="seg" id="tfDir">' + dirs.map(function (d) { return '<button type="button" data-d="' + d[0] + '">' + d[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="field"><span>' + (kind === 'AIRPORT' ? 'Airport' : kind === 'TAXI' ? 'Place' : 'Route') + '</span><div id="tfRoute"></div></div>' +
+      (taxiNow ? '' : '<div class="sf-pair"><div class="field"><span>' + (kind === 'AIRPORT' ? (f.dir === 'IN' ? 'Arrival date' : 'Departure date') : 'Date') + '</span><button type="button" class="dd-btn" id="tfDate"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+        '<label class="field"><span>Pick-up time</span><input class="input" id="tfPick" maxlength="5" inputmode="decimal" placeholder="13:40" value="' + esc(f.pickup) + '"></label></div>') +
+      (kind === 'AIRPORT' ? '<div class="sf-pair"><label class="field"><span>Flight number</span><input class="input" id="tfFlight" maxlength="20" placeholder="FD 3215" value="' + esc(f.flightNo) + '"></label>' +
+        '<label class="field"><span id="tfFtL">Flight time</span><input class="input" id="tfFt" maxlength="5" inputmode="decimal" placeholder="13:10" value="' + esc(f.flightTime) + '"></label></div>' +
+        '<label class="field"><span>Airline</span><input class="input" id="tfAir" maxlength="40" placeholder="e.g. Thai AirAsia" value="' + esc(f.airline) + '"></label><p class="tf-hint" id="tfHint"></p>' : '') +
+      '<div class="field"><span>Payment</span><div class="paysel" id="tfPay">' + TR_PAYS.map(function (p) { return '<button type="button" data-p="' + p[0] + '" data-tip="' + p[3] + '">' + IC(p[2]) + '<span>' + p[1] + '</span></button>'; }).join('') + '</div></div>' +
+      '<div class="field"><span>POS bill no. <small class="th">now, or at check-in</small></span><div id="tfBill"></div></div>' +
+    '</div><div class="sf-right">' +
+      '<div class="sf-pair"><label class="field"><span>Guest’s name' + (kind === 'AIRPORT' && f.dir === 'IN' ? ' (name sign)' : '') + '</span><input class="input" id="tfName" maxlength="80" placeholder="Mr Smith" value="' + esc(f.guestName) + '"></label>' +
+        '<label class="field"><span>Room <small class="th">optional</small></span><input class="input" id="tfRoom" maxlength="20" inputmode="numeric" placeholder="412" value="' + esc(f.roomNo) + '"></label></div>' +
+      (kind !== 'TAXI' ? '<div class="sf-pair"><label class="field"><span>Hotel <small class="th">optional</small></span><input class="input" id="tfHotel" maxlength="80" placeholder="e.g. Palmari (near Krabi Airport)" value="' + esc(f.hotel) + '"></label>' +
+        '<label class="field"><span>Guest phone / WhatsApp</span><input class="input" id="tfPhone" maxlength="30" inputmode="tel" placeholder="optional" value="' + esc(f.phone) + '"></label></div>' : '') +
+      '<div class="field"><span>Guests (PAX) <small class="th" id="tfPax"></small></span><div class="tf-pax">' + [['adults', 'Adults'], ['children', 'Children 4-12'], ['infants', 'Infants 0-3']].map(function (x) {
+        return '<div class="tf-step"><small>' + x[1] + '</small><div class="stepper"><button type="button" class="icon-btn" data-s="' + x[0] + ':-1" aria-label="Fewer ' + x[1] + '">−</button><input class="input" data-k="' + x[0] + '" inputmode="numeric" value="' + f[x[0]] + '" aria-label="' + x[1] + '"><button type="button" class="icon-btn" data-s="' + x[0] + ':1" aria-label="More ' + x[1] + '">' + IC('plus') + '</button></div></div>';
+      }).join('') + '</div></div>' +
+      '<div class="field" id="tfSeatF"><span>Car seat <small class="th">ask the guest</small></span><div class="chips" id="tfSeat">' + TR_SEATS.map(function (s) { return '<button type="button" class="chip-btn" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="sf-pair">' + (kind !== 'TAXI' ? '<label class="field"><span>Bags</span><input class="input" id="tfBags" inputmode="numeric" maxlength="2" placeholder="optional" value="' + esc(f.luggage || '') + '"></label>' : '') +
+        '<label class="field' + (kind === 'TAXI' ? ' full' : '') + '"><span>Request / note for the driver</span><input class="input" id="tfReq" maxlength="400" placeholder="e.g. stroller, pick up at Palmari" value="' + esc(f.request) + '"></label></div>' +
+    '</div></div><p class="sc-price" id="tfPrice"></p><p class="err" id="tfErr" role="alert"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="tfSave">' + IC('check') + (cur ? 'Save changes' : taxiNow ? 'Save taxi' : 'Save and send to vendor') + '</button></div>', { wide: true, cls: 'sf' });
+  var q = function (s) { return m.box.querySelector(s); };
+  var rt = dd(q('#tfRoute'), { value: f.routeId, placeholder: 'Choose', options: routes.map(function (r) { return { value: r.routeId, label: r.name, sub: (r.hours ? r.hours + ' · ' : '') + money(r.sell) + ' THB' + (kind === 'TAXI' ? ' one way' : ' per van') }; }),
+    onChange: function (v) { f.routeId = v; suggest(); draw(); } });
+  var bill = q('#tfBill'); bill.innerHTML = vbox('id="tfBillIn"', f.posBill, f.payment);
+  function seg(id, key) { q(id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset[key === 'dir' ? 'd' : 'p'] === f[key]); }); }
+  q('#tfDir').onclick = function (e) { var x = e.target.closest('[data-d]'); if (!x) return; f.dir = x.dataset.d; if (q('#tfFtL')) q('#tfFtL').textContent = f.dir === 'IN' ? 'Arrival time' : 'Departure time'; suggest(); draw(); };
+  q('#tfPay').onclick = function (e) { var x = e.target.closest('[data-p]'); if (!x) return; f.payment = x.dataset.p; var keep = q('#tfBillIn').value; bill.innerHTML = vbox('id="tfBillIn"', keep, f.payment); draw(); };
+  if (q('#tfDate')) q('#tfDate').onclick = function () { datePicker(this, f.date, function (d) { f.date = d; draw(); }); };
+  function minus(t, h) { var p = String(t).split(':'), mm = (+p[0]) * 60 + (+p[1]) - Math.round(h * 60); var day = 0; while (mm < 0) { mm += 1440; day--; } return { t: ('0' + Math.floor(mm / 60)).slice(-2) + ':' + ('0' + (mm % 60)).slice(-2), day: day }; }
+  function suggest() {   // pick-up = landing time (arrivals) or flight − hours before (departures)
+    if (kind !== 'AIRPORT') return;
+    var ft = normTime(q('#tfFt').value), r = routes.filter(function (x) { return x.routeId === f.routeId; })[0], hint = '';
+    if (/^\d{2}:\d{2}$/.test(ft)) {
+      if (f.dir === 'IN') { q('#tfPick').value = ft; hint = 'Pick-up = landing time; the driver waits with the name sign.'; }
+      else if (r && r.lead) { var s = minus(ft, r.lead); q('#tfPick').value = s.t; if (s.day) { f.date = addDays(f.date, s.day); } hint = 'Suggested: ' + r.lead + ' h before the flight (' + (r.hours || '') + ' drive + 1 h check-in). Change it if needed.'; }
+    }
+    if (q('#tfHint')) q('#tfHint').textContent = hint;
+  }
+  if (q('#tfFt')) q('#tfFt').addEventListener('change', function () { this.value = normTime(this.value); suggest(); draw(); });
+  if (q('#tfPick')) q('#tfPick').addEventListener('change', function () { this.value = normTime(this.value); });
+  m.box.querySelectorAll('[data-s]').forEach(function (x) {
+    x.onclick = function () { var p = x.dataset.s.split(':'), inp = q('[data-k="' + p[0] + '"]'); inp.value = Math.max(p[0] === 'adults' ? 1 : 0, (+inp.value || 0) + (+p[1])); draw(); };
+  });
+  m.box.querySelectorAll('[data-k]').forEach(function (x) { x.addEventListener('input', draw); });
+  q('#tfSeat').onclick = function (e) { var x = e.target.closest('[data-v]'); if (!x) return; f.carSeat = x.dataset.v; draw(); };
+  function pax() { var n = function (k) { return Math.max(0, parseInt(q('[data-k="' + k + '"]').value, 10) || 0); }; return { a: n('adults'), c: n('children'), i: n('infants') }; }
+  function draw() {
+    seg('#tfDir', 'dir'); seg('#tfPay', 'payment');
+    if (q('#tfDate')) q('#tfDate').querySelector('.v').textContent = fmtDate(f.date);
+    if (q('#tfDateL') && kind === 'AIRPORT') q('#tfDateL').textContent = f.dir === 'IN' ? 'Arrival date' : 'Departure date';
+    var p = pax(), n = p.a + p.c + p.i, r = routes.filter(function (x) { return x.routeId === f.routeId; })[0];
+    q('#tfPax').textContent = n + ' PAX' + (n > 6 ? ' · more than 6: only if the vendor agrees' : '');
+    q('#tfPax').classList.toggle('form-warn', n > 6);
+    q('#tfSeatF').hidden = !(p.c + p.i);
+    if (!(p.c + p.i)) f.carSeat = 'NONE';
+    q('#tfSeat').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === f.carSeat); });
+    var price = '';
+    if (r) {
+      var sell = kind === 'TAXI' ? (f.dir === 'RETURN' ? r.sellReturn : r.sell) : r.sell;
+      price = '<b>' + money(sell) + ' THB</b> ' + (kind === 'TAXI' ? (f.dir === 'RETURN' ? 'round trip' : 'one way') : 'per van') + (f.payment === 'FOC' ? ' · included for the guest' : '');
+      if (b.canNet && kind !== 'TAXI') { var net = n >= 7 ? r.net7 : n === 6 ? r.net6 : n === 5 ? r.net5 : r.net1; price += ' <span class="tr-net">net ' + money(net) + ' · margin ' + money(sell - net) + '</span>'; }
+      if (b.canNet && kind === 'TAXI') { var vp = Math.round(sell / (1 + b.settings.vat / 100) * (1 - b.settings.share / 100) * 100) / 100; price += ' <span class="tr-net">vendor gets ' + money(vp) + '</span>'; }
+      if (cur && (cur.routeId !== f.routeId || cur.dir !== f.dir || cur.pax !== n)) price += ' <small class="th">new price (route or PAX changed)</small>';
+      else if (cur) price = '<b>' + money(cur.sell) + ' THB</b> (price fixed when booked)' + (b.canNet && cur.net !== undefined ? ' <span class="tr-net">net ' + money(cur.net) + '</span>' : '');
+    }
+    q('#tfPrice').innerHTML = price;
+  }
+  if (kind === 'AIRPORT' && q('#tfFtL')) q('#tfFtL').textContent = f.dir === 'IN' ? 'Arrival time' : 'Departure time';
+  draw();
+  q('#tfSave').onclick = function () {
+    var p = pax(), v = function (s) { return q(s) ? q(s).value.trim() : ''; };
+    var body = { tripId: cur ? cur.tripId : '', kind: kind, dir: f.dir, now: taxiNow, routeId: f.routeId, date: f.date, pickup: normTime(v('#tfPick')), flightNo: v('#tfFlight'), airline: v('#tfAir'),
+      flightTime: normTime(v('#tfFt')), guestName: v('#tfName'), roomNo: v('#tfRoom'), hotel: v('#tfHotel'), phone: v('#tfPhone'), adults: p.a, children: p.c, infants: p.i, carSeat: f.carSeat,
+      luggage: v('#tfBags'), request: v('#tfReq'), payment: f.payment, posBill: vnorm(q('#tfBillIn').value, f.payment) };
+    if (!body.routeId) { q('#tfErr').textContent = 'Choose the ' + (kind === 'AIRPORT' ? 'airport' : kind === 'TAXI' ? 'place' : 'route') + '.'; return; }
+    act(function () { return api('saveTransportTrip', body); }, this, 'Saving...').then(function (r) {
+      m.close();
+      toast((cur ? 'Saved ' : 'Booked ') + r.trip.vcNo + (r.sent ? (r.sent.ok ? ' · sent to the vendor\'s LINE.' : ' · NOT sent to LINE (' + r.sent.why + '): call the vendor.') : '.'), r.sent && !r.sent.ok);
+      if (state.view === 'transport') trDraw(true); else go('transport');
+    }).catch(function (e) { q('#tfErr').textContent = e.message; });
+  };
+}
+
+/* ---------------- details ---------------- */
+function trDetails(t) {
+  var staff = trCanBook(), open = ['REQUESTED', 'CONFIRMED', 'CANTDO'].indexOf(t.status) >= 0, b = TR.board || {};
+  var kv = [['Voucher', t.vcNo + (t.posBill ? ' · POS ' + t.posBill : '')], ['Pick-up', trDay(t.date) + ' · ' + t.pickup + (t.urgent ? ' · urgent' : '')],
+    t.flightNo ? ['Flight', t.flightNo + (t.airline ? ' · ' + t.airline : '') + ' · ' + (t.dir === 'IN' ? 'lands ' : 'departs ') + t.flightTime] : null,
+    ['Guests', t.paxTxt + (t.carSeat && t.carSeat !== 'NONE' ? ' · car seat ' + TR_SEATS.filter(function (s) { return s[0] === t.carSeat; })[0][1].toLowerCase() : '') + (t.luggage ? ' · ' + t.luggage + ' bags' : '')],
+    ['Guest', [t.guestName, t.roomNo ? 'Room ' + t.roomNo : '', t.hotel, t.phone].filter(Boolean).join(' · ') || '–'], t.request ? ['Request', t.request] : null,
+    ['Price', money(t.sell) + ' THB · ' + (TR_PAYS.filter(function (p) { return p[0] === t.payment; })[0] || [0, t.payment])[1] + (t.net !== undefined ? ' · net ' + money(t.net) : '')],
+    ['Vendor', t.confirmedBy ? 'confirmed ' + String(t.confirmedAt).replace('T', ' ').slice(5, 16) + ' · ' + t.confirmedBy : t.sentAt ? 'sent ' + String(t.sentAt).replace('T', ' ').slice(5, 16) : 'not sent'],
+    t.driver ? ['Driver', t.driver] : null, ['Booked by', t.staffUser + ' · ' + String(t.createdAt).replace('T', ' ').slice(0, 16)],
+    t.status === 'CANCELLED' ? ['Cancelled', t.cancelBy + ' · ' + t.cancelReason + (t.cancelSell ? ' · fee ' + money(t.cancelSell) + ' THB' : ' · no charge') + (t.voidNo ? ' · void ' + t.voidNo : '')] : null].filter(Boolean);
+  var acts = '';
+  if (staff) {
+    if (t.status === 'REQUESTED' || t.status === 'CANTDO') acts += '<button class="btn sm primary" data-a="CONFIRM">' + IC('phone') + 'Confirmed by phone</button><button class="btn sm" data-a="RESEND">' + IC('chat') + 'Send again</button>';
+    if (t.status === 'REQUESTED') acts += '<button class="btn sm" data-a="CANTDO">' + IC('x') + 'Vendor can\'t</button>';
+    if (t.status === 'CONFIRMED' || t.status === 'REQUESTED') acts += '<button class="btn sm primary" data-a="DONE">' + IC('check') + 'Done</button><button class="btn sm" data-a="NOSHOW">No-show</button>';
+    if (t.status === 'CONFIRMED') acts += '<button class="btn sm" data-a="DRIVER">' + IC('guest') + 'Driver</button>';
+    acts += '<button class="btn sm" data-a="BILL">' + IC('ticket') + (t.posBill ? 'POS bill' : 'Add POS bill') + '</button>';
+    if (open) acts += '<button class="btn sm" data-a="EDIT">' + IC('edit') + 'Change</button><button class="btn sm danger" data-a="CANCEL">' + IC('x') + 'Cancel</button>';
+  }
+  acts += '<button class="btn sm" data-a="HIST">' + IC('list') + 'History</button>';
+  var m = openModal('<div class="dt-head"><div><h3>' + esc(t.where) + '</h3><p class="th-big">' + esc(TR_KIND[t.kind]) + '</p></div>' + trPill(t) + '</div>' +
+    (t.attention ? '<div class="alert warn">' + IC('bell') + '<span>' + esc(t.attention) + (/answer|can't/.test(t.attention) ? ': please phone the vendor (087-286-8522).' : '') + '</span></div>' : '') +
+    '<div class="kv">' + kv.map(function (x) { return '<span>' + x[0] + '</span><b>' + esc(x[1]) + '</b>'; }).join('') + '</div>' +
+    '<div class="hist" id="trHist"></div><div id="trMini"></div><div class="foot dt-foot"><span class="party-acts">' + acts + '</span><button class="btn" data-close>Close</button></div>', { wide: true });
+  var q = function (s) { return m.box.querySelector(s); };
+  function after(r, msg) { m.close(); toast(msg + (r.sent ? (r.sent.ok ? ' Sent to LINE.' : ' NOT sent to LINE: ' + r.sent.why) : ''), r.sent && !r.sent.ok); trDraw(true); }
+  function mini(label, ph, val, fn) {
+    q('#trMini').innerHTML = '<div class="tr-mini"><label class="field"><span>' + label + '</span>' + (fn === 'BILL' ? vbox('id="trMi"', val, t.payment) : '<input class="input" id="trMi" maxlength="80" placeholder="' + ph + '" value="' + esc(val || '') + '">') + '</label><button class="btn primary" id="trMiGo">Save</button></div><p class="err" id="trMiErr"></p>';
+    q('#trMi').focus();
+    q('#trMiGo').onclick = function () {
+      var x = fn === 'BILL' ? { posBill: vnorm(q('#trMi').value, t.payment) } : fn === 'CANTDO' ? { reason: q('#trMi').value } : { driver: q('#trMi').value };
+      act(function () { return api('setTransportStatus', t.tripId, fn, x); }, this, 'Saving...').then(function (r) { after(r, t.vcNo + ' saved.'); }).catch(function (e) { q('#trMiErr').textContent = e.message; });
+    };
+  }
+  q('.party-acts').onclick = function (e) {
+    var x = e.target.closest('[data-a]'); if (!x) return;
+    var a = x.dataset.a;
+    if (a === 'HIST') return api('getTransportLog', t.tripId).then(function (L) {
+      q('#trHist').innerHTML = '<ul class="histlist">' + L.map(function (l) { return '<li><b>' + esc(String(l.at).replace('T', ' ').slice(5, 16)) + '</b> ' + esc(l.by) + ' · ' + esc(l.action.replace(/_/g, ' ').toLowerCase()) + (l.detail ? ' · ' + esc(l.detail) : '') + '</li>'; }).join('') + '</ul>';
+    }).catch(function () {});
+    if (a === 'EDIT') { m.close(); return trForm({ trip: t }); }
+    if (a === 'CANCEL') { m.close(); return trCancel(t); }
+    if (a === 'CONFIRM' || a === 'DRIVER') return mini('Driver name and phone (optional)', 'e.g. Somchai 081-234-5678', t.driver, a);
+    if (a === 'CANTDO') return mini('Reason (optional)', 'e.g. no van free at 06:00', '', a);
+    if (a === 'BILL') return mini('POS bill no.', '', t.posBill, 'BILL');
+    act(function () { return api('setTransportStatus', t.tripId, a, {}); }, x, 'Saving...').then(function (r) { after(r, t.vcNo + (a === 'DONE' ? ' done.' : a === 'NOSHOW' ? ' marked no-show.' : ' sent again.')); })
+      .catch(function (e2) { toast(e2.message, true); });
+  };
+}
+function trCancel(t) {
+  api('getTransportCancelFee', t.tripId).then(function (fee) {
+    var needVoid = t.posBill && !fee.sell;
+    var m = openModal('<h3>Cancel ' + esc(t.vcNo) + '</h3><p class="sub">' + esc(t.where) + ' · ' + esc(trDay(t.date)) + ' ' + esc(t.pickup) + '</p>' +
+      '<div class="tr-fee' + (fee.sell ? ' due' : '') + '"><b>' + (fee.sell ? 'Cancellation fee: ' + money(fee.sell) + ' THB for the guest' : 'No charge') + '</b><small>' + esc(fee.rule) + ' · ' + (fee.hours > 0 ? fee.hours + ' h before pick-up' : 'pick-up time passed') +
+        (fee.net !== undefined && fee.net ? ' · vendor ' + money(fee.net) + ' THB' : '') + '</small></div>' +
+      '<div class="field"><span>Reason</span><div class="chips" id="tcWhy">' + TR_WHY.map(function (w) { return '<button type="button" class="chip-btn">' + w + '</button>'; }).join('') + '</div><input class="input" id="tcR" maxlength="200" placeholder="or type the reason" style="margin-top:8px"></div>' +
+      (needVoid ? '<label class="field"><span>POS void number <small class="th">bill ' + esc(t.posBill) + ' is posted: void it in the POS first</small></span>' + vbox('id="tcVoid"', '', t.payment) + '</label>' : '') +
+      (t.sentAt ? '<p class="note">The vendor gets a CANCELLED message in LINE.</p>' : '') +
+      '<p class="err" id="tcErr"></p><div class="foot"><button class="btn" data-close>Keep the trip</button><button class="btn danger" id="tcGo">' + IC('x') + 'Cancel trip</button></div>');
+    var q = function (s) { return m.box.querySelector(s); };
+    q('#tcWhy').onclick = function (e) { var b = e.target.closest('button'); if (b) { q('#tcR').value = b.textContent; this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); } };
+    q('#tcGo').onclick = function () {
+      act(function () { return api('cancelTransportTrip', t.tripId, q('#tcR').value, q('#tcVoid') ? vnorm(q('#tcVoid').value, t.payment) : ''); }, this, 'Cancelling...').then(function (r) {
+        m.close(); toast(t.vcNo + ' cancelled' + (fee.sell ? ' · fee ' + money(fee.sell) + ' THB.' : '.') + (r.sent && !r.sent.ok ? ' LINE: ' + r.sent.why : ''), r.sent && !r.sent.ok); trDraw(true);
+      }).catch(function (e) { q('#tcErr').textContent = e.message; });
+    };
+  }).catch(function (e) { toast(e.message, true); });
+}
+
+/* ---------------- vendor statement (See net prices) ---------------- */
+function trStatement() {
+  if (!TR.month) TR.month = state.boot.today.slice(0, 7);
+  var lbl = function () { var d = parseD(TR.month + '-01'); return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); };
+  $('trTools').innerHTML = '<button class="icon-btn" id="tsPrev" aria-label="Earlier month">' + IC('left') + '</button><span class="chip" id="tsLbl">' + lbl() + '</span><button class="icon-btn" id="tsNext" aria-label="Later month">' + IC('right') + '</button>' +
+    '<button class="btn sm" id="tsPrint">' + IC('list') + 'Print / PDF</button><button class="btn sm" id="tsCsv">' + IC('list') + 'Excel</button>';
+  var mv = function (n) { var d = parseD(TR.month + '-01'); d.setMonth(d.getMonth() + n, 1); TR.month = isoD(d).slice(0, 7); trStatement(); };
+  $('tsPrev').onclick = function () { mv(-1); }; $('tsNext').onclick = function () { mv(1); };
+  var box = $('trBody'), done = secLoad(box, 'load', 'Loading statement'), S;
+  api('getTransportStatement', TR.month).then(function (d) {
+    S = d;
+    var sec = function (title, rows, tot) {
+      return '<section class="glass panel" style="margin-top:14px"><h2 class="ph">' + title + ' <span class="th">' + tot.count + ' lines · ticked ' + tot.checked + '</span></h2>' +
+        (rows.length ? '<div class="scroll-x"><table class="data tr-st"><thead><tr><th>#</th><th>Date</th><th>Trip</th><th>PAX</th><th>Room</th><th class="n">Guest paid</th><th class="n">Vendor</th><th>Voucher / POS</th><th>On invoice</th></tr></thead><tbody>' +
+          rows.map(function (x, i) {
+            return '<tr data-id="' + esc(x.tripId) + '"' + (x.acctNote ? ' class="hit"' : '') + '><td>' + (i + 1) + '</td><td>' + esc(ddmmyy(x.date)) + '</td><td>' + esc(x.label) + '</td><td>' + x.pax + '</td><td>' + esc(x.roomNo || '') + '</td><td class="n">' + money(x.status === 'CANCELLED' ? x.cancelSell : x.payment === 'FOC' ? 0 : x.sell) +
+              '</td><td class="n"><button type="button" class="linkish" data-fix="1" data-tip="Different on the vendor invoice? Change it with a reason">' + money(x.amount) + '</button></td><td>' + esc(x.ref) + '</td>' +
+              '<td><label class="switch-wrap" style="height:auto"><span class="switch"><input type="checkbox" data-chk="1"' + (x.acctChecked === '1' ? ' checked' : '') + '><i></i></span></label></td></tr>';
+          }).join('') + '</tbody></table></div>' : '<p class="empty">Nothing this month.</p>') +
+        '<div class="tr-tot"><span>Total <b>' + money(tot.gross) + '</b></span><span>Withholding tax ' + d.wht + '% <b>' + money(tot.wht) + '</b></span><span>To pay <b>' + money(tot.net) + '</b></span><span>Resort margin <b>' + money(tot.margin) + '</b></span></div></section>';
+    };
+    box.innerHTML = '<p class="count-line">Done, no-show and charged cancellations of ' + esc(lbl()) + ', in Lanta Jinda\'s invoice layout. Tick each line against the vendor\'s PDF; a different amount needs a reason.</p>' +
+      sec('Private van', d.van, d.totals.van) + sec('Island taxi <span class="th">vendor gets price ÷ 1.07 − ' + d.share + '%</span>', d.taxi, d.totals.taxi) +
+      (d.log.length ? '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Changes with a reason</h2><div class="scroll-x"><table class="data"><thead><tr><th>When</th><th>By</th><th>What</th><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody>' +
+        d.log.map(function (l) { return '<tr><td class="mono">' + esc(String(l.at).replace('T', ' ').slice(0, 16)) + '</td><td>' + esc(l.by) + '</td><td>' + esc(l.item) + '</td><td>' + esc(l.was) + '</td><td><b>' + esc(l.now) + '</b></td><td>' + esc(l.reason) + '</td></tr>'; }).join('') + '</tbody></table></div></section>' : '');
+    box.onchange = function (e) {
+      var c = e.target.closest('[data-chk]'); if (!c) return;
+      api('checkTransportLine', c.closest('tr').dataset.id, c.checked, '', '').catch(function (er) { c.checked = !c.checked; toast(er.message, true); });
+    };
+    box.onclick = function (e) {
+      var f = e.target.closest('[data-fix]'); if (!f) return;
+      var id = f.closest('tr').dataset.id, x = d.van.concat(d.taxi).filter(function (y) { return y.tripId === id; })[0];
+      var m = openModal('<h3>' + esc(x.vcNo) + ' · vendor amount</h3><p class="sub">' + esc(x.label) + ' · ' + esc(ddmmyy(x.date)) + '. GEM has ' + money(x.amount) + ' THB.</p>' +
+        '<label class="field"><span>Amount on the vendor invoice</span><input class="input" id="fxN" inputmode="decimal" value="' + x.amount + '"></label>' +
+        '<label class="field"><span>Reason (required, kept in the history)</span><input class="input" id="fxR" maxlength="300" placeholder="e.g. agreed with Khun Musa: extra stop"></label>' +
+        '<p class="err" id="fxE"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="fxGo">Save</button></div>');
+      m.box.querySelector('#fxGo').onclick = function () {
+        act(function () { return api('checkTransportLine', id, true, m.box.querySelector('#fxN').value, m.box.querySelector('#fxR').value); }, this, 'Saving...')
+          .then(function () { m.close(); toast('Saved with the reason.'); trStatement(); }).catch(function (er) { m.box.querySelector('#fxE').textContent = er.message; });
+      };
+    };
+    $('tsCsv').onclick = function () {
+      var head = ['Service', '#', 'Date', 'Trip', 'PAX', 'Room', 'Guest paid', 'Vendor', 'Voucher / POS', 'On invoice', 'Note'];
+      var rows = [];
+      [['Private van', S.van], ['Island taxi', S.taxi]].forEach(function (g) { g[1].forEach(function (x, i) { rows.push([g[0], i + 1, x.date, x.label, x.pax, x.roomNo, x.status === 'CANCELLED' ? x.cancelSell : x.sell, x.amount, x.ref, x.acctChecked === '1' ? 'yes' : '', x.acctNote]); }); });
+      downloadCsv('transport_' + S.month + '.csv', head, rows);
+    };
+    $('tsPrint').onclick = function () {
+      var tb = function (title, rows, tot) {
+        return '<h3>' + title + '</h3><table><thead><tr><th>#</th><th>Date</th><th>Trip</th><th>PAX</th><th>Room</th><th>Amount</th><th>Voucher</th></tr></thead><tbody>' +
+          rows.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(ddmmyy(x.date)) + '</td><td>' + esc(x.label) + '</td><td>' + x.pax + '</td><td>' + esc(x.roomNo || '') + '</td><td class="n">' + money(x.amount) + '</td><td>' + esc(x.ref) + '</td></tr>'; }).join('') +
+          '<tr class="tot"><td colspan="5">Total</td><td class="n">' + money(tot.gross) + '</td><td></td></tr><tr><td colspan="5">Withholding tax ' + S.wht + '%</td><td class="n">' + money(tot.wht) + '</td><td></td></tr><tr class="tot"><td colspan="5">To pay</td><td class="n">' + money(tot.net) + '</td><td></td></tr></tbody></table>';
+      };
+      printHtml('<div class="sheet"><h2>Lanta Jinda · statement ' + esc(lbl()) + '</h2><p>Anda Lanta Resort · from GEM</p>' + tb('Private van', S.van, S.totals.van) + tb('Island taxi', S.taxi, S.totals.taxi) + '</div>', '');
+    };
+  }).catch(function (e) { if (!e.handled) box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+}
+
+/* ---------------- Admin › Transport settings ---------------- */
+ADMIN.transport = function (box) {
+  var host = box, done = secLoad(box, 'load', 'Loading');
+  api('getTransportBoard', state.boot.today, state.boot.today).then(function (b) {
+    TR.board = b;
+    var c = b.settings, admin = can('ADMIN');
+    var inp = function (id, label, val, help, w) { return '<label class="field"><span>' + label + '</span><input class="input" id="' + id + '" inputmode="decimal" value="' + esc(val) + '" style="max-width:' + (w || 120) + 'px">' + (help ? '<small>' + help + '</small>' : '') + '</label>'; };
+    host.innerHTML = '<section class="glass panel"><h2 class="ph">Rules</h2><div class="set-grid">' +
+      inp('tsU', 'Urgent if pick-up within (hours)', c.urgent) + inp('tsL', 'Needs attention if no answer after (min)', c.lateMin) +
+      inp('tsF', 'Free cancellation from (hours before)', c.freeH) + inp('tsH', 'Half fee from (hours before)', c.halfH) + inp('tsP', 'Half fee %', c.halfPct, 'Less than that: 100%') +
+      inp('tsT', 'Taxi fee once the driver is on the way (THB)', c.taxiFee) + inp('tsV', 'Next van voucher (V.)', c.nextVc, 'Last paper voucher + 1', 140) + inp('tsX', 'Next taxi number (TX-)', c.nextTx, '', 140) +
+      (b.canNet ? inp('tsSh', 'Resort share on taxis %', c.share) + inp('tsW', 'Withholding tax %', c.wht) : '') +
+      '</div><p class="err" id="tsErr"></p><button class="btn primary" id="tsSave">Save rules</button></section>' +
+      (b.canNet ? '<section class="glass panel" style="margin-top:14px"><h2 class="ph">Price lists <span class="th">a change needs a reason; booked trips keep their price</span></h2>' +
+        ['AIRPORT', 'VAN', 'TAXI'].map(function (k) {
+          var rs = b.routes.filter(function (r) { return r.kind === k; });
+          return '<h3 class="tr-day">' + TR_KIND[k] + '</h3><div class="scroll-x"><table class="data tr-pl"><thead><tr><th>' + (k === 'TAXI' ? 'Place' : 'Route') + '</th>' + (k === 'TAXI' ? '<th class="n">One way</th><th class="n">Round trip</th>' :
+            '<th>Time</th><th class="n">Selling</th><th class="n">Net 1-4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th>' + (k === 'AIRPORT' ? '<th class="n">Hours before flight</th>' : '')) + '<th>On</th><th></th></tr></thead><tbody>' +
+            rs.map(function (r) {
+              return '<tr' + (r.active ? '' : ' class="dim"') + '><td>' + esc(r.name) + '</td>' + (k === 'TAXI' ? '<td class="n">' + money(r.sell) + '</td><td class="n">' + money(r.sellReturn) + '</td>' :
+                '<td>' + esc(r.hours) + '</td><td class="n">' + money(r.sell) + '</td><td class="n">' + money(r.net1) + '</td><td class="n">' + money(r.net5) + '</td><td class="n">' + money(r.net6) + '</td><td class="n">' + money(r.net7) + '</td>' + (k === 'AIRPORT' ? '<td class="n">' + r.lead + '</td>' : '')) +
+                '<td>' + (r.active ? 'On' : 'Off') + '</td><td><button class="btn sm" data-r="' + esc(r.routeId) + '">' + IC('edit') + 'Edit</button></td></tr>';
+            }).join('') + '</tbody></table></div><button class="btn sm" data-add="' + k + '" style="margin-top:8px">' + IC('plus') + 'Add</button>';
+        }).join('') + '</section>' : '') +
+      '<section class="glass panel" style="margin-top:14px"><h2 class="ph">LINE <span class="th">' + b.line.pushes + ' messages sent this month (free plan: 300)</span></h2>' +
+        '<div class="kv"><span>LINE account</span><b>' + (b.line.token ? 'set up ✓' : 'not set up') + '</b><span>Vendor</span><b>' + (b.line.vendor ? 'linked ✓' : 'not linked') + '</b></div>' +
+        (admin ? '<div class="tr-line"><label class="field"><span>Channel access token <small class="th">LINE Developers › Messaging API</small></span><input class="input" id="tlTok" type="password" autocomplete="off" placeholder="' + (b.line.token ? '•••••• saved (paste a new one to replace)' : 'paste the long token') + '"></label>' +
+          '<button class="btn" id="tlSave">Save token</button></div><div class="foot" style="justify-content:flex-start"><button class="btn" id="tlCode">' + IC('key') + 'Link the vendor\'s LINE</button>' +
+          (b.line.vendor ? '<button class="btn" id="tlTest">' + IC('chat') + 'Send a test</button><button class="btn danger" id="tlUn">Unlink</button>' : '') + '</div><p id="tlMsg" class="count-line"></p>' : '<p class="count-line">An Admin sets up LINE.</p>') + '</section>';
+    var g = function (id) { return $(id) ? $(id).value.trim() : undefined; };
+    $('tsSave').onclick = function () {
+      act(function () { return api('saveTransportSettings', { urgent: g('tsU'), lateMin: g('tsL'), freeH: g('tsF'), halfH: g('tsH'), halfPct: g('tsP'), taxiFee: g('tsT'), nextVc: g('tsV'), nextTx: g('tsX'), share: g('tsSh'), wht: g('tsW') }); }, this, 'Saving...')
+        .then(function () { $('tsErr').textContent = ''; toast('Transport rules saved.'); }).catch(function (e) { $('tsErr').textContent = e.message; });
+    };
+    host.onclick = function (e) {
+      var r = e.target.closest('[data-r]'), a = e.target.closest('[data-add]');
+      if (r) trRouteForm(b.routes.filter(function (x) { return x.routeId === r.dataset.r; })[0], null, function () { ADMIN.transport(host); });
+      if (a) trRouteForm(null, a.dataset.add, function () { ADMIN.transport(host); });
+    };
+    if (!admin) return;
+    $('tlSave').onclick = function () { act(function () { return api('saveLineToken', $('tlTok').value); }, this, 'Saving...').then(function () { toast('LINE token saved.'); ADMIN.transport(host); }).catch(function (e) { $('tlMsg').textContent = e.message; }); };
+    $('tlCode').onclick = function () {
+      act(function () { return api('lineLinkCode'); }, this, '...').then(function (r) {
+        $('tlMsg').innerHTML = 'Ask the vendor to add the resort\'s LINE account as a friend and send this code in the chat within ' + r.minutes + ' minutes: <b class="tr-code">' + r.code + '</b>';
+      }).catch(function (e) { $('tlMsg').textContent = e.message; });
+    };
+    if ($('tlTest')) $('tlTest').onclick = function () { act(function () { return api('lineTest'); }, this, 'Sending...').then(function () { toast('Test sent to the vendor.'); }).catch(function (e) { $('tlMsg').textContent = e.message; }); };
+    if ($('tlUn')) $('tlUn').onclick = function () { act(function () { return api('lineUnlink'); }, this, '...').then(function () { ADMIN.transport(host); }).catch(function () {}); };
+  }).catch(function (e) { if (!e.handled) host.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+};
+function trRouteForm(r, kind, after) {
+  kind = r ? r.kind : kind;
+  var v = r || { name: '', hours: '', sell: '', sellReturn: '', net1: '', net5: '', net6: '', net7: '', lead: kind === 'AIRPORT' ? 4 : '', active: true, note: '' };
+  var inp = function (id, label, val) { return '<label class="field"><span>' + label + '</span><input class="input" id="' + id + '" value="' + esc(val === undefined ? '' : val) + '"></label>'; };
+  var m = openModal('<h3>' + (r ? esc(r.name) : 'Add ' + TR_KIND[kind].toLowerCase()) + '</h3><p class="sub">Trips already booked keep their price.</p><div class="form-grid">' +
+    inp('rfN', kind === 'TAXI' ? 'Place' : 'Route', v.name) + (kind === 'TAXI' ? inp('rfS', 'One way THB', v.sell) + inp('rfR', 'Round trip THB', v.sellReturn) :
+      inp('rfH', 'Travel time', v.hours) + inp('rfS', 'Selling THB (per van)', v.sell) + inp('rfN1', 'Net 1-4 PAX', v.net1) + inp('rfN5', 'Net 5 PAX', v.net5) + inp('rfN6', 'Net 6 PAX', v.net6) + inp('rfN7', 'Net 7 PAX', v.net7) +
+      (kind === 'AIRPORT' ? inp('rfL', 'Pick-up hours before a flight', v.lead) : '')) +
+    '<label class="field full"><span>Reason for the change (required)</span><input class="input" id="rfWhy" maxlength="300" placeholder="e.g. new Lanta Jinda net prices from 1 Oct 2026"></label>' +
+    '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="rfOn"' + (v.active ? ' checked' : '') + '><i></i></span>On (can be booked)</label></div>' +
+    '<p class="err" id="rfE"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="rfGo">Save</button></div>');
+  var q = function (s) { var e = m.box.querySelector(s); return e ? e.value.trim() : ''; };
+  m.box.querySelector('#rfGo').onclick = function () {
+    var p = { routeId: r ? r.routeId : '', kind: kind, name: q('#rfN'), hours: q('#rfH'), sell: q('#rfS'), sellReturn: q('#rfR'), net1: q('#rfN1'), net5: q('#rfN5'), net6: q('#rfN6'), net7: q('#rfN7'), lead: q('#rfL'), active: m.box.querySelector('#rfOn').checked };
+    act(function () { return api('saveTransportRoute', p, q('#rfWhy')); }, this, 'Saving...').then(function () { m.close(); toast('Price saved with the reason.'); after(); })
+      .catch(function (e) { m.box.querySelector('#rfE').textContent = e.message; });
+  };
+}
+
+/** Home To do: transport trips that need attention. */
+function trTodoRows() {
+  if (!hasMod('TRANSPORT') || !can('STAFF')) return Promise.resolve([]);
+  var T = state.boot.today;
+  return apiQuiet('getTransportBoard', T, addDays(T, 1)).then(function (b) {
+    var a = b.attention;
+    if (!a.length) return [];
+    var urgent = a.filter(function (x) { return /answer|can't/.test(x.attention); }).length, bills = a.length - urgent;
+    return ['<div class="todo-row"><span class="ti">' + IC('car') + '</span><span class="tx"><b>' + a.length + ' transport trip' + (a.length > 1 ? 's need' : ' needs') + ' attention</b><small>' +
+      [urgent ? urgent + ' not confirmed by the vendor' : '', bills ? bills + ' without a POS bill' : ''].filter(Boolean).join(' · ') + '</small></span><button type="button" class="btn sm" data-do="tr">Open</button></div>'];
+  }).catch(function () { return []; });
 }
 </script>
 
