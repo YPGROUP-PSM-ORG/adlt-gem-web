@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.12.2 · built 2026-12-16 07:23 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.12.2 · built 2026-12-16 09:21 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -5413,8 +5413,8 @@ var GUIDE_EN = {
         'A red **Not sent to LINE** tag = the card did not reach the vendor (the trip shows why). Phone him, then **Send again** or **Confirmed by phone**.',
         'Vouchers: **PV-0001** for private vans, **TX-0001** for island taxis.'] }] },
     { id: 'taxi', who: 'gsa', h: 'Island taxi', b: [
-      { ul: ['**Now**: phone the vendor first (he sends a driver in about 10 minutes), then **New trip** › **Island taxi now**: saved as confirmed; the vendor gets a green **CONFIRMED BY PHONE** card in LINE (no buttons; can be switched off in Admin › Transport settings).',
-        '**In advance**: **New trip** › **Island taxi in advance**: date, time, place → LINE request with Confirm / Can\'t do.',
+      { ul: ['**New trip** › **Island taxi**: choose **How**: **I phoned him** (you called the vendor, he is sending a driver: saved as confirmed; he gets a green **CONFIRMED BY PHONE** card with no buttons; the card can be switched off in Admin › Transport settings) or **Ask in LINE** (he gets a card with Confirm / Can\'t do).',
+        'Date and pick-up time for both (the time starts at about 10 minutes from now). **Drop off at** / **Pick up at**: the hotel or place nearest to where the guest goes (e.g. Pimalai, 7-Eleven Saladan).',
         'Both: choose **From resort** (resort → place) or **To resort** (place → resort), and **One way** or **Round trip**.',
         'Round trip = double the one-way price. Every taxi is in the vendor\'s Today list and in his nightly summary.'] }] },
     { id: 'bill', who: 'gsa', h: 'POS bill', b: [
@@ -5727,8 +5727,8 @@ var GUIDE_TH = {
         'ป้ายแดง **Not sent to LINE** = การ์ดไม่ถึงผู้ให้บริการ (ดูสาเหตุในทริป) ให้โทรหาแล้วกด **Send again** หรือ **Confirmed by phone**',
         'เลขวอเชอร์: **PV-0001** สำหรับรถตู้ **TX-0001** สำหรับแท็กซี่'] }] },
     { id: 'taxi', who: 'gsa', h: 'แท็กซี่บนเกาะ', b: [
-      { ul: ['**ตอนนี้**: โทรหาผู้ให้บริการก่อน (ส่งคนขับมาในประมาณ 10 นาที) แล้วกด **New trip** › **Island taxi now** บันทึกเป็นยืนยันแล้ว ผู้ให้บริการได้การ์ดสีเขียว **CONFIRMED BY PHONE** ใน LINE (ไม่มีปุ่ม ปิดได้ที่ Admin › Transport settings)',
-        '**ล่วงหน้า**: **New trip** › **Island taxi in advance**: วันที่ เวลา สถานที่ → ส่งคำขอทาง LINE พร้อมปุ่มยืนยัน',
+      { ul: ['**New trip** › **Island taxi** เลือก **How**: **I phoned him** (โทรหาผู้ให้บริการแล้ว กำลังส่งคนขับ: บันทึกเป็นยืนยันแล้ว ผู้ให้บริการได้การ์ดสีเขียว **CONFIRMED BY PHONE** ไม่มีปุ่ม ปิดได้ที่ Admin › Transport settings) หรือ **Ask in LINE** (ผู้ให้บริการได้การ์ดพร้อมปุ่ม Confirm / Can\'t do)',
+        'ทั้งสองแบบมีวันที่และเวลารับ (เวลาเริ่มต้นประมาณ 10 นาทีจากตอนนี้) ช่อง **Drop off at** / **Pick up at**: โรงแรมหรือสถานที่ใกล้จุดหมายที่สุด (เช่น Pimalai, 7-Eleven ศาลาด่าน)',
         'ทั้งสองแบบ: เลือก **From resort** (รีสอร์ท → สถานที่) หรือ **To resort** (สถานที่ → รีสอร์ท) และ **One way** หรือ **Round trip**',
         'ไป-กลับ = สองเท่าของราคาเที่ยวเดียว ทุกแท็กซี่อยู่ในรายการ Today และสรุปตอนกลางคืนของผู้ให้บริการ'] }] },
     { id: 'bill', who: 'gsa', h: 'บิล POS', b: [
@@ -5886,7 +5886,7 @@ var GUIDE_TH = {
 
 /* What's new (newest first). g = the guides it belongs to. */
 var GUIDE_NEWS = [
-  { ver: '2.12.2', g: ['scooter', 'transport', 'accounting', 'night'], en: 'Security takes scooters back after hours on their phone (Thai, photo required); LINE cards: blue van / yellow taxi, no prices; Not sent to LINE tag; a card for island taxi now; PV- / TX- vouchers; guests counted at Done; Accounting grouped by service with Transport voucher history and statement check.', th: 'รปภ. รับรถคืนหลังเคาน์เตอร์ปิดในโทรศัพท์ (ภาษาไทย ต้องถ่ายรูป) การ์ด LINE: รถตู้สีน้ำเงิน แท็กซี่สีเหลือง ไม่แสดงราคา ป้าย Not sent to LINE การ์ดสำหรับแท็กซี่ที่โทรเรียก เลขวอเชอร์ PV- / TX- นับแขกตอนกด Done และหน้าบัญชีแบ่งตามบริการ พร้อมประวัติวอเชอร์และตรวจใบแจ้งหนี้รถรับส่ง' },
+  { ver: '2.12.2', g: ['scooter', 'transport', 'accounting', 'night'], en: 'Security takes scooters back after hours on their phone (Thai, photo required); LINE cards: blue van / yellow taxi, no prices; Not sent to LINE tag; one Island taxi form (phoned or ask in LINE) with time and drop-off place, a card for phoned taxis; PV- / TX- vouchers; guests counted at Done; Accounting grouped by service with Transport voucher history and statement check.', th: 'รปภ. รับรถคืนหลังเคาน์เตอร์ปิดในโทรศัพท์ (ภาษาไทย ต้องถ่ายรูป) การ์ด LINE: รถตู้สีน้ำเงิน แท็กซี่สีเหลือง ไม่แสดงราคา ป้าย Not sent to LINE ฟอร์มแท็กซี่เดียว (โทรแล้ว หรือถามทาง LINE) มีเวลาและสถานที่ส่ง การ์ดสำหรับแท็กซี่ที่โทรเรียก เลขวอเชอร์ PV- / TX- นับแขกตอนกด Done และหน้าบัญชีแบ่งตามบริการ พร้อมประวัติวอเชอร์และตรวจใบแจ้งหนี้รถรับส่ง' },
   { ver: '2.12.1', g: ['transport'], en: 'Transport: POS bill reminder for trips today (Fill in now), arrival / departure cards, airline list, car seats by kind with a total, island taxi direction, Thai replies to the vendor in LINE.', th: 'รถรับส่ง: เตือนลงบิล POS สำหรับทริปวันนี้ (Fill in now) ปุ่มขามา / ขาไป รายชื่อสายการบิน คาร์ซีทแยกแบบพร้อมจำนวนรวม ทิศทางแท็กซี่ และข้อความตอบกลับผู้ให้บริการใน LINE เป็นภาษาไทย' },
   { ver: '2.12.0', g: ['transport', 'start', 'accounting'], en: 'New: Transport with Lanta Jinda: airport and van trips with a LINE confirm, island taxis, POS bills, cancellation fees, the vendor statement; Reservations position.', th: 'ใหม่: รถรับส่งกับลันตาจินดา: รถสนามบินและรถตู้ยืนยันทาง LINE แท็กซี่บนเกาะ บิล POS ค่ายกเลิก ใบสรุปผู้ให้บริการ และตำแหน่ง Reservations' },
   { ver: '2.11.0', g: ['start', 'admin', 'accounting', 'cancels', 'scooter'], en: 'Positions by department (People and Positions). Commission settings moved to Accounting, every change with a reason. Lists and approvals follow the position.', th: 'ตำแหน่งตามแผนก (People และ Positions) การตั้งค่าคอมมิชชั่นย้ายไปที่บัญชี ทุกการเปลี่ยนต้องมีเหตุผล รายการและการอนุมัติเป็นไปตามตำแหน่ง' },
@@ -6350,8 +6350,7 @@ VIEWS.transport = function (v, opts) {
 function trNewMenu(anchor) {
   menu(anchor, [{ group: 'New trip' }, { icon: 'car', label: 'Airport transfer', run: function () { trForm({ kind: 'AIRPORT' }); } },
     { icon: 'car', label: 'Van · other route', run: function () { trForm({ kind: 'VAN' }); } },
-    { icon: 'car', label: 'Island taxi now (phoned the vendor)', run: function () { trForm({ kind: 'TAXI', now: true }); } },
-    { icon: 'cal', label: 'Island taxi in advance', run: function () { trForm({ kind: 'TAXI' }); } }]);
+    { icon: 'car', label: 'Island taxi', run: function () { trForm({ kind: 'TAXI' }); } }]);   // 2.12.2 one taxi form: phoned or LINE request
 }
 function trDraw(quiet) {
   var box = $('trBody'); if (!box) return;
@@ -6450,7 +6449,7 @@ var TR_AIRLINES = [['FD', 'Thai AirAsia'], ['SL', 'Thai Lion Air'], ['TG', 'Thai
   ['VN', 'Vietnam Airlines'], ['VJ', 'VietJet Air'], ['6E', 'IndiGo'], ['AI', 'Air India'], ['LH', 'Lufthansa'], ['BA', 'British Airways'], ['AF', 'Air France'], ['KL', 'KLM']];
 function trSeatSum(s) { return (s.FWD || 0) + (s.REAR || 0) + (s.BOOSTER || 0); }
 function trForm(o) {
-  var b = TR.board || { routes: [], canNet: false, settings: { maxPax: 7 } }, cur = o.trip || null, kind = cur ? cur.kind : o.kind, taxiNow = !cur && kind === 'TAXI' && !!o.now;
+  var b = TR.board || { routes: [], canNet: false, settings: { maxPax: 7 } }, cur = o.trip || null, kind = cur ? cur.kind : o.kind, how = o.now ? 'PHONE' : 'LINE';
   if (!TR.board) return trLoad(true).then(function () { trForm(o); });
   var f = cur ? Object.assign({}, cur) : { dir: kind === 'AIRPORT' ? 'IN' : 'OUT', way: 'ONE', routeId: '', date: state.boot.today, pickup: '', flightNo: '', airline: '', flightTime: '',
     guestName: '', roomNo: '', hotel: '', phone: '', adults: 2, children: 0, infants: 0, luggage: '', request: '', payment: 'CTR', posBill: '' };
@@ -6463,18 +6462,26 @@ function trForm(o) {
     : [['OUT', 'door2', 'From resort', 'Resort → ' + (kind === 'TAXI' ? 'place' : 'place')], ['IN', 'home', 'To resort', 'Place → Resort']];
   var airOpts = TR_AIRLINES.map(function (a) { return { value: a[1], label: a[1], sub: a[0] }; }).concat([{ value: '__other', label: 'Other (type the name)' }]);
   var airKnown = !f.airline || TR_AIRLINES.some(function (a) { return a[1] === f.airline; });
-  var title = cur ? 'Change ' + cur.vcNo : taxiNow ? 'Island taxi now' : 'New ' + TR_KIND[kind].toLowerCase();
+  var title = cur ? 'Change ' + cur.vcNo : 'New ' + TR_KIND[kind].toLowerCase();
+  var askHow = !cur && kind === 'TAXI';
+  if (askHow) { var nd = new Date(), mm = Math.ceil((nd.getHours() * 60 + nd.getMinutes() + 10) / 5) * 5 % 1440; f.pickup = ('0' + Math.floor(mm / 60)).slice(-2) + ':' + ('0' + mm % 60).slice(-2); f.date = state.boot.today; }   // default: in about 10 minutes
+  var subTxt = function () {
+    return how === 'PHONE' && askHow ? 'You phoned the vendor and he is sending a driver: saved as confirmed' + (b.settings.taxiNowCard ? '; he gets a CONFIRMED BY PHONE card in LINE (no buttons).' : ' (no LINE message).') :
+      cur ? 'Changes to the trip are sent to the vendor to confirm again.' : 'Saved = sent to the vendor\'s LINE with Confirm / Can\'t do buttons.';
+  };
   var step = function (key, label, val, extra) {
     return '<div class="tf-step"><small>' + label + '</small><div class="stepper"><button type="button" class="icon-btn" data-s="' + key + ':-1" aria-label="Fewer ' + label + '">−</button>' +
       '<input class="input" data-k="' + key + '" inputmode="numeric" value="' + val + '" aria-label="' + label + '"' + (extra || '') + '><button type="button" class="icon-btn" data-s="' + key + ':1" aria-label="More ' + label + '">' + IC('plus') + '</button></div></div>';
   };
   var m = openModal('<div class="sf-head"><h3>' + esc(title) + ' <span class="th">' + (kind === 'TAXI' ? 'แท็กซี่' : 'รถตู้') + '</span></h3><p class="sub">' +
-      (taxiNow ? 'You phoned the vendor and he is sending a driver: saved as confirmed' + (b.settings.taxiNowCard ? ', and he gets a CONFIRMED BY PHONE card in LINE (no buttons).' : ' (no LINE message).') : cur ? 'Changes to the trip are sent to the vendor to confirm again.' : 'Saved = sent to the vendor\'s LINE with Confirm / Can\'t do buttons.') + '</p></div>' +
+      '<span id="tfSub">' + esc(subTxt()) + '</span></p></div>' +
     '<div class="sf-cols"><div class="sf-left">' +
+      (askHow ? '<div class="field"><span>How</span><div class="tf-dir" id="tfHow"><button type="button" data-h="LINE">' + IC('chat') + '<span><b>Ask in LINE</b><small>vendor confirms</small></span></button>' +
+        '<button type="button" data-h="PHONE">' + IC('phone') + '<span><b>I phoned him</b><small>already confirmed</small></span></button></div></div>' : '') +
       '<div class="field"><span>Direction</span><div class="tf-dir" id="tfDir">' + dirs.map(function (d) { return '<button type="button" data-d="' + d[0] + '">' + IC(d[1]) + '<span><b>' + d[2] + '</b><small>' + d[3] + '</small></span></button>'; }).join('') + '</div></div>' +
       (kind === 'TAXI' ? '<div class="field"><span>Trip</span><div class="seg tf-way" id="tfWay"><button type="button" data-w="ONE">One way</button><button type="button" data-w="RETURN">Round trip</button></div></div>' : '') +
       '<div class="field"><span>' + (kind === 'AIRPORT' ? 'Airport' : kind === 'TAXI' ? 'Place' : 'Route') + '</span><div id="tfRoute"></div></div>' +
-      (taxiNow ? '' : '<div class="sf-pair"><div class="field"><span id="tfDateL">' + (kind === 'AIRPORT' ? (f.dir === 'IN' ? 'Arrival date' : 'Departure date') : 'Date') + '</span><button type="button" class="dd-btn" id="tfDate"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+      ('<div class="sf-pair"><div class="field"><span id="tfDateL">' + (kind === 'AIRPORT' ? (f.dir === 'IN' ? 'Arrival date' : 'Departure date') : 'Date') + '</span><button type="button" class="dd-btn" id="tfDate"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
         '<label class="field"><span>Pick-up time</span><input class="input" id="tfPick" maxlength="5" inputmode="decimal" placeholder="13:40" value="' + esc(f.pickup) + '"></label></div>') +
       (kind === 'AIRPORT' ? '<div class="sf-pair"><label class="field"><span>Flight number</span><input class="input" id="tfFlight" maxlength="20" placeholder="FD 3215" value="' + esc(f.flightNo) + '"></label>' +
         '<label class="field"><span id="tfFtL">Flight time</span><input class="input" id="tfFt" maxlength="5" inputmode="decimal" placeholder="13:10" value="' + esc(f.flightTime) + '"></label></div>' +
@@ -6484,6 +6491,7 @@ function trForm(o) {
     '</div><div class="sf-right">' +
       '<div class="sf-pair"><label class="field"><span>Guest’s name' + (kind === 'AIRPORT' ? '<small class="th" id="tfSign">for the name sign</small>' : '') + '</span><input class="input" id="tfName" maxlength="80" placeholder="Mr Smith" value="' + esc(f.guestName) + '"></label>' +
         '<label class="field"><span>Room</span><input class="input" id="tfRoom" maxlength="20" inputmode="numeric" placeholder="if known, e.g. 412" value="' + esc(f.roomNo) + '"></label></div>' +
+      (kind === 'TAXI' ? '<label class="field"><span id="tfHotelL">Drop off at (hotel / place)</span><input class="input" id="tfHotel" maxlength="80" placeholder="e.g. Pimalai, 7-Eleven Saladan, Lanta Old Town pier" value="' + esc(f.hotel) + '"></label>' : '') +
       (kind !== 'TAXI' ? '<div class="sf-pair"><label class="field"><span>Hotel</span><input class="input" id="tfHotel" maxlength="80" placeholder="e.g. Rayavadee" value="' + esc(f.hotel) + '"></label>' +
         '<label class="field"><span>Guest phone / WhatsApp</span><input class="input" id="tfPhone" maxlength="30" inputmode="tel" placeholder="e.g. +44 7700 900123" value="' + esc(f.phone) + '"></label></div>' : '') +
       '<div class="field"><span>Guests <small class="th" id="tfPax"></small></span><div class="tf-grid' + (kind === 'TAXI' ? ' three' : '') + '">' +
@@ -6492,7 +6500,7 @@ function trForm(o) {
         step('FWD', 'Forward-facing', f.seats.FWD, ' data-seat="1"') + step('REAR', 'Rear-facing', f.seats.REAR, ' data-seat="1"') + step('BOOSTER', 'Booster', f.seats.BOOSTER, ' data-seat="1"') + '</div></div>' +
       '<label class="field tf-req"><span>Request / note for the driver</span><textarea class="input" id="tfReq" maxlength="400" rows="3" placeholder="e.g. stroller, pick up at Rayavadee">' + esc(f.request) + '</textarea></label>' +
     '</div></div><p class="sc-price" id="tfPrice"></p><p class="err" id="tfErr" role="alert"></p>' +
-    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="tfSave">' + IC('check') + (cur ? 'Save changes' : taxiNow ? 'Save taxi' : 'Save and send to vendor') + '</button></div>', { wide: true, cls: 'sf tf' });
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="tfSave">' + IC('check') + '<span id="tfSaveL">' + (cur ? 'Save changes' : 'Save and send to vendor') + '</span>' + '</button></div>', { wide: true, cls: 'sf tf' });
   var q = function (s) { return m.box.querySelector(s); };
   var rt = dd(q('#tfRoute'), { value: f.routeId, placeholder: 'Choose', options: routes.map(function (r) { return { value: r.routeId, label: r.name, sub: (r.hours ? r.hours + ' · ' : '') + money(r.sell) + ' THB' + (kind === 'TAXI' ? ' one way' : ' per van') }; }),
     onChange: function (v) { f.routeId = v; suggest(); draw(); } });
@@ -6505,6 +6513,7 @@ function trForm(o) {
   });
   var bill = q('#tfBill'); bill.innerHTML = vbox('id="tfBillIn"', f.posBill, f.payment);
   function seg(id, key, attr) { if (q(id)) q(id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset[attr] === f[key]); }); }
+  if (q('#tfHow')) q('#tfHow').onclick = function (e) { var x = e.target.closest('[data-h]'); if (!x) return; how = x.dataset.h; draw(); };
   q('#tfDir').onclick = function (e) { var x = e.target.closest('[data-d]'); if (!x) return; f.dir = x.dataset.d; suggest(); draw(); };
   if (q('#tfWay')) q('#tfWay').onclick = function (e) { var x = e.target.closest('[data-w]'); if (!x) return; f.way = x.dataset.w; draw(); };
   q('#tfPay').onclick = function (e) { var x = e.target.closest('[data-p]'); if (!x) return; f.payment = x.dataset.p; var keep = q('#tfBillIn').value; bill.innerHTML = vbox('id="tfBillIn"', keep, f.payment); draw(); };
@@ -6534,6 +6543,8 @@ function trForm(o) {
   function pax() { return { a: val('adults'), c: val('children'), i: val('infants') }; }
   function draw() {
     seg('#tfDir', 'dir', 'd'); seg('#tfWay', 'way', 'w'); seg('#tfPay', 'payment', 'p');
+    if (q('#tfHow')) { q('#tfHow').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.h === how); }); q('#tfSub').textContent = subTxt(); q('#tfSaveL').textContent = how === 'PHONE' ? 'Save (confirmed)' : 'Save and send to vendor'; }
+    if (kind === 'TAXI' && q('#tfHotelL')) q('#tfHotelL').textContent = f.dir === 'IN' ? 'Pick up at (hotel / place)' : 'Drop off at (hotel / place)';
     if (q('#tfDate')) q('#tfDate').querySelector('.v').textContent = fmtDate(f.date);
     if (kind === 'AIRPORT') {
       q('#tfDateL').textContent = f.dir === 'IN' ? 'Arrival date' : 'Departure date';
@@ -6563,7 +6574,7 @@ function trForm(o) {
   q('#tfSave').onclick = function () {
     var p = pax(), v = function (s) { return q(s) ? q(s).value.trim() : ''; };
     var airline = air ? (air.value === '__other' ? v('#tfAir') : air.value || '') : '';
-    var body = { tripId: cur ? cur.tripId : '', kind: kind, dir: f.dir, way: kind === 'TAXI' ? f.way : '', now: taxiNow, routeId: f.routeId, date: f.date, pickup: normTime(v('#tfPick')), flightNo: v('#tfFlight'), airline: airline,
+    var body = { tripId: cur ? cur.tripId : '', kind: kind, dir: f.dir, way: kind === 'TAXI' ? f.way : '', now: askHow && how === 'PHONE', routeId: f.routeId, date: f.date, pickup: normTime(v('#tfPick')), flightNo: v('#tfFlight'), airline: airline,
       flightTime: normTime(v('#tfFt')), guestName: v('#tfName'), roomNo: v('#tfRoom'), hotel: v('#tfHotel'), phone: v('#tfPhone'), adults: p.a, children: p.c, infants: p.i,
       carSeat: p.c + p.i ? { FWD: val('FWD'), REAR: val('REAR'), BOOSTER: val('BOOSTER') } : {}, luggage: val('luggage') || '', request: v('#tfReq'), payment: f.payment, posBill: vnorm(q('#tfBillIn').value, f.payment) };
     if (!body.routeId) { q('#tfErr').textContent = 'Choose the ' + (kind === 'AIRPORT' ? 'airport' : kind === 'TAXI' ? 'place' : 'route') + '.'; return; }
