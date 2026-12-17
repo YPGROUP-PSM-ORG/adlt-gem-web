@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.12.2 · built 2026-12-16 09:21 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.12.3 · built 2026-12-17 00:15 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.12.2";
+  --styles-build:"2.12.3";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -1111,6 +1111,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 .tf-grid .stepper{gap:4px}.tf-grid .stepper .icon-btn{width:30px;height:30px;flex:none}.tf-grid .stepper .input{width:auto;min-width:0;flex:1 1 0;padding:0 2px}
 .tf-grid .stepper .icon-btn:disabled{opacity:.35;cursor:default}
 .tf .sf-right{display:flex;flex-direction:column}
+.tf-thai{margin:8px 0 0;height:auto}.tf-thai small{display:inline;margin-left:4px}
 .tf .field>span small{display:inline;margin:0 0 0 6px;font-weight:400;font-size:12.5px}
 .tf .sf-left .field,.tf .sf-right .field{margin-bottom:10px}.tf .tf-hint{margin:-2px 0 8px}
 .tf-dir button.on small{color:var(--accent-text);opacity:.85}
@@ -1149,6 +1150,35 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 .ng-cam.has{padding:8px;border-style:solid}.ng-cam img{max-width:100%;max-height:46vh;border-radius:12px;display:block}
 .ng-time{font-size:17px;margin:6px 0 0}.ng-time small{color:var(--muted);font-size:13px}
 .ng-modal .foot .btn{min-height:48px;font-size:16px}
+/* 2.12.3 scooter history: one block per rental, no sideways scrolling */
+.modal.sc-hist{max-width:980px}
+.sc-hlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sc-hrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.2fr) minmax(0,1fr);gap:4px 16px;align-items:start;text-align:left;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface-solid);cursor:pointer;color:var(--text);font:inherit}
+.sc-hrow:hover{border-color:var(--accent2)}.sc-hrow.off{opacity:.6}
+.sc-hrow span{display:flex;flex-direction:column;min-width:0}
+.sc-hrow b{font-weight:600;font-size:14.5px}.sc-hrow small{font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.sc-hrow .h3{align-items:flex-end;text-align:right}.sc-hrow .h3 b{font-variant-numeric:tabular-nums}.sc-hrow .st{text-transform:capitalize}
+.sc-hrow .pr{color:#2E7D63}.sc-hrow .fx{color:#B45309}
+#hfF{margin:10px 0 0}
+@media (max-width:719px){ .sc-hrow{grid-template-columns:1fr auto}.sc-hrow .h2{grid-column:1 / -1;grid-row:2} }
+/* 2.12.3 Home: To do on the left, services on the right */
+.home-cols{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:22px;align-items:start}
+.home-cols.no-todo{grid-template-columns:minmax(0,1fr)}
+.home-cols .home-todo{position:sticky;top:12px;max-height:calc(100vh - 200px);overflow:auto;padding:14px 12px 8px;border-radius:24px;margin:0}
+.home-cols:not(.no-todo) .grid-cards.big{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.home-cols .services{margin:0}
+.home-todo h2{font-size:16px;font-weight:600;margin:0 6px 6px;display:flex;align-items:center;gap:8px}
+.home-todo .todo-grp{font-size:11.5px;font-weight:700;letter-spacing:.6px;color:var(--muted);margin:12px 8px 2px;text-transform:uppercase}
+.home-todo .todo-row{border:0;margin:0;padding:8px 6px;border-radius:14px}
+.home-todo .todo-row .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-todo .todo-row .btn{flex:none}
+.home-todo-bar{display:none}
+@media (max-width:1100px){
+  .home-cols{grid-template-columns:1fr}.home-cols .home-todo{position:static;max-height:none;order:2}.home-cols .home-cards-wrap{order:1}
+  .home-todo-bar{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 16px;border-radius:16px;border:0;background:#FDEBD3;color:#7A4A00;font:inherit;font-weight:600;cursor:pointer;margin:0 0 12px}
+  .home-cols .home-todo.folded{display:none}
+}
+@media (max-width:1439px){ #clock .cd{display:none} }
 </style>
 
 </head>
@@ -1244,7 +1274,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.12.2';
+var UI_VER = '2.12.3';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1308,9 +1338,10 @@ function can(role) { var r = { VIEWER: 1, STAFF: 2, MANAGER: 3, ADMIN: 4 }; retu
 function secOnly() { return !!(state.user && state.user.role !== 'ADMIN' && hasMod('SCONIGHT') && !['SPA', 'SCOOTER', 'GALA', 'TRANSPORT', 'TRANSNET', 'COMMISSION', 'ACTIVITY'].some(hasMod)); }
 function hasMod(m) { return !!(state.user && (state.user.role === 'ADMIN' || (state.user.modules || []).indexOf(m) >= 0)); }
 var MODULE_LABEL = { GALA: 'Gala dinners', SPA: 'Spa', SPASENIOR: 'Senior GSA powers', SCOOTER: 'Scooters', ACTIVITY: 'Activities', TRANSPORT: 'Transportation', COMMISSION: 'Accounting',
-  COMSET: 'Commission settings', BOOKINGS: 'Bookings list', CANCELS: 'Cancellations list', PEOPLE: 'Manage department people', TRANSNET: 'See net prices (transport)' };
+  COMSET: 'Commission settings', BOOKINGS: 'Bookings list', CANCELS: 'Cancellations list', PEOPLE: 'Manage department people', TRANSNET: 'See net prices (transport)', SCONIGHT: 'Scooter night return (Security)', SCOFIX: 'Correct scooter charges' };
 var MODULE_HELP = { SPASENIOR: 'Correct bookings and voucher numbers, no-shows, approve scooter cancellations', COMSET: 'Change commission %, tax and promotion amounts (with a reason)',
-  BOOKINGS: 'Admin › Bookings: every booking of every service', TRANSNET: 'Transport net prices, margins and the vendor statement', CANCELS: 'Admin › Cancellations: who cancelled what, approvals, refunds', PEOPLE: 'Add, edit, new PIN, on / off for people of their own department below Manager' };
+  BOOKINGS: 'Admin › Bookings: every booking of every service', TRANSNET: 'Transport net prices, margins and the vendor statement', CANCELS: 'Admin › Cancellations: who cancelled what, approvals, refunds', PEOPLE: 'Add, edit, new PIN, on / off for people of their own department below Manager',
+  SCONIGHT: 'Only the Thai phone screen to take scooters back after hours (photo)', SCOFIX: 'Correct a finished rental\'s price with a reason (Accounting › Scooters)' };
 
 /* ================= State ================= */
 var state = { token: null, user: null, boot: null, floors: {}, view: 'home' };
@@ -1334,7 +1365,7 @@ var ERR = {
   E_POS_USED: 'People still have this position. Give them another position first.', E_POS_PEOPLE: 'Only a Manager position can manage people.',
   E_REASON: 'Please write the reason for the change.', E_NO_CHANGE: 'Nothing was changed.',
   E_TR_CLOSED: 'This trip is closed.', E_TR_KIND: 'Choose the kind of trip.', E_TR_DIR: 'Choose the direction.', E_TR_ROUTE: 'Choose the route.', E_TR_TIME: 'Type the pick-up time, e.g. 13:40.',
-  E_TR_FLIGHT: 'Type the flight number.', E_TR_FLIGHTTIME: 'Type the flight time, e.g. 13:10.', E_TR_PAX: 'At least 1 adult.', E_TR_PAXMAX: 'A van takes at most 7 guests (6 normally).', E_TR_SEATS: 'More car seats than children and infants.', E_SCO_BACKREASON: 'Type why the return time is earlier than now (e.g. security photo 22:10).', E_SCO_PHOTO: 'A photo is required.', E_SCO_PHOTOBIG: 'The photo is too big.', E_SCO_NIGHTDONE: 'Security has already taken this scooter back.', E_TR_PAY: 'Choose the payment.',
+  E_TR_FLIGHT: 'Type the flight number.', E_TR_FLIGHTTIME: 'Type the flight time, e.g. 13:10.', E_TR_PAX: 'At least 1 adult.', E_TR_PAXMAX: 'A van has 8 seats (6 with big bags), children included.', E_TR_SEATS: 'More car seats than children and infants.', E_SCO_BACKREASON: 'Type why the return time is earlier than now (e.g. security photo 22:10).', E_SCO_PHOTO: 'A photo is required.', E_SCO_PHOTOBIG: 'The photo is too big.', E_SCO_OFFREASON: 'Type why the scooter is out of service.', E_SCO_PROMO_NOFIT: 'This promotion does not fit this rental (minimum days).', E_SCO_TOTAL: 'Type the right total.', E_SCO_NIGHTDONE: 'Security has already taken this scooter back.', E_TR_PAY: 'Choose the payment.',
   E_TR_PAST: 'That pick-up time has already passed.', E_TR_NOTYET: 'The trip has not started yet.', E_TR_REASON: 'Please give the reason.', E_TR_PRICE: 'Check the prices.', E_TR_SETTING: 'Check the numbers.',
   E_LINE_TOKEN: 'That does not look like a LINE channel access token.', E_LINE: 'LINE did not accept the message.',
   E_FB_TEXT: 'Please write a few words.', E_FB_MANY: 'Too many messages today. Please try again tomorrow.', E_FB_NOTFOUND: 'This message is no longer there.', E_FB_STATUS: 'Choose New, Seen or Done.',
@@ -1790,7 +1821,7 @@ function tickClock() {
   if (document.hidden) return;
   var now = new Date(), fmt = function (o) { return now.toLocaleString('en-GB', Object.assign({ timeZone: 'Asia/Bangkok' }, o)); };
   $('clock').innerHTML = IC('clock').replace('<svg', '<svg style="width:16px;height:16px"') + '<span><b>' + fmt({ hour: '2-digit', minute: '2-digit' }) + '</b>' +
-    (window.innerWidth > 1199 ? ' · ' + fmt({ weekday: 'short', day: 'numeric', month: 'short' }) : '') + '</span>';
+    (window.innerWidth > 1199 ? '<span class="cd"> · ' + fmt({ weekday: 'short', day: 'numeric', month: 'short' }) + '</span>' : '') + '</span>';   // 2.12.3 the date hides on narrow laptops (CSS)
 }
 
 /* ================= Start, setup, sign in, welcome ================= */
@@ -2079,12 +2110,12 @@ VIEWS.home = function (v) {
   var cards = [
     hasMod('SPA') ? { key: 'spa', icon: 'spa', name: 'Spa booking', th: 'จองสปา', sub: 'Free times, bookings and Thai slips', go: function () { go('spa'); },
       book: can('STAFF') ? { label: 'Book spa', run: function () { go('spa', { date: state.boot.today, mode: 'day' }); spaForm(null, { date: state.boot.today }); } } : null } : null,
-    hasMod('GALA') ? { key: 'gala', icon: 'gala', name: 'Gala dinners', th: 'งานกาลาดินเนอร์', sub: galas.length ? galas.map(function (g) {
-      return shortGala(g.name) + ' ' + g.booked + '/' + g.tables + ' tables'; }).join(' · ') : 'No gala scheduled', go: function () { go('gala'); } } : null,
     hasMod('SCOOTER') ? { key: 'scooter', icon: 'scooter', name: 'Scooter rental', th: 'เช่ารถจักรยานยนต์', sub: '15 scooters · 125 and 160 cc', go: function () { go('scooter'); },
       book: can('STAFF') ? { label: 'Rent scooter', run: function () { go('scooter'); var w = function () { if (SC && SC.board) scRentForm({}); else setTimeout(w, 150); }; w(); } } : null } : null,
     hasMod('TRANSPORT') ? { key: 'transport', icon: 'car', name: 'Transport', th: 'รถรับส่ง', sub: (state.boot.transport ? state.boot.transport.today + ' trips today' + (state.boot.transport.attention ? ' · ' + state.boot.transport.attention + ' need attention' : '') : 'Airport, van and island taxi'), go: function () { go('transport'); },
       book: can('STAFF') ? { label: 'Book transport', run: function () { go('transport'); var w = function () { if (TR.board) trNewMenu($('trNew') || document.body); else setTimeout(w, 150); }; setTimeout(w, 200); } } : null } : null,
+    hasMod('GALA') ? { key: 'gala', icon: 'gala', name: 'Gala dinners', th: 'งานกาลาดินเนอร์', sub: galas.length ? galas.map(function (g) {
+      return shortGala(g.name) + ' ' + g.booked + '/' + g.tables + ' tables'; }).join(' · ') : 'No gala scheduled', go: function () { go('gala'); } } : null,
     hasMod('COMMISSION') || hasMod('TRANSNET') ? { key: 'acc', icon: 'coin', name: 'Accounting', th: 'บัญชี', sub: hasMod('COMMISSION') ? 'Spa commission, voucher history, transport statement' : 'Transport voucher history and vendor statement', go: function () { go('accounting'); } } : null
   ].filter(Boolean);
   var soon = [['Outsource activities', 'Phase 3']].concat(hasMod('SCOOTER') ? [] : [['Scooter rental', 'ask an admin']]);
@@ -2094,7 +2125,8 @@ VIEWS.home = function (v) {
     '<div class="ask"><input id="askInput" placeholder="Find a guest, room or voucher" aria-label="Search bookings" autocomplete="off">' +
     '<span class="hint">Press <span class="kbd">/</span> to search</span>' + IC('search').replace('<svg', '<svg style="width:22px;height:22px;color:var(--faint)"') + '</div>' +
     '<div class="glass search-results" id="askResults" hidden></div>' +
-    '<div id="homeTodo" class="home-todo" hidden></div>' +
+    '<div class="home-cols no-todo" id="homeCols"><aside id="homeTodo" class="home-todo glass" hidden></aside><div class="home-cards-wrap">' +   // 2.12.3 To do left, services right
+    '<button type="button" class="home-todo-bar" id="homeTodoBar" hidden></button>' +
     '<section class="glass services"><div class="grid-cards big" style="--cols:' + Math.max(1, Math.min(4, cards.length)) + '">' + cards.map(function (c, i) {
       return '<div class="card" role="button" tabindex="0" data-i="' + i + '" data-k="' + c.key + '">' +
         '<span class="ic">' + IC(c.icon) + '</span>' +
@@ -2103,7 +2135,7 @@ VIEWS.home = function (v) {
         '<span class="sub">' + esc(c.sub) + '</span></div>';
     }).join('') + '</div>' +
     '<p class="soon-line">Coming next: ' + soon.map(function (x) { return '<span>' + x[0] + ' <small>' + x[1] + '</small></span>'; }).join('<span class="dot-sep">·</span>') + '</p>' +
-    '</section></div></div>';
+    '</section></div></div></div></div>';
   v.querySelectorAll('.grid-cards .card').forEach(function (b) {
     var c = cards[+b.dataset.i];
     b.onclick = function (e) { var bk = e.target.closest('[data-book]'); if (bk) { e.stopPropagation(); return c.book.run(); } if (c.go) c.go(); };
@@ -3179,11 +3211,18 @@ function homeTodo() {
   HOME_AT = Date.now();
   return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : [], typeof fbTodoRows === 'function' ? fbTodoRows() : [], typeof trTodoRows === 'function' ? trTodoRows() : []]).then(function (parts) {
     var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
-    var rows = parts[3].concat(parts[4], parts[0], parts[1], parts[2]);
+    // 2.12.3 grouped by service, in its own column on the left (tablet / phone: a bar above the cards opens it)
+    var groups = [['Messages', parts[3]], ['Transport', parts[4]], ['Spa', parts[0]], ['Scooters', parts[1]], ['Manager', parts[2]]].filter(function (g) { return g[1].length; });
+    var n = groups.reduce(function (x, g) { return x + g[1].length; }, 0);
     drawNav();
-    box2.classList.toggle('done', !rows.length);
-    box2.innerHTML = rows.length ? rows.join('') : '<div class="todo-row"><span class="ti">' + IC('check') + '</span><span class="tx">All done for now</span></div>';
-    box2.hidden = false;
+    box2.innerHTML = n ? '<h2>To do <span class="nbadge">' + n + '</span></h2>' + groups.map(function (g) { return '<div class="todo-grp">' + g[0] + '</div>' + g[1].join(''); }).join('') : '';
+    box2.hidden = !n;
+    if ($('homeCols')) $('homeCols').classList.toggle('no-todo', !n);
+    var bar = $('homeTodoBar');
+    if (bar) {
+      bar.hidden = !n; bar.innerHTML = '<span>' + IC('bell').replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"') + 'To do · ' + n + '</span><span>' + (box2.classList.contains('folded') ? 'Show ›' : 'Hide') + '</span>';
+      if (!bar.dataset.ready) { bar.dataset.ready = '1'; box2.classList.add('folded'); bar.onclick = function () { box2.classList.toggle('folded'); bar.lastChild.textContent = box2.classList.contains('folded') ? 'Show ›' : 'Hide'; if (!box2.classList.contains('folded')) box2.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; bar.lastChild.textContent = 'Show ›'; }
+    }
     box2.onclick = function (e) {
       var b = e.target.closest('[data-do]'); if (!b) return;
       var d = b.dataset.do;
@@ -4016,16 +4055,16 @@ function periodOf(date) {
 }
 VIEWS.accounting = function (v, opts) {
   // 2.12.2 grouped by service: Spa (commission, voucher history, PMS check, commission settings) · Transport (voucher history, statement check)
-  var spaOk = hasMod('COMMISSION'), trOk = hasMod('TRANSNET') || hasMod('COMMISSION');
-  if (!spaOk && !trOk) return go('home');
+  var spaOk = hasMod('COMMISSION'), trOk = hasMod('TRANSNET') || hasMod('COMMISSION'), scOk = hasMod('SCOFIX') || hasMod('COMMISSION');   // 2.12.3 Scooters
+  if (!spaOk && !trOk && !scOk) return go('home');
   if (opts.svc) AC.svc = opts.svc;
   if (opts.tab) AC.tab = opts.tab;
-  if (!AC.svc || (AC.svc === 'spa' && !spaOk)) AC.svc = spaOk ? 'spa' : 'transport';
+  if (!AC.svc || (AC.svc === 'spa' && !spaOk) || (AC.svc === 'transport' && !trOk) || (AC.svc === 'scooter' && !scOk)) AC.svc = spaOk ? 'spa' : trOk ? 'transport' : 'scooter';
   var TABS = { spa: [['com', 'Spa commission'], ['hist', 'Voucher history'], ['pms', 'PMS check'], ['set', 'Commission settings']],
-    transport: [['tvh', 'Voucher history'], hasMod('TRANSNET') ? ['stmt', 'Statement check'] : null].filter(Boolean) };
+    transport: [['tvh', 'Voucher history'], hasMod('TRANSNET') ? ['stmt', 'Statement check'] : null].filter(Boolean), scooter: [['srent', 'Rentals and corrections']] };
   var tabs = TABS[AC.svc];
   if (!tabs.some(function (t) { return t[0] === AC.tab; })) AC.tab = tabs[0][0];
-  var svcs = [spaOk ? ['spa', 'Spa', 'spa'] : null, trOk ? ['transport', 'Transport', 'car'] : null].filter(Boolean);
+  var svcs = [spaOk ? ['spa', 'Spa', 'spa'] : null, scOk ? ['scooter', 'Scooters', 'scooter'] : null, trOk ? ['transport', 'Transport', 'car'] : null].filter(Boolean);
   var tr = AC.svc === 'transport';
   v.innerHTML = '<div class="page"><div class="spa-head"><div class="spa-title"><h1>Accounting <span class="th">บัญชี</span></h1><p>Commission, voucher history and payments to outside services.</p>' +
     (svcs.length > 1 ? '<div class="seg acc-svc" role="tablist" aria-label="Service">' + svcs.map(function (x) { return '<button type="button" role="tab" data-s="' + x[0] + '" class="' + (AC.svc === x[0] ? 'on' : '') + '">' + IC(x[2]) + x[1] + '</button>'; }).join('') + '</div>' : '') +
@@ -4035,6 +4074,7 @@ VIEWS.accounting = function (v, opts) {
   if (v.querySelector('.acc-svc')) v.querySelector('.acc-svc').onclick = function (e) { var b = e.target.closest('[data-s]'); if (b && b.dataset.s !== AC.svc) go('accounting', { svc: b.dataset.s, tab: TABS[b.dataset.s][0][0] }); };
   if (!AC.period) AC.period = periodOf(state.boot.today);
   if (tr) return AC.tab === 'stmt' ? trStatement() : trVouchers();
+  if (AC.svc === 'scooter') return scHistoryInto($('comBody'), $('accTools'));
   if (AC.tab === 'hist') return drawHistoryTab();
   if (AC.tab === 'pms') return drawPmsTab();
   if (AC.tab === 'set') return drawComSetTab();
@@ -4541,7 +4581,7 @@ function scoCharge(rates, r, best) {
 /* CHARGE-END */
 function scoDiscount(promo, price, days) {
   if (!promo || !promo.active || (promo.minDays || 0) > (days || 0)) return 0;
-  var off = promo.type === 'PCT' ? Math.round(price * promo.amount / 100) : promo.amount;
+  var off = promo.type === 'PCT' ? Math.round(price * promo.amount / 100) : promo.type === 'DAY' ? promo.amount * (days || 0) : promo.amount;   // 2.12.3 DAY = THB off every day
   return Math.max(0, Math.min(price, off));
 }
 
@@ -4721,7 +4761,7 @@ function scRentForm(o) {
     var promos = (SC.board.promos || []).filter(function (p) { return p.active || p.promoId === f.promoId; });
     promoCtl.set(f.promoId, [{ value: '', label: 'None' }].concat(promos.map(function (p) {
       var ok = f.plan === 'DAY' && f.days >= p.minDays || p.minDays === 0;
-      return { value: p.promoId, label: p.name, sub: (p.type === 'PCT' ? p.amount + ' % off' : money(p.amount) + ' THB off') + (p.minDays ? ' · from ' + p.minDays + ' days' : ''), disabled: !ok };
+      return { value: p.promoId, label: p.name, sub: (p.type === 'PCT' ? p.amount + ' % off' : p.type === 'DAY' ? money(p.amount) + ' THB off every day' : money(p.amount) + ' THB off') + (p.minDays ? ' · from ' + p.minDays + ' days' : ''), disabled: !ok };
     })));
     var due = scDue(f.plan, f.days, o, expected()), line = '', price = '';
     if (f.plan === 'HOUR') {
@@ -4830,7 +4870,7 @@ function scReturnForm(r) {
     var c = scoCharge(scCfg().rates, { size: r.size, plan: r.plan, days: r.days, outAt: r.outAt, backAt: f.back }, scCfg().best), days = c.plan === 'DAY' ? c.days : 0;
     var promos = (SC.board.promos || []).filter(function (p) { return p.active || p.promoId === f.promoId; });
     promoCtl.set(f.promoId || '', [{ value: '', label: 'None' }].concat(promos.map(function (p) {
-      return { value: p.promoId, label: p.name, sub: (p.type === 'PCT' ? p.amount + ' % off' : money(p.amount) + ' THB off') + (p.minDays ? ' · from ' + p.minDays + ' days' : ''), disabled: p.minDays > days && p.minDays !== 0 };
+      return { value: p.promoId, label: p.name, sub: (p.type === 'PCT' ? p.amount + ' % off' : p.type === 'DAY' ? money(p.amount) + ' THB off every day' : money(p.amount) + ' THB off') + (p.minDays ? ' · from ' + p.minDays + ' days' : ''), disabled: p.minDays > days && p.minDays !== 0 };
     })));
     var p = scPromo(f.promoId), disc = scoDiscount(p, c.price, days), total = c.price - disc;
     var bad = scMs(f.back) < scMs(r.outAt);
@@ -4934,17 +4974,24 @@ function scCancel(r, force) {
 
 function scSwap(r) {
   var free = SC.board.scooters.filter(function (s) { return s.no !== r.scooterNo && scTile(s).k === 'FREE'; });
-  var m = openModal('<h3>Swap scooter #' + esc(r.scooterNo) + '</h3><p class="sub">The rental moves to another scooter (e.g. a breakdown). Time and rate stay; a different size uses that size’s rates from now.</p>' +
+  var m = openModal('<h3>Swap scooter #' + esc(r.scooterNo) + '</h3><p class="sub">The rental moves to another scooter: same rental, same start time.</p>' +
+    '<div class="field"><span>Why?</span><div class="tf-dir" id="swWhyK"><button type="button" data-w="BROKEN" class="on">' + IC('x') + '<span><b>Scooter problem</b><small>guest keeps the ' + esc(r.size) + ' cc price</small></span></button>' +
+      '<button type="button" data-w="WISH">' + IC('guest') + '<span><b>Guest wants another</b><small>the new scooter’s price</small></span></button></div></div>' +
     '<div class="field"><span>New scooter</span><div id="swNo"></div></div>' +
-    '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="swOff" checked><i></i></span>Put #' + esc(r.scooterNo) + ' out of service</label>' +
-    '<input class="input" id="swWhy" maxlength="120" placeholder="Why? e.g. flat tyre, does not start"><p class="err" id="swErr"></p>' +
+    '<label class="field" id="swWhyF"><span>#' + esc(r.scooterNo) + ' goes out of service: what is wrong? <small class="th">required</small></span><input class="input" id="swWhy" maxlength="120" placeholder="e.g. flat tyre, does not start"></label><p class="err" id="swErr"></p>' +
     '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="swGo">Swap</button></div>');
   var ctl = dd(m.box.querySelector('#swNo'), { value: '', placeholder: free.length ? 'Choose' : 'No scooter is free', options: free.map(function (s) { return { value: s.no, label: '#' + s.no + ' · ' + s.size + ' cc', sub: s.plate }; }) });
+  var kind = 'BROKEN';
+  m.box.querySelector('#swWhyK').onclick = function (e) {
+    var x = e.target.closest('[data-w]'); if (!x) return; kind = x.dataset.w;
+    m.box.querySelectorAll('#swWhyK button').forEach(function (y) { y.classList.toggle('on', y === x); });
+    m.box.querySelector('#swWhyF').hidden = kind !== 'BROKEN';
+  };
   m.box.querySelector('#swGo').onclick = function () {
-    var off = m.box.querySelector('#swOff').checked, why = m.box.querySelector('#swWhy').value.trim();
+    var off = kind === 'BROKEN', why = m.box.querySelector('#swWhy').value.trim();
     if (!ctl.value) { m.box.querySelector('#swErr').textContent = 'Choose the new scooter.'; return; }
-    if (off && !why) { m.box.querySelector('#swErr').textContent = 'Say why #' + r.scooterNo + ' is out of service.'; return; }
-    act(function () { return api('swapScooter', r.rentalId, ctl.value, off ? why : ''); }, this, 'Saving...').then(function () { m.close(); scAfter('Swapped to #' + ctl.value + '.'); }).catch(function (e) { m.box.querySelector('#swErr').textContent = e.message; });
+    if (off && why.length < 3) { m.box.querySelector('#swErr').textContent = 'Say what is wrong with #' + r.scooterNo + '.'; m.box.querySelector('#swWhy').focus(); return; }
+    act(function () { return api('swapScooter', r.rentalId, ctl.value, off ? why : '', kind); }, this, 'Saving...').then(function () { m.close(); scAfter('Swapped to #' + ctl.value + '.'); }).catch(function (e) { m.box.querySelector('#swErr').textContent = e.message; });
   };
 }
 
@@ -4954,17 +5001,15 @@ function scScooterInfo(s) {
   var m = openModal('<div class="dt-head"><div><h3>Scooter #' + esc(s.no) + ' · ' + esc(s.size) + ' cc</h3><p class="th-big">' + esc(s.plate || 'no plate number yet') + '</p></div><span class="pill ' + (t.k === 'OFF' ? 'done' : 'rs') + '">' + (t.k === 'OFF' ? 'Out of service' : 'Available') + '</span></div>' +
     (t.k === 'OFF' ? '<p class="form-warn">' + esc(s.offReason || '') + (s.offBy ? ' · ' + esc(s.offBy) + ' ' + esc(String(s.offAt || '').replace('T', ' ').slice(5, 16)) : '') + '</p>' : '') +
     (t.next ? '<p class="sub">Next reservation: ' + esc(scWhen(t.next.outAt) + ' · ' + scWho(t.next)) + '</p>' : '') +
-    (staff ? '<div class="sf-pair"><label class="field"><span>Plate number</span><input class="input" id="siPlate" maxlength="20" value="' + esc(s.plate || '') + '" placeholder="e.g. 1กข 1234 กระบี่"></label>' +
-      (t.k === 'OFF' ? '<div class="field"><span>&nbsp;</span><button class="btn" id="siOn">' + IC('check') + 'Back in service</button></div>' :
-        '<label class="field"><span>Out of service (why)</span><input class="input" id="siWhy" maxlength="120" placeholder="e.g. repair, flat tyre"></label>') + '</div>' : '') +
+    (staff && t.k !== 'OFF' ? '<label class="field"><span>Out of service: why? <small class="th">required to put it out of service</small></span><input class="input" id="siWhy" maxlength="120" placeholder="e.g. repair, flat tyre, does not start"></label>' : '') +
     '<div class="hist" id="siHist"><p class="sub">Loading the last rentals…</p></div><p class="err" id="siErr"></p>' +
-    '<div class="foot">' + (staff && t.k !== 'OFF' ? '<button class="btn" id="siOff">Put out of service</button><button class="btn" id="siSave">Save plate</button><button class="btn primary" id="siRent">' + IC('plus') + 'Rent #' + esc(s.no) + '</button>'
-      : staff ? '<button class="btn" id="siSave">Save plate</button>' : '') + '<button class="btn" data-close>Close</button></div>', { wide: true });
+    '<div class="foot">' + (staff && t.k !== 'OFF' ? '<button class="btn" id="siOff" disabled>Put out of service</button><button class="btn primary" id="siRent">' + IC('plus') + 'Rent #' + esc(s.no) + '</button>'
+      : staff ? '<button class="btn" id="siOn">' + IC('check') + 'Back in service</button>' : '') + '<button class="btn" data-close>Close</button></div>', { wide: true });   // 2.12.3 plates: Admin › Scooter settings
   var q = function (x) { return m.box.querySelector(x); };
   function save(p, btn, msg) { act(function () { return api('saveScooter', Object.assign({ scooterNo: s.no }, p)); }, btn, 'Saving...').then(function () { m.close(); scAfter(msg); }).catch(function (e) { q('#siErr').textContent = e.message; }); }
-  if (q('#siSave')) q('#siSave').onclick = function () { save({ plate: q('#siPlate').value }, this, 'Plate saved.'); };
-  if (q('#siOn')) q('#siOn').onclick = function () { save({ status: 'OK', plate: q('#siPlate').value }, this, '#' + s.no + ' is back in service.'); };
-  if (q('#siOff')) q('#siOff').onclick = function () { var w = q('#siWhy').value.trim(); if (!w) { q('#siErr').textContent = 'Say why it is out of service.'; q('#siWhy').focus(); return; } save({ status: 'OFF', offReason: w, plate: q('#siPlate').value }, this, '#' + s.no + ' is out of service.'); };
+  if (q('#siOn')) q('#siOn').onclick = function () { save({ status: 'OK' }, this, '#' + s.no + ' is back in service.'); };
+  if (q('#siWhy')) q('#siWhy').addEventListener('input', function () { q('#siOff').disabled = this.value.trim().length < 3; });
+  if (q('#siOff')) q('#siOff').onclick = function () { var w = q('#siWhy').value.trim(); if (w.length < 3) { q('#siErr').textContent = 'Say why it is out of service.'; q('#siWhy').focus(); return; } save({ status: 'OFF', offReason: w }, this, '#' + s.no + ' is out of service.'); };
   if (q('#siRent')) q('#siRent').onclick = function () { m.close(); scRentForm({ no: s.no }); };
   var T = scTxt(scNow()).slice(0, 10);
   apiQuiet('getScooterHistory', addDays(T, -90), addDays(T, 90), s.no).then(function (rows) {
@@ -4976,7 +5021,7 @@ function scScooterInfo(s) {
 }
 
 function scShowLog(r, host, btn) {
-  var L = { RENT: 'Rented', RESERVE: 'Reserved', START: 'Picked up', EXTEND: 'Extended', EDIT: 'Changed', SWAP: 'Swapped', RETURN: 'Returned', POSTED: 'Posted / paid', CANCEL: 'Cancelled' };
+  var L = { ROOM: 'Room changed', CORRECT: 'Price corrected', NIGHT_RETURN: 'Returned to Security', RENT: 'Rented', RESERVE: 'Reserved', START: 'Picked up', EXTEND: 'Extended', EDIT: 'Changed', SWAP: 'Swapped', RETURN: 'Returned', POSTED: 'Posted / paid', CANCEL: 'Cancelled' };
   act(function () { return api('getScooterLog', r.rentalId); }, btn, 'Loading...').then(function (list) {
     host.innerHTML = '<ul class="histlist">' + list.map(function (x) { return '<li><span class="hw">' + esc(String(x.at).replace('T', ' ').slice(5, 16)) + '</span><b>' + esc(L[x.action] || x.action) + '</b> · ' + esc(x.byUser) + (x.detail ? '<small>' + esc(x.detail) + '</small>' : '') + '</li>'; }).join('') + '</ul>';
   }).catch(function () {});
@@ -4987,7 +5032,7 @@ function scUnposted() {
   var list = (SC.board.unposted || []).slice().sort(function (a, b) { return a.backAt < b.backAt ? -1 : 1; });
   var m = openModal('<h3>Not posted yet</h3><p class="sub">Charge the room in the PMS (or take the cash), then tick it here.</p><div class="qf">' + list.map(function (r) {
     return '<div class="qf-row" data-id="' + esc(r.rentalId) + '"><span class="qf-t">' + esc(scWhen(r.backAt)) + '</span><span class="qf-g"><b>' + esc(scWho(r)) + '</b> #' + esc(r.scooterNo) + ' · ' + esc(r.chargedAs) +
-      '<small>' + (r.payment === 'CAS' ? 'Cash' : 'Room') + ' · ' + money(r.total) + ' THB' + (r.posted ? ' · already posted ' + money(r.postedAmount) + ', still ' + money(scToPost(r)) : '') + ' · back to ' + esc(r.returnedBy) + '</small></span>' +
+      '<small>' + (r.payment === 'CAS' ? 'Cash' : 'Room') + ' · ' + money(r.total) + ' THB' + (r.posted ? ' · already posted ' + money(r.postedAmount) + (scToPost(r) < 0 ? ', corrected: refund / reduce ' + money(-scToPost(r)) + ' in the ' + (r.payment === 'CAS' ? 'cash' : 'PMS') : ', still ' + money(scToPost(r))) : '') + ' · back to ' + esc(r.returnedBy) + '</small></span>' +
       '<button type="button" class="btn sm primary" data-post>' + (r.payment === 'CAS' ? 'Cash received' : 'Posted in PMS') + '</button></div>';
   }).join('') + '</div><div class="foot"><button class="btn" data-close>Close</button></div>', { wide: true });
   m.box.querySelector('.qf').onclick = function (e) {
@@ -4998,20 +5043,43 @@ function scUnposted() {
 }
 
 /* ---------- history and report ---------- */
+/* 2.12.3 history: one block per rental (no sideways scrolling); used in the Scooters page (window) and Accounting › Scooters (page) */
 function scHistory() {
-  var T = scTxt(scNow()).slice(0, 10), f = { from: T.slice(0, 8) + '01', to: T };
-  var m = openModal('<h3>Scooter history and report</h3><div class="filters sc-hf"><div class="field"><span>From</span><button type="button" class="dd-btn" id="hfFrom"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+  var m = openModal('<h3>Scooter history and report</h3><div id="hfHost"></div><div class="foot"><button class="btn" data-close>Close</button></div>', { wide: true, cls: 'sc-hist' });
+  scHistoryInto(m.box.querySelector('#hfHost'), m.box.querySelector('#hfHost'));
+}
+function scHistoryInto(host, toolsHost) {
+  var T = state.boot.today, f = SC_HF || (SC_HF = { from: T.slice(0, 8) + '01', to: T, only: '' }), rows = [];
+  var tools = '<div class="filters sc-hf"><div class="field"><span>From</span><button type="button" class="dd-btn" id="hfFrom"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
     '<div class="field"><span>To</span><button type="button" class="dd-btn" id="hfTo"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
-    '<button class="btn sm" id="hfCsv">' + IC('list') + 'Excel (.csv)</button></div><div id="hfSum" class="sc-sum"></div><div class="scroll-x" id="hfBox" style="min-height:120px"></div>' +
-    '<div class="foot"><button class="btn" data-close>Close</button></div>', { wide: true });
-  var q = function (x) { return m.box.querySelector(x); }, rows = [];
+    '<button class="btn sm" id="hfCsv">' + IC('list') + 'Excel (.csv)</button></div>';
+  if (toolsHost === host) host.innerHTML = tools + '<div id="hfSum" class="sc-sum"></div><div class="chips" id="hfF"></div><div id="hfBox" class="sc-hlist" style="min-height:120px;position:relative"></div>';
+  else { toolsHost.innerHTML = tools; host.innerHTML = '<div id="hfSum" class="sc-sum"></div><div class="chips" id="hfF"></div><div id="hfBox" class="sc-hlist" style="min-height:120px;position:relative"></div>'; }
+  var q = function (x) { return document.querySelector(x); };
   function dates() { q('#hfFrom .v').textContent = fmtDate(f.from); q('#hfTo .v').textContent = fmtDate(f.to); }
   q('#hfFrom').onclick = function () { datePicker(this, f.from, function (d) { f.from = d; if (f.to < d) f.to = d; dates(); load(); }); };
   q('#hfTo').onclick = function () { datePicker(this, f.to, function (d) { f.to = d; if (f.from > d) f.from = d; dates(); load(); }); };
-  var head = ['Out', 'Back', 'Scooter', 'Guest', 'Rate', 'Charged as', 'Before promotion', 'Promotion', 'Discount', 'Total THB', 'Payment', 'Posted / paid', 'Status', 'By'];
+  var head = ['Out', 'Back', 'Scooter', 'Guest', 'Rate', 'Charged as', 'Before promotion', 'Promotion', 'Discount', 'Total THB', 'Payment', 'Posted / paid', 'Status', 'By', 'Corrected'];
   function line(r) { return [scWhen(r.outAt), r.backAt ? scWhen(r.backAt) : '', '#' + (r.scooterNo || 'any') + ' ' + r.size + ' cc', scWho(r) + (r.guestName && r.roomNo ? ' ' + r.guestName : ''), scPlanTxt(r), r.chargedAs || '',
-    r.status === 'RETURNED' ? r.base : '', r.promoName || '', r.discount || '', r.status === 'RETURNED' ? r.total : '', r.payment === 'CAS' ? 'Cash' : 'Room', r.posted ? 'yes' : '', r.status.toLowerCase(), r.returnedBy || r.startedBy || r.staffUser]; }
+    r.status === 'RETURNED' ? r.base : '', r.promoName || '', r.discount || '', r.status === 'RETURNED' ? r.total : '', r.payment === 'CAS' ? 'Cash' : 'Room', r.posted ? 'yes' : '', r.status.toLowerCase(), r.returnedBy || r.startedBy || r.staffUser, r.fixBy ? r.fixBy + ': ' + r.fixReason : '']; }
   q('#hfCsv').onclick = function () { downloadCsv('scooters_' + f.from + '_' + f.to + '.csv', head, rows.map(line)); };
+  var FL = [['', 'All'], ['ret', 'Returned'], ['out', 'Out now'], ['nopost', 'Not posted'], ['promo', 'With promotion'], ['fix', 'Corrected'], ['cancel', 'Cancelled']];
+  var pick = function (r) { return !f.only || (f.only === 'ret' ? r.status === 'RETURNED' : f.only === 'out' ? r.status === 'OUT' : f.only === 'nopost' ? scToPost(r) !== 0 : f.only === 'promo' ? !!r.promoName : f.only === 'fix' ? !!r.fixBy : r.status === 'CANCELLED'); };
+  function draw() {
+    var list = rows.filter(pick);
+    q('#hfF').innerHTML = FL.map(function (x) { return '<button type="button" class="chip-btn' + (f.only === x[0] ? ' on' : '') + '" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+    q('#hfF').onclick = function (e) { var b = e.target.closest('[data-f]'); if (b) { f.only = b.dataset.f; draw(); } };
+    q('#hfBox').innerHTML = list.length ? list.map(function (r, i) {
+      var ret = r.status === 'RETURNED', tp = scToPost(r);
+      return '<button type="button" class="sc-hrow' + (r.status === 'CANCELLED' ? ' off' : '') + '" data-i="' + rows.indexOf(r) + '">' +
+        '<span class="h1"><b>' + esc(scWho(r)) + '</b><small>' + esc(r.guestName && r.roomNo ? r.guestName : '') + '</small><small>#' + esc(r.scooterNo || 'any') + ' · ' + esc(r.size) + ' cc</small></span>' +
+        '<span class="h2"><b>' + esc(scWhen(r.outAt)) + (r.backAt ? ' → ' + esc(scWhen(r.backAt)) : '') + '</b><small>' + esc(scPlanTxt(r)) + (r.chargedAs ? ' · charged as ' + esc(r.chargedAs) : '') + '</small>' +
+          (r.promoName ? '<small class="pr">' + esc(r.promoName) + ' −' + money(r.discount) + ' THB</small>' : '') + (r.fixBy ? '<small class="fx">Corrected by ' + esc(r.fixBy) + ': ' + esc(r.fixReason) + '</small>' : '') + '</span>' +
+        '<span class="h3">' + (ret ? '<b>' + money(r.total) + ' THB</b>' + (r.discount ? '<small>before ' + money(r.base) + '</small>' : '') : '<b class="st">' + esc(r.status === 'OUT' ? 'Out' : r.status.toLowerCase()) + '</b>') +
+          '<small>' + (r.payment === 'CAS' ? 'Cash' : 'Room') + (ret ? (tp === 0 ? ' · posted ✓' : tp < 0 ? ' · refund ' + money(-tp) : ' · not posted') : '') + '</small></span></button>';
+    }).join('') : '<p class="sub">No rentals in these dates.</p>';
+    q('#hfBox').onclick = function (e) { var b = e.target.closest('[data-i]'); if (b) scRentalCard(rows[+b.dataset.i], load); };
+  }
   function load() {
     var done = secLoad(q('#hfBox'), 'load', 'Loading');
     apiQuiet('getScooterHistory', f.from, f.to, '').then(function (list) {
@@ -5020,12 +5088,68 @@ function scHistory() {
       var room = ret.filter(function (r) { return r.payment !== 'CAS'; }), cash = ret.filter(function (r) { return r.payment === 'CAS'; });
       q('#hfSum').innerHTML = '<div class="com-card"><span>Rentals returned</span><strong>' + ret.length + '</strong></div><div class="com-card"><span>Room</span><strong>' + money(sum(room, 'total')) + ' THB</strong></div>' +
         '<div class="com-card"><span>Cash</span><strong>' + money(sum(cash, 'total')) + ' THB</strong></div><div class="com-card"><span>Discounts</span><strong>' + money(sum(ret, 'discount')) + ' THB</strong></div>' +
-        '<div class="com-card"><span>Not posted yet</span><strong>' + ret.filter(function (r) { return scToPost(r) > 0; }).length + '</strong></div>';
-      q('#hfBox').innerHTML = list.length ? '<table class="data"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (r) {
-        return '<tr>' + line(r).map(function (c, i) { return '<td' + (i === 9 ? ' class="mono"' : '') + '>' + esc(typeof c === 'number' ? money(c) : c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="sub">No rentals in these dates.</p>';
+        '<div class="com-card"><span>Not posted yet</span><strong>' + ret.filter(function (r) { return scToPost(r) !== 0; }).length + '</strong></div>';
+      draw();
     }).catch(function (e) { q('#hfBox').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }).then(done);
   }
   dates(); load();
+}
+var SC_HF = null;
+/** 2.12.3 one finished rental: details, Change room (Senior GSA / FO Manager), Correct price (Correct scooter charges). */
+function scRentalCard(r, after) {
+  var ret = r.status === 'RETURNED', canRoom = ret && hasMod('SPASENIOR') && can('STAFF'), canFix = ret && hasMod('SCOFIX'), tp = scToPost(r);
+  var kv = [['Scooter', '#' + (r.scooterNo || 'any') + ' · ' + r.size + ' cc' + (r.swapWhy ? ' · swapped (' + r.swapWhy.toLowerCase().replace('broken', 'scooter problem').replace('wish', 'guest wish') + ')' : '')], ['Guest', [scWho(r), r.roomNo ? r.guestName : ''].filter(Boolean).join(' · ')],
+    ['Out → back', scWhen(r.outAt) + (r.backAt ? ' → ' + scWhen(r.backAt) : '') + (r.nightAt ? ' (to Security ' + r.nightBy + ')' : '') + (r.backReason ? ' · ' + r.backReason : '')],
+    ['Rate', scPlanTxt(r) + (r.chargedAs ? ' · charged as ' + r.chargedAs : '')],
+    ret ? ['Charge', money(r.base) + ' THB' + (r.discount ? ' − ' + money(r.discount) + ' (' + (r.promoName || 'discount') + ')' : '') + ' = ' + money(r.total) + ' THB'] : null,
+    ['Payment', (r.payment === 'CAS' ? 'Cash' : 'Room') + (r.posted ? ' · posted ' + money(r.postedAmount) + ' THB by ' + r.postedBy : ' · not posted') + (tp < 0 ? ' · refund / reduce ' + money(-tp) : tp > 0 && r.posted ? ' · still ' + money(tp) : '')],
+    r.fixBy ? ['Corrected', r.fixBy + ' · ' + String(r.fixAt).replace('T', ' ').slice(0, 16) + ' · ' + r.fixReason] : null].filter(Boolean);
+  var m = openModal('<div class="dt-head"><div><h3>' + esc(scWho(r)) + ' · #' + esc(r.scooterNo || 'any') + '</h3><p class="th-big">' + esc(scWhen(r.outAt)) + '</p></div><span class="pill ' + (ret ? 'done' : 'rs') + '">' + esc(r.status.toLowerCase()) + '</span></div>' +
+    '<div class="kv">' + kv.map(function (x) { return '<span>' + x[0] + '</span><b>' + esc(x[1]) + '</b>'; }).join('') + '</div><div id="rcMini"></div><div class="hist" id="rcHist"></div>' +
+    '<div class="foot dt-foot"><span class="party-acts">' + (canRoom ? '<button class="btn sm" data-a="room">' + IC('door') + 'Change room</button>' : '') +
+      (canFix ? '<button class="btn sm" data-a="fix">' + IC('edit') + 'Correct price</button>' : '') + '<button class="btn sm" data-a="hist">' + IC('list') + 'History</button></span><button class="btn" data-close>Close</button></div>', { wide: true });
+  var q = function (x) { return m.box.querySelector(x); };
+  q('.party-acts').onclick = function (e) {
+    var b = e.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'hist') return scShowLog(r, q('#rcHist'), b);
+    if (b.dataset.a === 'room') {
+      q('#rcMini').innerHTML = '<div class="sf-pair" style="margin-top:12px"><label class="field"><span>New room</span><input class="input" id="rcRoom" maxlength="20" inputmode="numeric" value="' + esc(r.roomNo) + '"></label>' +
+        '<label class="field"><span>Guest name</span><input class="input" id="rcName" maxlength="80" value="' + esc(r.guestName) + '"></label></div>' +
+        (r.posted && r.payment !== 'CAS' ? '<p class="form-warn">Posted to Room ' + esc(r.roomNo) + ': move the charge in the PMS too.</p>' : '') + '<p class="err" id="rcE"></p><button class="btn primary" id="rcGo">Save room</button>';
+      q('#rcRoom').focus();
+      q('#rcGo').onclick = function () {
+        act(function () { return api('changeScooterRoom', r.rentalId, q('#rcRoom').value.trim(), q('#rcName').value.trim()); }, this, 'Saving...').then(function (x) {
+          m.close(); toast('Room changed.' + (x.moved ? ' Move the charge in the PMS too.' : '')); if (after) after(); if (state.view === 'scooter') scLoad(true);
+        }).catch(function (er) { q('#rcE').textContent = er.message; });
+      };
+    }
+    if (b.dataset.a === 'fix') {
+      var promos = ((SC && SC.board && SC.board.promos) || []);
+      var go = function (pl) {
+        q('#rcMini').innerHTML = '<div class="field" style="margin-top:12px"><span>Correct to</span><div class="seg" id="rcHow"><button type="button" data-h="P" class="on">Apply / remove a promotion</button><button type="button" data-h="T">Type the right total</button></div></div>' +
+          '<div id="rcP"><div class="field"><span>Promotion</span><div id="rcPromo"></div></div></div><label class="field" id="rcT" hidden><span>Right total (THB)</span><input class="input" id="rcTot" inputmode="decimal" style="max-width:160px"></label>' +
+          '<label class="field"><span>Reason (required, kept in the history)</span><input class="input" id="rcWhy" maxlength="300" placeholder="e.g. GSA forgot the long-stay promotion"></label><p class="th" id="rcNew"></p><p class="err" id="rcE"></p><button class="btn primary" id="rcGo">Save correction</button>';
+        var how = 'P', pid = r.promoId || '';
+        var days = r.plan === 'DAY' ? r.days : (/^(\d+) ×/.exec(r.chargedAs || '') || [0, /^24 hours/.test(r.chargedAs || '') ? 1 : 0])[1] * 1;
+        var opts = [{ value: '', label: 'No promotion' }].concat(pl.map(function (p) { return { value: p.promoId, label: p.name, sub: (p.type === 'PCT' ? p.amount + ' % off' : p.type === 'DAY' ? money(p.amount) + ' THB off every day' : money(p.amount) + ' THB off') + (p.minDays ? ' · from ' + p.minDays + ' days' : ''), disabled: p.minDays > days }; }));
+        var show = function () {
+          var t = how === 'P' ? r.base - scoDiscount(pl.filter(function (p) { return p.promoId === pid; })[0], r.base, days) : parseFloat(q('#rcTot').value);
+          q('#rcNew').textContent = isNaN(t) ? '' : 'New total ' + money(t) + ' THB' + (r.posted ? ' · ' + (t < r.postedAmount ? 'refund / reduce ' + money(r.postedAmount - t) : t > r.postedAmount ? 'post ' + money(t - r.postedAmount) + ' more' : 'nothing to change') + ' in the ' + (r.payment === 'CAS' ? 'cash' : 'PMS') : '');
+        };
+        dd(q('#rcPromo'), { value: pid, options: opts, onChange: function (v) { pid = v; show(); } });
+        q('#rcHow').onclick = function (e) { var x = e.target.closest('[data-h]'); if (!x) return; how = x.dataset.h; q('#rcHow').querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === x); }); q('#rcP').hidden = how !== 'P'; q('#rcT').hidden = how !== 'T'; show(); };
+        q('#rcTot').addEventListener('input', show); show();
+        q('#rcGo').onclick = function () {
+          var body = how === 'P' ? { promoId: pid } : { total: q('#rcTot').value.trim() };
+          act(function () { return api('correctScooterCharge', r.rentalId, body, q('#rcWhy').value.trim()); }, this, 'Saving...').then(function (x) {
+            m.close(); toast('Corrected: ' + money(x.rental.total) + ' THB.' + (x.diff ? ' ' + (x.diff < 0 ? 'Refund / reduce ' + money(-x.diff) : 'Post ' + money(x.diff) + ' more') + ' in the ' + (r.payment === 'CAS' ? 'cash' : 'PMS') + ', then tick it as posted.' : ''));
+            if (after) after();
+          }).catch(function (er) { q('#rcE').textContent = er.message; });
+        };
+      };
+      if (promos.length) go(promos); else apiQuiet('getScooterPromos').then(go).catch(function () { go([]); });
+    }
+  };
 }
 
 /* ---------- Home: To do rows and the card ---------- */
@@ -5090,7 +5214,7 @@ ADMIN.scooter = function (box) {
       var list = SC.board.promos || [];
       $('spBox').innerHTML = list.length ? '<div class="scroll-x"><table class="data"><thead><tr><th>Name</th><th>From days</th><th>Off</th><th>Active</th><th></th></tr></thead><tbody>' + list.map(function (p) {
         return '<tr data-id="' + esc(p.promoId) + '"><td><input class="input" data-k="name" value="' + esc(p.name) + '"></td><td><input class="input" data-k="minDays" value="' + p.minDays + '" inputmode="numeric" style="width:76px"></td>' +
-          '<td><span class="sf-pair tight"><input class="input" data-k="amount" value="' + p.amount + '" inputmode="decimal" style="width:90px"><select class="input" data-k="type" style="width:90px"><option value="THB"' + (p.type === 'THB' ? ' selected' : '') + '>THB</option><option value="PCT"' + (p.type === 'PCT' ? ' selected' : '') + '>%</option></select></span></td>' +
+          '<td><span class="sf-pair tight"><input class="input" data-k="amount" value="' + p.amount + '" inputmode="decimal" style="width:90px"><select class="input" data-k="type" style="width:112px"><option value="THB"' + (p.type === 'THB' ? ' selected' : '') + '>THB</option><option value="PCT"' + (p.type === 'PCT' ? ' selected' : '') + '>%</option><option value="DAY"' + (p.type === 'DAY' ? ' selected' : '') + '>THB / day</option></select></span></td>' +
           '<td><label class="switch-wrap" style="height:auto"><span class="switch"><input type="checkbox" data-k="active"' + (p.active ? ' checked' : '') + '><i></i></span></label></td><td><button class="btn sm" data-save>Save</button></td></tr>';
       }).join('') + '</tbody></table></div>' : '<p class="sub">No promotions yet. Example: "4 days 100 off", from 4 days, 100 THB.</p>';
       $('spBox').onclick = function (e) {
@@ -5102,7 +5226,7 @@ ADMIN.scooter = function (box) {
     }
     $('spAdd').onclick = function () {
       var m = openModal('<h3>Add promotion</h3><label class="field"><span>Name</span><input class="input" id="npN" maxlength="60" placeholder="4 days 100 off"></label>' +
-        '<div class="sf-pair"><label class="field"><span>From days</span><input class="input" id="npD" inputmode="numeric" value="4"></label><div class="field"><span>Off</span><span class="sf-pair tight"><input class="input" id="npA" inputmode="decimal" value="100"><select class="input" id="npT"><option value="THB">THB</option><option value="PCT">%</option></select></span></div></div>' +
+        '<div class="sf-pair"><label class="field"><span>From days</span><input class="input" id="npD" inputmode="numeric" value="4"></label><div class="field"><span>Off</span><span class="sf-pair tight"><input class="input" id="npA" inputmode="decimal" value="100"><select class="input" id="npT"><option value="THB">THB</option><option value="PCT">%</option><option value="DAY">THB / day</option></select></span></div></div>' +
         '<p class="err" id="npE"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="npGo">Add</button></div>');
       m.box.querySelector('#npGo').onclick = function () {
         var g = function (id) { return m.box.querySelector(id).value; };
@@ -5369,8 +5493,10 @@ var GUIDE_EN = {
         'Typing a return time more than 30 minutes before now (no Security record) needs a reason, e.g. "security photo 22:10". It is kept in the history.'] }] },
     { id: 'other', who: 'gsa', h: 'Also', b: [
       { ul: ['**Extend / change**: more days or a later time back.',
-        '**Swap scooter** (breakdown): the rental moves to another scooter; the old one can go out of service.',
-        '**Out of service** with the reason, and back in service. Plate number: tap the scooter.',
+        '**Swap scooter**: choose why. **Scooter problem**: the guest keeps the price of the size rented and the old scooter goes out of service (what is wrong is required). **Guest wants another**: the new scooter\'s price.',
+        'Tap a scooter: **Put out of service** (the reason is required) or **Back in service**. Plate numbers: Admin › Scooter settings.',
+        'Promotion **THB off every day** (e.g. Long stay: 100 THB a day from 3 days; 125 cc 4 days = 1,600 − 400 = 1,200): choose it in the rental form.',
+        'After the return: **History and report** › tap a rental › **Change room** (Senior GSA, Front Office Manager; if it was posted, move the charge in the PMS too) or **Correct price** (Front Office Manager, Accounting Manager; reason required, also in Accounting › Scooters).',
         '**History** per rental and per scooter; ⋯ › **History and report** (Room and Cash totals, not posted, Excel).'] }] },
     { id: 'cancel', who: 'gsa', h: 'Cancelling a scooter', b: [
       { tb: [['Situation', 'What to do'],
@@ -5399,7 +5525,7 @@ var GUIDE_EN = {
       { ol: ['**New trip** › **Airport transfer** or **Van · other route**.',
         'Direction: **Arrival** (airport → resort) or **Departure** (resort → airport); for other routes **From resort** or **To resort**. Then the airport or route and the date.',
         'Airport: flight number, landing / take-off time and airline (GEM picks the airline from the flight number, e.g. FD = Thai AirAsia; **Other** to type it). Arrivals: the pick-up time is the landing time. Departures: GEM suggests the pick-up time before the flight (Krabi 4 h, Phuket 5.5 h): change it if needed.',
-        'Guests: adults, children 4-12, infants 0-3 = PAX. A van takes 6 PAX (7 only if the vendor agrees).',
+        'Guests: adults, children 4-12, infants 0-3. **The price counts adults only** (children 0-12 ride free but take a seat): Selling 1-4 adults or 5-8 adults. A van has 8 seats (6 with big bags). Tick **All Thai passengers** when every adult is Thai (the vendor\'s Thai price).',
         'Children or infants: ask the guest how many **car seats** of each kind (forward-facing, rear-facing, booster). GEM shows the total; never more seats than children + infants.',
         'Guest name (for the name sign), room, hotel, phone, bags and the **Request** box for the driver (e.g. stroller, pick up at Rayavadee), as far as you know them.',
         'Payment: **Room**, **Cash** or **Included**. **Save and send to vendor**.'] }] },
@@ -5498,7 +5624,7 @@ var GUIDE_EN = {
   ] },
   accounting: { tab: 'Accounting', title: 'Accounting', intro: 'Spa commission, voucher history, the PMS check and scooter money.', s: [
     { id: 'page', who: 'all', h: 'The Accounting page', b: [
-      'Choose the service at the top, then its tab:', { ul: ['**Spa**: Spa commission · Voucher history · PMS check · Commission settings.', '**Transport**: Voucher history (check the POS bills) · Statement check (the vendor invoice, See net prices).'] },
+      'Choose the service at the top, then its tab:', { ul: ['**Spa**: Spa commission · Voucher history · PMS check · Commission settings.', '**Scooters**: Rentals and corrections (Correct price: Front Office Manager, Accounting Manager).', '**Transport**: Voucher history (check the POS bills) · Statement check (the vendor invoice, See net prices).'] },
       'Activities will get its own group when it is built.'] },
     { id: 'commission', who: 'all', h: 'Spa commission (every 15 days)', b: [
       { ol: ['Choose the period with ‹ › (1–15 and 16–end of the month, by treatment date).',
@@ -5683,8 +5809,10 @@ var GUIDE_TH = {
         'ถ้าพิมพ์เวลาคืนเร็วกว่าตอนนี้เกิน 30 นาที (ไม่มีบันทึกจาก รปภ.) ต้องใส่เหตุผล เช่น "รูปจาก รปภ. 22:10" ระบบเก็บไว้ในประวัติ'] }] },
     { id: 'other', who: 'gsa', h: 'อื่น ๆ', b: [
       { ul: ['**Extend / change**: เพิ่มวัน หรือเลื่อนเวลาคืน',
-        '**Swap scooter** (รถเสีย): ย้ายการเช่าไปรถคันอื่น คันเดิมตั้งเป็นงดใช้งานได้',
-        '**Out of service** พร้อมเหตุผล และนำกลับมาใช้งาน เลขทะเบียน: แตะที่รถ',
+        '**Swap scooter**: เลือกเหตุผล **Scooter problem** (รถมีปัญหา): แขกจ่ายราคาเท่าขนาดเดิม คันเดิมตั้งเป็นงดใช้งาน (ต้องใส่ว่าเสียอะไร) **Guest wants another** (แขกอยากเปลี่ยนเอง): ใช้ราคาของคันใหม่',
+        'แตะที่รถ: **Put out of service** (ต้องใส่เหตุผล) หรือ **Back in service** เลขทะเบียน: Admin › Scooter settings',
+        'โปรโมชั่น **ลดทุกวัน** (เช่น Long stay ลดวันละ 100 บาท ตั้งแต่ 3 วัน; 125 cc 4 วัน = 1,600 − 400 = 1,200) เลือกในฟอร์มเช่า',
+        'หลังคืนรถ: **History and report** › แตะรายการ › **Change room** (Senior GSA, ผู้จัดการแผนกต้อนรับ; ถ้าลงบิลแล้วต้องย้ายใน PMS ด้วย) หรือ **Correct price** (ผู้จัดการแผนกต้อนรับ, ผู้จัดการฝ่ายบัญชี; ต้องใส่เหตุผล มีใน Accounting › Scooters ด้วย)',
         '**History** ของแต่ละการเช่าและแต่ละคัน; ⋯ › **History and report** (ยอดลงห้องและเงินสด ยังไม่ลงบิล Excel)'] }] },
     { id: 'cancel', who: 'gsa', h: 'การยกเลิกรถ', b: [
       { tb: [['สถานการณ์', 'สิ่งที่ต้องทำ'],
@@ -5713,7 +5841,7 @@ var GUIDE_TH = {
       { ol: ['**New trip** › **Airport transfer** หรือ **Van · other route**',
         'ทิศทาง: **Arrival** (สนามบิน → รีสอร์ท) หรือ **Departure** (รีสอร์ท → สนามบิน) เส้นทางอื่น: **From resort** หรือ **To resort** แล้วเลือกสนามบินหรือเส้นทาง และวันที่',
         'สนามบิน: เลขเที่ยวบิน เวลาเครื่องลง / ขึ้น และสายการบิน (GEM เลือกสายการบินจากเลขเที่ยวบินให้ เช่น FD = Thai AirAsia เลือก **Other** เพื่อพิมพ์เอง) ขามา: เวลารับ = เวลาเครื่องลง ขาไป: GEM แนะนำเวลารับก่อนเที่ยวบิน (กระบี่ 4 ชม. ภูเก็ต 5.5 ชม.) แก้ได้ถ้าจำเป็น',
-        'แขก: ผู้ใหญ่ เด็ก 4-12 ปี ทารก 0-3 ปี = PAX รถตู้หนึ่งคันรับได้ 6 PAX (7 เฉพาะเมื่อผู้ให้บริการตกลง)',
+        'แขก: ผู้ใหญ่ เด็ก 4-12 ปี ทารก 0-3 ปี **ราคาคิดเฉพาะผู้ใหญ่** (เด็ก 0-12 ปีไม่คิดเงินแต่นับที่นั่ง): ราคา 1-4 คน หรือ 5-8 คน รถตู้มี 8 ที่นั่ง (6 ที่ถ้ากระเป๋าใหญ่) ติ๊ก **All Thai passengers** เมื่อผู้ใหญ่ทุกคนเป็นคนไทย (ราคาคนไทยของผู้ให้บริการ)',
         'มีเด็กหรือทารก: ถามแขกว่าต้องการ **คาร์ซีท** แต่ละแบบกี่ตัว (หันหน้า หันหลัง บูสเตอร์) GEM แสดงจำนวนรวม และไม่เกินจำนวนเด็กและทารก',
         'ชื่อแขก (สำหรับป้ายชื่อ) ห้อง โรงแรม เบอร์โทร กระเป๋า และช่อง **Request** ถึงคนขับ (เช่น รถเข็นเด็ก รับที่ Rayavadee) เท่าที่ทราบ',
         'การชำระ: **Room** **Cash** หรือ **Included** แล้วกด **Save and send to vendor**'] }] },
@@ -5812,7 +5940,7 @@ var GUIDE_TH = {
   ] },
   accounting: { tab: 'บัญชี', title: 'บัญชี', intro: 'ค่าคอมมิชชั่นสปา ประวัติวอเชอร์ การตรวจกับ PMS และเงินค่าเช่ารถ', s: [
     { id: 'page', who: 'all', h: 'หน้าบัญชี', b: [
-      'เลือกบริการด้านบน แล้วเลือกแท็บ:', { ul: ['**Spa**: Spa commission · Voucher history · PMS check · Commission settings', '**Transport**: Voucher history (ตรวจบิล POS) · Statement check (ใบแจ้งหนี้ผู้ให้บริการ, See net prices)'] },
+      'เลือกบริการด้านบน แล้วเลือกแท็บ:', { ul: ['**Spa**: Spa commission · Voucher history · PMS check · Commission settings', '**Scooters**: Rentals and corrections (Correct price: ผู้จัดการแผนกต้อนรับ, ผู้จัดการฝ่ายบัญชี)', '**Transport**: Voucher history (ตรวจบิล POS) · Statement check (ใบแจ้งหนี้ผู้ให้บริการ, See net prices)'] },
       'กิจกรรม (Activities) จะมีกลุ่มของตัวเองเมื่อสร้างเสร็จ'] },
     { id: 'commission', who: 'all', h: 'ค่าคอมมิชชั่นสปา (ทุก 15 วัน)', b: [
       { ol: ['เลือกรอบด้วย ‹ › (วันที่ 1–15 และ 16–สิ้นเดือน ตามวันที่ทำทรีตเมนต์)',
@@ -5886,6 +6014,7 @@ var GUIDE_TH = {
 
 /* What's new (newest first). g = the guides it belongs to. */
 var GUIDE_NEWS = [
+  { ver: '2.12.3', g: ['start', 'scooter', 'transport', 'accounting'], en: 'Home: To do on the left, services on the right. Scooters: promotion THB off every day, swap with a reason (scooter problem keeps the price), room change and price correction after the return, history without side scrolling, Accounting › Scooters. Vans: price by adults (1-4 / 5-8), children free, 8 seats, All Thai passengers.', th: 'หน้าแรก: สิ่งที่ต้องทำอยู่ซ้าย บริการอยู่ขวา รถจักรยานยนต์: โปรลดทุกวัน เปลี่ยนรถพร้อมเหตุผล (รถเสียใช้ราคาเดิม) เปลี่ยนห้องและแก้ราคาหลังคืนรถ ประวัติไม่ต้องเลื่อนข้าง Accounting › Scooters รถตู้: ราคาตามผู้ใหญ่ (1-4 / 5-8) เด็กไม่คิดเงิน 8 ที่นั่ง All Thai passengers' },
   { ver: '2.12.2', g: ['scooter', 'transport', 'accounting', 'night'], en: 'Security takes scooters back after hours on their phone (Thai, photo required); LINE cards: blue van / yellow taxi, no prices; Not sent to LINE tag; one Island taxi form (phoned or ask in LINE) with time and drop-off place, a card for phoned taxis; PV- / TX- vouchers; guests counted at Done; Accounting grouped by service with Transport voucher history and statement check.', th: 'รปภ. รับรถคืนหลังเคาน์เตอร์ปิดในโทรศัพท์ (ภาษาไทย ต้องถ่ายรูป) การ์ด LINE: รถตู้สีน้ำเงิน แท็กซี่สีเหลือง ไม่แสดงราคา ป้าย Not sent to LINE ฟอร์มแท็กซี่เดียว (โทรแล้ว หรือถามทาง LINE) มีเวลาและสถานที่ส่ง การ์ดสำหรับแท็กซี่ที่โทรเรียก เลขวอเชอร์ PV- / TX- นับแขกตอนกด Done และหน้าบัญชีแบ่งตามบริการ พร้อมประวัติวอเชอร์และตรวจใบแจ้งหนี้รถรับส่ง' },
   { ver: '2.12.1', g: ['transport'], en: 'Transport: POS bill reminder for trips today (Fill in now), arrival / departure cards, airline list, car seats by kind with a total, island taxi direction, Thai replies to the vendor in LINE.', th: 'รถรับส่ง: เตือนลงบิล POS สำหรับทริปวันนี้ (Fill in now) ปุ่มขามา / ขาไป รายชื่อสายการบิน คาร์ซีทแยกแบบพร้อมจำนวนรวม ทิศทางแท็กซี่ และข้อความตอบกลับผู้ให้บริการใน LINE เป็นภาษาไทย' },
   { ver: '2.12.0', g: ['transport', 'start', 'accounting'], en: 'New: Transport with Lanta Jinda: airport and van trips with a LINE confirm, island taxis, POS bills, cancellation fees, the vendor statement; Reservations position.', th: 'ใหม่: รถรับส่งกับลันตาจินดา: รถสนามบินและรถตู้ยืนยันทาง LINE แท็กซี่บนเกาะ บิล POS ค่ายกเลิก ใบสรุปผู้ให้บริการ และตำแหน่ง Reservations' },
@@ -6495,7 +6624,8 @@ function trForm(o) {
       (kind !== 'TAXI' ? '<div class="sf-pair"><label class="field"><span>Hotel</span><input class="input" id="tfHotel" maxlength="80" placeholder="e.g. Rayavadee" value="' + esc(f.hotel) + '"></label>' +
         '<label class="field"><span>Guest phone / WhatsApp</span><input class="input" id="tfPhone" maxlength="30" inputmode="tel" placeholder="e.g. +44 7700 900123" value="' + esc(f.phone) + '"></label></div>' : '') +
       '<div class="field"><span>Guests <small class="th" id="tfPax"></small></span><div class="tf-grid' + (kind === 'TAXI' ? ' three' : '') + '">' +
-        step('adults', 'Adults', f.adults) + step('children', 'Children 4-12', f.children) + step('infants', 'Infants 0-3', f.infants) + (kind !== 'TAXI' ? step('luggage', 'Bags', f.luggage || 0) : '') + '</div></div>' +
+        step('adults', 'Adults', f.adults) + step('children', 'Children 4-12', f.children) + step('infants', 'Infants 0-3', f.infants) + (kind !== 'TAXI' ? step('luggage', 'Bags', f.luggage || 0) : '') + '</div>' +
+        (kind !== 'TAXI' ? '<label class="switch-wrap tf-thai"><span class="switch"><input type="checkbox" id="tfThai"' + (f.allThai === '1' ? ' checked' : '') + '><i></i></span><span>All Thai passengers <small class="th">every adult is Thai (vendor Thai price)</small></span></label>' : '') + '</div>' +
       '<div class="field" id="tfSeatF"><span>Car seats <small class="th" id="tfSeatN"></small></span><div class="tf-grid seats' + (kind === 'TAXI' ? ' three' : '') + '">' +
         step('FWD', 'Forward-facing', f.seats.FWD, ' data-seat="1"') + step('REAR', 'Rear-facing', f.seats.REAR, ' data-seat="1"') + step('BOOSTER', 'Booster', f.seats.BOOSTER, ' data-seat="1"') + '</div></div>' +
       '<label class="field tf-req"><span>Request / note for the driver</span><textarea class="input" id="tfReq" maxlength="400" rows="3" placeholder="e.g. stroller, pick up at Rayavadee">' + esc(f.request) + '</textarea></label>' +
@@ -6539,6 +6669,7 @@ function trForm(o) {
     };
   });
   m.box.querySelectorAll('[data-k]').forEach(function (x) { x.addEventListener('input', draw); });
+  if (q('#tfThai')) q('#tfThai').addEventListener('change', draw);
   function seatTotal() { return val('FWD') + val('REAR') + val('BOOSTER'); }
   function pax() { return { a: val('adults'), c: val('children'), i: val('infants') }; }
   function draw() {
@@ -6552,7 +6683,8 @@ function trForm(o) {
       q('#tfSign').hidden = f.dir !== 'IN';
     }
     var p = pax(), n = p.a + p.c + p.i, kids = p.c + p.i, r = routes.filter(function (x) { return x.routeId === f.routeId; })[0];
-    q('#tfPax').textContent = n + ' PAX' + (n > 6 ? ' · more than 6: only if the vendor agrees' : '');
+    // 2.12.3 price by adults (children ride free but take a seat); a van has 8 seats, 6 with big bags
+    q('#tfPax').textContent = n + ' seats' + (kind !== 'TAXI' ? ' · price for ' + p.a + ' adult' + (p.a > 1 ? 's' : '') : '') + (n > 8 ? ' · too many: a van has 8 seats' : n > 6 ? ' · more than 6: only with small bags' : '');
     q('#tfPax').classList.toggle('form-warn', n > 6);
     q('#tfSeatF').hidden = !kids;
     ['BOOSTER', 'REAR', 'FWD'].forEach(function (k) { var inp = q('[data-k="' + k + '"]'); while (seatTotal() > kids && +inp.value > 0) inp.value = +inp.value - 1; });   // fewer children: fewer seats
@@ -6561,11 +6693,12 @@ function trForm(o) {
     m.box.querySelectorAll('[data-s$=":1"]').forEach(function (x) { var inp = q('[data-k="' + x.dataset.s.split(':')[0] + '"]'); if (inp.dataset.seat) x.disabled = st >= kids; });
     var price = '';
     if (r) {
-      var sell = kind === 'TAXI' ? (f.way === 'RETURN' ? r.sellReturn : r.sell) : r.sell;
-      price = '<b>' + money(sell) + ' THB</b> ' + (kind === 'TAXI' ? (f.way === 'RETURN' ? 'round trip' : 'one way') : 'per van') + (f.payment === 'FOC' ? ' · included for the guest' : '');
-      if (b.canNet && kind !== 'TAXI') { var net = n >= 7 ? r.net7 : n === 6 ? r.net6 : n === 5 ? r.net5 : r.net1; price += ' <span class="tr-net">net ' + money(net) + ' · margin ' + money(sell - net) + '</span>'; }
+      var thai = !!(q('#tfThai') && q('#tfThai').checked), big = p.a >= 5;
+      var sell = kind === 'TAXI' ? (f.way === 'RETURN' ? r.sellReturn : r.sell) : big && r.sell2 ? r.sell2 : r.sell;
+      price = '<b>' + money(sell) + ' THB</b> ' + (kind === 'TAXI' ? (f.way === 'RETURN' ? 'round trip' : 'one way') : 'per van · ' + (big ? '5-8 adults' : '1-4 adults')) + (kind !== 'TAXI' && big && !r.sell2 ? ' <span class="form-warn">no 5-8 price on this route yet: 1-4 price used</span>' : '') + (f.payment === 'FOC' ? ' · included for the guest' : '');
+      if (b.canNet && kind !== 'TAXI') { var a = p.a, net = thai ? r.net1 + 10 * Math.max(0, a - 4) : (a >= 8 ? r.net8 : a === 7 ? r.net7 : a === 6 ? r.net6 : a === 5 ? r.net5 : r.net1) || r.net1; price += ' <span class="tr-net">net ' + money(net) + ' · margin ' + money(sell - net) + '</span>'; }
       if (b.canNet && kind === 'TAXI') { var vp = Math.round(sell / (1 + b.settings.vat / 100) * (1 - b.settings.share / 100) * 100) / 100; price += ' <span class="tr-net">vendor gets ' + money(vp) + '</span>'; }
-      if (cur && (cur.routeId !== f.routeId || cur.dir !== f.dir || (kind === 'TAXI' && cur.way !== f.way) || cur.pax !== n)) price += ' <small class="th">new price (route, direction or PAX changed)</small>';
+      if (cur && (cur.routeId !== f.routeId || cur.dir !== f.dir || (kind === 'TAXI' && cur.way !== f.way) || cur.adults !== p.a || (cur.allThai === '1') !== thai)) price += ' <small class="th">new price (route, direction or adults changed)</small>';
       else if (cur) price = '<b>' + money(cur.sell) + ' THB</b> (price fixed when booked)' + (b.canNet && cur.net !== undefined ? ' <span class="tr-net">net ' + money(cur.net) + '</span>' : '');
     }
     q('#tfPrice').innerHTML = price;
@@ -6575,11 +6708,12 @@ function trForm(o) {
     var p = pax(), v = function (s) { return q(s) ? q(s).value.trim() : ''; };
     var airline = air ? (air.value === '__other' ? v('#tfAir') : air.value || '') : '';
     var body = { tripId: cur ? cur.tripId : '', kind: kind, dir: f.dir, way: kind === 'TAXI' ? f.way : '', now: askHow && how === 'PHONE', routeId: f.routeId, date: f.date, pickup: normTime(v('#tfPick')), flightNo: v('#tfFlight'), airline: airline,
-      flightTime: normTime(v('#tfFt')), guestName: v('#tfName'), roomNo: v('#tfRoom'), hotel: v('#tfHotel'), phone: v('#tfPhone'), adults: p.a, children: p.c, infants: p.i,
+      flightTime: normTime(v('#tfFt')), guestName: v('#tfName'), roomNo: v('#tfRoom'), hotel: v('#tfHotel'), phone: v('#tfPhone'), adults: p.a, children: p.c, infants: p.i, allThai: !!(q('#tfThai') && q('#tfThai').checked),
       carSeat: p.c + p.i ? { FWD: val('FWD'), REAR: val('REAR'), BOOSTER: val('BOOSTER') } : {}, luggage: val('luggage') || '', request: v('#tfReq'), payment: f.payment, posBill: vnorm(q('#tfBillIn').value, f.payment) };
     if (!body.routeId) { q('#tfErr').textContent = 'Choose the ' + (kind === 'AIRPORT' ? 'airport' : kind === 'TAXI' ? 'place' : 'route') + '.'; return; }
     act(function () { return api('saveTransportTrip', body); }, this, 'Saving...').then(function (r) {
       m.close();
+      if (r.warn) setTimeout(function () { toast(r.warn, true); }, 2600);
       toast((cur ? 'Saved ' : 'Booked ') + r.trip.vcNo + (r.sent ? (r.sent.ok ? ' · sent to the vendor\'s LINE.' : ' · NOT sent to LINE (' + r.sent.why + '): call the vendor.') : '.'), r.sent && !r.sent.ok);
       if (state.view === 'transport') trDraw(true); else go('transport');
     }).catch(function (e) { q('#tfErr').textContent = e.message; });
@@ -6795,10 +6929,10 @@ ADMIN.transport = function (box) {
         ['AIRPORT', 'VAN', 'TAXI'].map(function (k) {
           var rs = b.routes.filter(function (r) { return r.kind === k; });
           return '<h3 class="tr-day">' + TR_KIND[k] + '</h3><div class="scroll-x"><table class="data tr-pl"><thead><tr><th>' + (k === 'TAXI' ? 'Place' : 'Route') + '</th>' + (k === 'TAXI' ? '<th class="n">One way</th><th class="n">Round trip</th>' :
-            '<th>Time</th><th class="n">Selling</th><th class="n">Net 1-4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th>' + (k === 'AIRPORT' ? '<th class="n">Hours before flight</th>' : '')) + '<th>On</th><th></th></tr></thead><tbody>' +
+            '<th>Time</th><th class="n">Selling 1-4</th><th class="n">Selling 5-8</th><th class="n">Net 1-4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th>' + (k === 'AIRPORT' ? '<th class="n">Hours before flight</th>' : '')) + '<th>On</th><th></th></tr></thead><tbody>' +
             rs.map(function (r) {
               return '<tr' + (r.active ? '' : ' class="dim"') + '><td>' + esc(r.name) + '</td>' + (k === 'TAXI' ? '<td class="n">' + money(r.sell) + '</td><td class="n">' + money(r.sellReturn) + '</td>' :
-                '<td>' + esc(r.hours) + '</td><td class="n">' + money(r.sell) + '</td><td class="n">' + money(r.net1) + '</td><td class="n">' + money(r.net5) + '</td><td class="n">' + money(r.net6) + '</td><td class="n">' + money(r.net7) + '</td>' + (k === 'AIRPORT' ? '<td class="n">' + r.lead + '</td>' : '')) +
+                '<td>' + esc(r.hours) + '</td><td class="n">' + money(r.sell) + '</td><td class="n' + (r.sell2 ? '' : ' vmiss') + '">' + (r.sell2 ? money(r.sell2) : 'missing') + '</td><td class="n">' + money(r.net1) + '</td><td class="n">' + money(r.net5) + '</td><td class="n">' + money(r.net6) + '</td><td class="n">' + money(r.net7) + '</td><td class="n">' + money(r.net8) + '</td>' + (k === 'AIRPORT' ? '<td class="n">' + r.lead + '</td>' : '')) +
                 '<td>' + (r.active ? 'On' : 'Off') + '</td><td><button class="btn sm" data-r="' + esc(r.routeId) + '">' + IC('edit') + 'Edit</button></td></tr>';
             }).join('') + '</tbody></table></div><button class="btn sm" data-add="' + k + '" style="margin-top:8px">' + IC('plus') + 'Add</button>';
         }).join('') + '</section>' : '') +
@@ -6830,18 +6964,18 @@ ADMIN.transport = function (box) {
 };
 function trRouteForm(r, kind, after) {
   kind = r ? r.kind : kind;
-  var v = r || { name: '', hours: '', sell: '', sellReturn: '', net1: '', net5: '', net6: '', net7: '', lead: kind === 'AIRPORT' ? 4 : '', active: true, note: '' };
+  var v = r || { name: '', hours: '', sell: '', sell2: '', sellReturn: '', net1: '', net5: '', net6: '', net7: '', net8: '', lead: kind === 'AIRPORT' ? 4 : '', active: true, note: '' };
   var inp = function (id, label, val) { return '<label class="field"><span>' + label + '</span><input class="input" id="' + id + '" value="' + esc(val === undefined ? '' : val) + '"></label>'; };
   var m = openModal('<h3>' + (r ? esc(r.name) : 'Add ' + TR_KIND[kind].toLowerCase()) + '</h3><p class="sub">Trips already booked keep their price.</p><div class="form-grid">' +
     inp('rfN', kind === 'TAXI' ? 'Place' : 'Route', v.name) + (kind === 'TAXI' ? inp('rfS', 'One way THB', v.sell) + inp('rfR', 'Round trip THB', v.sellReturn) :
-      inp('rfH', 'Travel time', v.hours) + inp('rfS', 'Selling THB (per van)', v.sell) + inp('rfN1', 'Net 1-4 PAX', v.net1) + inp('rfN5', 'Net 5 PAX', v.net5) + inp('rfN6', 'Net 6 PAX', v.net6) + inp('rfN7', 'Net 7 PAX', v.net7) +
+      inp('rfH', 'Travel time', v.hours) + inp('rfS', 'Selling 1-4 adults (per van)', v.sell) + inp('rfS2', 'Selling 5-8 adults (per van)', v.sell2) + inp('rfN1', 'Net 1-4 adults', v.net1) + inp('rfN5', 'Net 5 adults', v.net5) + inp('rfN6', 'Net 6 adults', v.net6) + inp('rfN7', 'Net 7 adults', v.net7) + inp('rfN8', 'Net 8 adults', v.net8) +
       (kind === 'AIRPORT' ? inp('rfL', 'Pick-up hours before a flight', v.lead) : '')) +
     '<label class="field full"><span>Reason for the change (required)</span><input class="input" id="rfWhy" maxlength="300" placeholder="e.g. new Lanta Jinda net prices from 1 Oct 2026"></label>' +
     '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="rfOn"' + (v.active ? ' checked' : '') + '><i></i></span>On (can be booked)</label></div>' +
     '<p class="err" id="rfE"></p><div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="rfGo">Save</button></div>');
   var q = function (s) { var e = m.box.querySelector(s); return e ? e.value.trim() : ''; };
   m.box.querySelector('#rfGo').onclick = function () {
-    var p = { routeId: r ? r.routeId : '', kind: kind, name: q('#rfN'), hours: q('#rfH'), sell: q('#rfS'), sellReturn: q('#rfR'), net1: q('#rfN1'), net5: q('#rfN5'), net6: q('#rfN6'), net7: q('#rfN7'), lead: q('#rfL'), active: m.box.querySelector('#rfOn').checked };
+    var p = { routeId: r ? r.routeId : '', kind: kind, name: q('#rfN'), hours: q('#rfH'), sell: q('#rfS'), sellReturn: q('#rfR'), net1: q('#rfN1'), net5: q('#rfN5'), net6: q('#rfN6'), net7: q('#rfN7'), net8: q('#rfN8'), sell2: q('#rfS2'), lead: q('#rfL'), active: m.box.querySelector('#rfOn').checked };
     act(function () { return api('saveTransportRoute', p, q('#rfWhy')); }, this, 'Saving...').then(function () { m.close(); toast('Price saved with the reason.'); after(); })
       .catch(function (e) { m.box.querySelector('#rfE').textContent = e.message; });
   };
