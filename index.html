@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.12.4 · built 2026-12-21 09:33 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.12.5 · built 2026-12-23 06:18 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.12.4";
+  --styles-build:"2.12.5";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -1276,7 +1276,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.12.4';
+var UI_VER = '2.12.5';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -5543,7 +5543,8 @@ var GUIDE_EN = {
         '**When the card goes** (saves LINE messages): today, or less than {urgentH} hours away = at once; tomorrow before 13:00 = at once; tomorrow afternoon and 2 or more days ahead = with the **daily batch at 17:00** (tag **At 17:00**). Booked after 17:00 for tomorrow: **phone the vendor first**, then save as confirmed; he gets a card to tap Confirm.',
         'Taxis booked **by phone**: the vendor gets a card with the 17:00 batch and taps Confirm as his own record. Until then the trip shows **Phoned · no LINE ✓**.',
         'Two LINE accounts: **Private van** and **Island taxi**. The vendor sends pick-up and drop-off photos (Timemark) in LINE and chooses the job: the first photo = picked up, the second = done. Open the trip › **Pick-up photo** / **Drop-off photo**.',
-        'After he confirms, the vendor types the driver\'s name and plate: it shows on the trip (**Driver**).'] }] },
+        'After he confirms, the vendor types the driver\'s name, phone and plate: it shows on the trip (**Driver**). With several jobs confirmed, GEM asks him which job (or he starts with the voucher number, e.g. PV-0001).',
+        'Vendor\'s LINE menu (both accounts): **รอตอบรับ** (jobs he has not confirmed yet, phoned ones included), **วันนี้**, **พรุ่งนี้**. He can also type 7 วัน or วิธีใช้.'] }] },
     { id: 'taxi', who: 'gsa', h: 'Island taxi', b: [
       { ul: ['**New trip** › **Island taxi**: choose **How**: **I phoned him** (you called the vendor, he is sending a driver: saved as confirmed; he gets a green **BOOKED BY PHONE** card with the 17:00 batch and taps Confirm as his record; the card can be switched off in Admin › Transport settings) or **Ask in LINE** (he gets a card with Confirm / Can\'t do).',
         'Date and pick-up time for both (the time starts at about 10 minutes from now). **Drop off at** / **Pick up at**: the hotel or place nearest to where the guest goes (e.g. Pimalai, 7-Eleven Saladan).',
@@ -5863,7 +5864,8 @@ var GUIDE_TH = {
         '**การ์ดส่งเมื่อไร** (ประหยัดข้อความ LINE): วันนี้ หรือเหลือไม่ถึง {urgentH} ชั่วโมง = ส่งทันที; พรุ่งนี้ก่อน 13:00 = ส่งทันที; พรุ่งนี้ช่วงบ่าย และล่วงหน้า 2 วันขึ้นไป = ส่ง**รวมรอบ 17:00** (ป้าย **At 17:00**) จองหลัง 17:00 สำหรับพรุ่งนี้: **โทรหาผู้ให้บริการก่อน** แล้วบันทึกว่ายืนยันแล้ว ผู้ให้บริการจะได้การ์ดให้กดยืนยัน',
         'แท็กซี่ที่**โทรจอง**: ผู้ให้บริการได้การ์ดในรอบ 17:00 และกดยืนยันเป็นหลักฐานของเขาเอง ระหว่างนั้นทริปจะแสดง **Phoned · no LINE ✓**',
         'มี LINE สองบัญชี: **Private van** และ **Island taxi** ผู้ให้บริการส่งรูปตอนรับและส่งลูกค้า (Timemark) ใน LINE แล้วเลือกงาน รูปแรก = รับลูกค้าแล้ว รูปที่สอง = เสร็จงาน เปิดทริป › **Pick-up photo** / **Drop-off photo**',
-        'หลังยืนยัน ผู้ให้บริการพิมพ์ชื่อคนขับและทะเบียนรถ ข้อมูลจะแสดงในทริป (**Driver**)'] }] },
+        'หลังยืนยัน ผู้ให้บริการพิมพ์ชื่อคนขับ เบอร์โทร และทะเบียนรถ ข้อมูลจะแสดงในทริป (**Driver**) ถ้ายืนยันหลายงานพร้อมกัน ระบบจะถามว่าเป็นของงานไหน (หรือพิมพ์เลขงานนำหน้า เช่น PV-0001)',
+        'เมนู LINE ของผู้ให้บริการ (ทั้งสองบัญชี): **รอตอบรับ** (งานที่ยังไม่ได้กดยืนยัน รวมงานที่โทรจอง) **วันนี้** **พรุ่งนี้** พิมพ์ 7 วัน หรือ วิธีใช้ ได้ด้วย'] }] },
     { id: 'taxi', who: 'gsa', h: 'แท็กซี่บนเกาะ', b: [
       { ul: ['**New trip** › **Island taxi** เลือก **How**: **I phoned him** (โทรหาผู้ให้บริการแล้ว กำลังส่งคนขับ: บันทึกเป็นยืนยันแล้ว ผู้ให้บริการได้การ์ดสีเขียว **BOOKED BY PHONE** ในรอบ 17:00 และกดยืนยันเป็นหลักฐาน ปิดได้ที่ Admin › Transport settings) หรือ **Ask in LINE** (ผู้ให้บริการได้การ์ดพร้อมปุ่ม Confirm / Can\'t do)',
         'ทั้งสองแบบมีวันที่และเวลารับ (เวลาเริ่มต้นประมาณ 10 นาทีจากตอนนี้) ช่อง **Drop off at** / **Pick up at**: โรงแรมหรือสถานที่ใกล้จุดหมายที่สุด (เช่น Pimalai, 7-Eleven ศาลาด่าน)',
@@ -6024,6 +6026,7 @@ var GUIDE_TH = {
 
 /* What's new (newest first). g = the guides it belongs to. */
 var GUIDE_NEWS = [
+  { ver: '2.12.5', g: ['transport'], en: 'Transport LINE: driver details work for several confirmed jobs (GEM asks which job, or the vendor starts with the voucher number); the vendor menu word รอตอบรับ.', th: 'LINE รถรับส่ง: ข้อมูลคนขับใช้ได้เมื่อยืนยันหลายงานพร้อมกัน (ระบบถามว่างานไหน หรือพิมพ์เลขงานนำหน้า) และคำสั่งเมนู รอตอบรับ' },
   { ver: '2.12.4', g: ['transport'], en: 'Transport: two LINE accounts (private van, island taxi) in the vendor\'s groups; daily batch at 17:00 to save LINE messages; after 17:00 vans for tomorrow are phoned first; phoned trips confirmed by the vendor in LINE; pick-up / drop-off photos and driver name on the trip.', th: 'รถรับส่ง: LINE สองบัญชี (รถตู้ แท็กซี่) ในกลุ่มของผู้ให้บริการ ส่งการ์ดรวมรอบ 17:00 เพื่อประหยัดข้อความ หลัง 17:00 รถตู้ของพรุ่งนี้ต้องโทรก่อน งานที่โทรจองให้ผู้ให้บริการกดยืนยันใน LINE รูปรับ-ส่งลูกค้าและชื่อคนขับอยู่ในทริป' },
   { ver: '2.12.3', g: ['start', 'scooter', 'transport', 'accounting'], en: 'Home: To do on the left, services on the right. Scooters: promotion THB off every day, swap with a reason (scooter problem keeps the price), room change and price correction after the return, history without side scrolling, Accounting › Scooters. Vans: price by adults (1-4 / 5-8), children free, 8 seats, All Thai passengers.', th: 'หน้าแรก: สิ่งที่ต้องทำอยู่ซ้าย บริการอยู่ขวา รถจักรยานยนต์: โปรลดทุกวัน เปลี่ยนรถพร้อมเหตุผล (รถเสียใช้ราคาเดิม) เปลี่ยนห้องและแก้ราคาหลังคืนรถ ประวัติไม่ต้องเลื่อนข้าง Accounting › Scooters รถตู้: ราคาตามผู้ใหญ่ (1-4 / 5-8) เด็กไม่คิดเงิน 8 ที่นั่ง All Thai passengers' },
   { ver: '2.12.2', g: ['scooter', 'transport', 'accounting', 'night'], en: 'Security takes scooters back after hours on their phone (Thai, photo required); LINE cards: blue van / yellow taxi, no prices; Not sent to LINE tag; one Island taxi form (phoned or ask in LINE) with time and drop-off place, a card for phoned taxis; PV- / TX- vouchers; guests counted at Done; Accounting grouped by service with Transport voucher history and statement check.', th: 'รปภ. รับรถคืนหลังเคาน์เตอร์ปิดในโทรศัพท์ (ภาษาไทย ต้องถ่ายรูป) การ์ด LINE: รถตู้สีน้ำเงิน แท็กซี่สีเหลือง ไม่แสดงราคา ป้าย Not sent to LINE ฟอร์มแท็กซี่เดียว (โทรแล้ว หรือถามทาง LINE) มีเวลาและสถานที่ส่ง การ์ดสำหรับแท็กซี่ที่โทรเรียก เลขวอเชอร์ PV- / TX- นับแขกตอนกด Done และหน้าบัญชีแบ่งตามบริการ พร้อมประวัติวอเชอร์และตรวจใบแจ้งหนี้รถรับส่ง' },
