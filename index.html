@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.12.5 · built 2026-12-23 06:18 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.13.0 · built 2026-12-24 05:16 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.12.5";
+  --styles-build:"2.13.0";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -1179,8 +1179,83 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
   .home-cols .home-todo.folded{display:none}
 }
 @media (max-width:1599px){ #clock .cd{display:none} }
+@media (max-width:1365px){ body:has(#nav button:nth-child(8)) #clock{display:none} }   /* 2.13.0 eight menu items (Admin): no room for the clock */
 .sr-best{margin:14px 0 6px;height:auto;align-items:center}.sr-best small{display:inline;margin-left:4px}
 .sr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,340px));gap:4px 24px;margin-top:8px}.sr-grid .field>span small{display:block;font-weight:400}
+
+/* 2.13.0 Shuttle */
+.sh-daybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sh-date{min-width:190px;width:auto}
+.sh-other{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.sh-other .pill{border:0;cursor:pointer}
+.sh-tl{display:flex;flex-direction:column;gap:6px}
+.sh-tl-head{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px}
+.sh-hours{position:relative;height:18px;font-size:11.5px;color:var(--muted)}.sh-hours span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sh-hours span:first-child{transform:none}.sh-hours span:last-child{transform:translateX(-100%)}
+.sh-van{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:stretch;padding:6px 0;border-top:1px solid var(--line)}
+.sh-van.off{opacity:.55}
+.sh-van-name{display:flex;flex-direction:column;gap:2px;min-width:0}.sh-van-name b{display:flex;align-items:center;gap:6px}.sh-van-name svg{width:18px;height:18px;color:var(--muted);flex:none}
+.sh-van-name small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh-drv{display:flex;align-items:center;gap:4px}.sh-drv svg{width:13px!important;height:13px!important}
+.sh-track{position:relative;min-height:58px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--surface-2) 0,var(--surface-2) calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px),var(--line) calc(100%/7))}
+.sh-now{position:absolute;top:0;bottom:0;width:2px;background:var(--danger);border-radius:2px;z-index:1}
+.sh-run{position:absolute;top:5px;bottom:5px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:2px 7px;border-radius:10px;border:1px solid var(--accent1);background:var(--accent-soft);color:var(--text);cursor:pointer;overflow:hidden;text-align:left;min-width:44px}
+.sh-run b{font-size:13px;line-height:1.2}.sh-run span{font-size:11.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--muted)}.sh-run small{font-size:11px;font-weight:600;line-height:1.2}
+.sh-run.st-OUT,.sh-run.st-AT,.sh-run.st-ONBOARD,.sh-li.st-OUT,.sh-li.st-AT,.sh-li.st-ONBOARD{border-color:#C98A2E;background:#FBF0D9}
+.sh-run.st-BACK,.sh-li.st-BACK{opacity:.6}
+.sh-run.full,.sh-li.full{border-color:var(--danger)}
+html[data-dark="1"] .sh-run.st-OUT,html[data-dark="1"] .sh-run.st-AT,html[data-dark="1"] .sh-run.st-ONBOARD,html[data-dark="1"] .sh-li.st-ONBOARD,html[data-dark="1"] .sh-li.st-OUT,html[data-dark="1"] .sh-li.st-AT{background:#3F3618}
+.sh-list{display:none;flex-direction:column;gap:6px}
+.sh-li{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;border:1px solid var(--accent1);background:var(--accent-soft);color:var(--text);text-align:left;cursor:pointer}
+.sh-li span,.sh-li small{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.sh-free{color:var(--muted);font-size:13px;padding:6px 0}
+@media (max-width:899px){ .sh-tl-head{display:none} .sh-van{grid-template-columns:1fr;gap:6px} .sh-track{display:none} .sh-list{display:flex} }
+.sh-paste{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--accent-soft)}
+.sh-paste summary{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sh-paste summary svg{width:18px;height:18px}.sh-paste summary small{font-weight:400}
+.sh-paste textarea{margin-top:8px;width:100%}.sh-paste-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}.sh-found{font-size:13px;color:var(--muted)}
+.sh-filled{outline:2px solid #E2B65A;outline-offset:1px}
+.sh-notice{margin:6px 0 0;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sh-notice small{color:var(--muted)}
+.sh-kv{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:14.5px}.sh-kv th{text-align:left;color:var(--muted);font-weight:500;width:140px;padding:5px 10px 5px 0;vertical-align:top}.sh-kv td{padding:5px 0;overflow-wrap:anywhere}
+.sh-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sh-log{margin-top:10px;font-size:13px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}.sh-log b{color:var(--text);font-weight:600}
+.sh-h4{margin:14px 0 8px;font-size:14px}
+.sh-pick{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}
+.sh-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:left;cursor:pointer;color:var(--text)}
+.sh-opt b{display:flex;align-items:center;gap:6px}.sh-opt b svg{width:17px;height:17px;color:var(--muted)}.sh-opt small{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.sh-opt.good{border-color:var(--accent1);background:var(--accent-soft)}.sh-opt.full{border-color:var(--danger)}.sh-opt:disabled{opacity:.55;cursor:default}.sh-good{color:#1F6B5E;font-weight:600}
+.sh-stops{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
+.sh-stop{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:left;cursor:pointer;color:var(--text)}
+.sh-stop span{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.sh-stop small{color:var(--muted);font-size:12.5px}
+.sh-places td{padding:4px 8px}.sh-places .input{height:36px;min-width:70px}.sh-places td:first-child{min-width:170px}
+.sh-rbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sh-rbar b{min-width:150px;text-align:center}.sh-rbar #rsCopy{margin-left:auto}
+.sh-roster td,.sh-roster th{text-align:center;padding:4px}.sh-roster td:first-child,.sh-roster th:first-child{text-align:left}
+.sh-cell{min-width:84px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.sh-cell.s-M{background:#E3F1EC;color:#1F6B5E;border-color:#9CCFC0}.sh-cell.s-A{background:#E6ECFA;color:#3D5A9E;border-color:#AFC0E8}.sh-cell.s-O{background:var(--line)}
+html[data-dark="1"] .sh-cell.s-M{background:#1E3A33;color:#9FE0CC}html[data-dark="1"] .sh-cell.s-A{background:#202D4A;color:#AFC4F5}
+/* driver's Thai screen */
+.dv-tabs{margin-top:4px}.dv-tabs button{height:42px;font-size:16px;padding:0 20px}
+.dv-run{border-radius:18px;background:var(--surface-solid);border:1px solid var(--line);padding:12px 14px;margin-bottom:12px}
+.dv-run.st-BACK{opacity:.6}
+.dv-run-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.dv-run-h b{font-size:28px}.dv-run-h span{font-size:16px}.dv-run-h small{margin-left:auto;font-size:14px;font-weight:600;color:#1F6B5E}
+.dv-stop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed var(--line)}.dv-stop:first-of-type{border-top:0}
+.dv-stop-t b{font-size:20px;display:block}.dv-stop-t small{color:var(--muted);font-size:13px}
+.dv-stop-w{display:flex;flex-direction:column;gap:2px;min-width:0}.dv-stop-w>b{font-size:16px;overflow-wrap:anywhere}
+.dv-name{font-size:22px;font-weight:700;overflow-wrap:anywhere}.dv-stop-w small{font-size:14px;color:var(--muted)}
+.dv-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dv-acts .btn{min-height:38px;text-decoration:none;color:var(--text)}
+.dv-next{width:100%;min-height:52px;font-size:18px;margin-top:8px;justify-content:center}
+.dv-sign{position:fixed;inset:0;z-index:2000;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
+.dv-sign-top{font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:#4E9C8B;font-weight:700}
+.dv-sign-name{font-size:min(16vw,120px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.dv-sign-sub{font-size:28px;color:#555}.dv-sign-x{position:absolute;bottom:22px;min-height:48px;font-size:18px}
+@media (orientation:landscape){ .dv-sign-name{font-size:min(12vw,140px)} }
+@media print{
+  #printArea.signs .sh-sign{page:land;break-after:page;height:180mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6mm}
+  #printArea.signs .sh-sign:last-child{break-after:auto}
+  #printArea .sh-sign-top{font-size:20pt;letter-spacing:.1em;text-transform:uppercase;color:#2F6E61;font-weight:700}
+  #printArea .sh-sign-name{font-size:72pt;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+  #printArea .sh-sign-sub{font-size:24pt}#printArea .sh-sign-th{font-size:13pt;color:#555;margin-top:8mm}
+  #printArea.sh-sheets .sh-sheet{break-after:page}#printArea.sh-sheets .sh-sheet:last-child{break-after:auto}
+  #printArea.sh-sheets table{width:100%;border-collapse:collapse;font-size:11pt}#printArea.sh-sheets th,#printArea.sh-sheets td{border:1px solid #777;padding:2mm;text-align:left;vertical-align:top}
+  #printArea.sh-sheets th{background:#EEE}#printArea.sh-sheets .sh-big{font-size:15pt;font-weight:700}
+}
 </style>
 
 </head>
@@ -1276,7 +1351,7 @@ html[data-dark="1"] .hb.HELD{background:#3A3216}
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.12.5';
+var UI_VER = '2.13.0';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1285,6 +1360,7 @@ var IC = (function () {
     gala: '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8 21h8"/><path d="M19 3l.6 1.4L21 5l-1.4.6L19 7l-.6-1.4L17 5l1.4-.6z"/>',
     spa: '<path d="M12 21c-5 0-8-3.5-8-8 4 0 8 2.5 8 8zM12 21c5 0 8-3.5 8-8-4 0-8 2.5-8 8z"/><path d="M12 13c-2-2-2-6 0-9 2 3 2 7 0 9z"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    van: '<path d="M3 16V7a2 2 0 0 1 2-2h10l5 5v6"/><path d="M3 16h18M15 5v5h5M7 9.5h5"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
     car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3h-3M6 19H3"/><circle cx="7.5" cy="16" r="1.6"/><circle cx="16.5" cy="16" r="1.6"/>',
     list: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
     layout: '<rect x="3" y="3" width="8" height="6" rx="1.5"/><circle cx="17" cy="7" r="3.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="3.5"/>',
@@ -1337,13 +1413,16 @@ function initials(n) { return String(n || '?').trim().split(/\s+/).map(function 
 function can(role) { var r = { VIEWER: 1, STAFF: 2, MANAGER: 3, ADMIN: 4 }; return state.user && r[state.user.role] >= r[role]; }
 /** Module switched on for this person (Admin > People). Admins have every module. */
 /* 2.12.2 Security: only the Thai night-return screen */
-function secOnly() { return !!(state.user && state.user.role !== 'ADMIN' && hasMod('SCONIGHT') && !['SPA', 'SCOOTER', 'GALA', 'TRANSPORT', 'TRANSNET', 'COMMISSION', 'ACTIVITY'].some(hasMod)); }
+function secOnly() { return !!(state.user && state.user.role !== 'ADMIN' && hasMod('SCONIGHT') && !['SPA', 'SCOOTER', 'GALA', 'TRANSPORT', 'TRANSNET', 'COMMISSION', 'ACTIVITY', 'SHUTTLE'].some(hasMod)); }
+/* 2.13.0 Driver: only the Thai screen with his own shuttle runs */
+function drvOnly() { return !!(state.user && state.user.role !== 'ADMIN' && hasMod('SHUTTLEDRV') && !['SPA', 'SCOOTER', 'GALA', 'TRANSPORT', 'TRANSNET', 'COMMISSION', 'ACTIVITY', 'SHUTTLE', 'SCONIGHT'].some(hasMod)); }
 function hasMod(m) { return !!(state.user && (state.user.role === 'ADMIN' || (state.user.modules || []).indexOf(m) >= 0)); }
 var MODULE_LABEL = { GALA: 'Gala dinners', SPA: 'Spa', SPASENIOR: 'Senior GSA powers', SCOOTER: 'Scooters', ACTIVITY: 'Activities', TRANSPORT: 'Transportation', COMMISSION: 'Accounting',
-  COMSET: 'Commission settings', BOOKINGS: 'Bookings list', CANCELS: 'Cancellations list', PEOPLE: 'Manage department people', TRANSNET: 'See net prices (transport)', SCONIGHT: 'Scooter night return (Security)', SCOFIX: 'Correct scooter charges' };
+  COMSET: 'Commission settings', BOOKINGS: 'Bookings list', CANCELS: 'Cancellations list', PEOPLE: 'Manage department people', TRANSNET: 'See net prices (transport)', SCONIGHT: 'Scooter night return (Security)', SCOFIX: 'Correct scooter charges', SHUTTLE: 'Shuttle (free resort vans)', SHUTTLEDRV: 'Shuttle driver (Thai screen)' };
 var MODULE_HELP = { SPASENIOR: 'Correct bookings and voucher numbers, no-shows, approve scooter cancellations', COMSET: 'Change commission %, tax and promotion amounts (with a reason)',
   BOOKINGS: 'Admin › Bookings: every booking of every service', TRANSNET: 'Transport net prices, margins and the vendor statement', CANCELS: 'Admin › Cancellations: who cancelled what, approvals, refunds', PEOPLE: 'Add, edit, new PIN, on / off for people of their own department below Manager',
-  SCONIGHT: 'Only the Thai phone screen to take scooters back after hours (photo)', SCOFIX: 'Correct a finished rental\'s price with a reason (Accounting › Scooters)' };
+  SCONIGHT: 'Only the Thai phone screen to take scooters back after hours (photo)', SCOFIX: 'Correct a finished rental\'s price with a reason (Accounting › Scooters)',
+  SHUTTLE: 'Shuttle requests and the van planning board (managers: Shuttle settings)', SHUTTLEDRV: 'Only the Thai phone screen with the driver\'s own runs' };
 
 /* ================= State ================= */
 var state = { token: null, user: null, boot: null, floors: {}, view: 'home' };
@@ -1372,6 +1451,10 @@ var ERR = {
   E_LINE_TOKEN: 'That does not look like a LINE channel access token.', E_LINE: 'LINE did not accept the message.',
   E_FB_TEXT: 'Please write a few words.', E_FB_MANY: 'Too many messages today. Please try again tomorrow.', E_FB_NOTFOUND: 'This message is no longer there.', E_FB_STATUS: 'Choose New, Seen or Done.',
   E_APPROVER_ROLE: 'Only a Senior GSA, the Front Desk Manager or an Admin can approve.', E_SCO_REFUND: 'Tick that the money was refunded / the PMS charge was reversed.', E_SCO_TEST: 'Test ride: 0 to 60 minutes.', E_SPA_VOIDSAME: 'Check the void number.',
+  E_SH_DATE: 'Choose the date.', E_SH_DIR: 'Choose In (to the resort) or Out (from the resort).', E_SH_TIME: 'Type the time, e.g. 11:30.', E_SH_NAME: 'Type the reservation name.',
+  E_SH_PLACE: 'Choose the pick-up place (or type it).', E_SH_PAX: 'At least 1 adult.', E_SH_CLOSED: 'This request is closed.', E_SH_PAST: 'That date has already passed.', E_SH_RUN: 'That van run is not there any more. Refresh.',
+  E_SH_RUNDONE: 'That van is already back.', E_SH_VAN: 'Choose a van.', E_SH_DRIVER: 'Choose a driver.', E_SH_STATUS: 'That step is not possible now.', E_SH_MIN: 'Minutes: a number from 5 to 240.',
+  E_SH_SHIFT: 'Shift times like 07:00-15:00.', E_SH_SEATNO: 'Seats: 1 to 30.', E_SH_OFFREASON: 'Type why the van is out of service.', E_SH_ROSTER: 'Check the shifts.',
   E_SCO_NO: 'Choose a scooter.', E_SCO_PAY: 'Choose how the guest pays: Room or Cash.', E_SCO_AGREE: 'Tick "Rental agreement signed" once the guest has signed the paper form.',
   E_SCO_TIME: 'Check the date and time.', E_SCO_PAST: 'That time has already passed. Use Rent scooter for a guest who takes it now.', E_SCO_FUTURE: 'The return time is in the future.',
   E_SCO_RATE: 'Check the rates: every price must be a number above 0.', E_SCO_HOLD: 'Keep a reservation 0 to 240 minutes.', E_SCO_TAKEN: 'That scooter number already exists.',
@@ -1388,7 +1471,7 @@ var ERR = {
   E_SPA_NAMES: 'Enter both the English and the Thai name.', E_SPA_LENGTH: 'Choose one of the lengths sold (e.g. 30, 60, 90, 120 minutes). 15 minutes is only for the complimentary treatments.', E_SPA_VOIDNO: 'Enter the POS void (cancellation voucher) number.', E_SPA_COMP: 'Write it like GT,RT:15:50 (codes : minutes : commission).', E_SPA_POSTOTAL: 'Type the POS / PMS total for this period.', E_PMS_EMPTY: 'No bills found in this file. Use the PMS spa report (outlet reservation) as Excel or CSV.', E_SPA_CODE_TAKEN: 'That code is already used.'
 };
 /* These errors carry a specific sentence from the server (which table, how many seats). */
-var SERVER_MSG = /^E_(SCO_NEEDAPPROVAL|SPA_NEEDVOID|SPA_VOIDSAME|SCO_BUSY|SCO_OFF|SCO_PROMO|SPA_REBOOK|SPA_HOLD_LATE|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
+var SERVER_MSG = /^E_(SH_DUP|SH_SEATS|SH_BUSY|SH_VANOFF|SCO_NEEDAPPROVAL|SPA_NEEDVOID|SPA_VOIDSAME|SCO_BUSY|SCO_OFF|SCO_PROMO|SPA_REBOOK|SPA_HOLD_LATE|SPA_TIME|SPA_FULL|SPA_VOUCHER|NOT_OWNER|TABLE_TAKEN|TABLE_FULL|VOUCHER_USED|TABLE_IN_USE|TABLE_LABEL_DUP|SEATS|ZONES|PIN_FORMAT)$/;
 var pending = 0, progTimer = null;
 function progress(d) {
   pending = Math.max(0, pending + d);
@@ -2011,16 +2094,16 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 function savedView() { try { return JSON.parse(store.get('adlt_view') || 'null'); } catch (e) { return null; } }
 
 /* Top navigation pills (like the Meeting Room system) */
-var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['scooter', 'Scooters', 'VIEWER', 'SCOOTER'], ['transport', 'Transport', 'VIEWER', 'TRANSPORT'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION|TRANSNET'], ['admin', 'Admin', 'VIEWER', '']];
+var NAV = [['home', 'Home', 'VIEWER', ''], ['spa', 'Spa', 'VIEWER', 'SPA'], ['scooter', 'Scooters', 'VIEWER', 'SCOOTER'], ['transport', 'Transport', 'VIEWER', 'TRANSPORT'], ['shuttle', 'Shuttle', 'VIEWER', 'SHUTTLE'], ['gala', 'Gala dinners', 'VIEWER', 'GALA'], ['accounting', 'Accounting', 'VIEWER', 'COMMISSION|TRANSNET'], ['admin', 'Admin', 'VIEWER', '']];
 /* 2.11.0 Admin tabs follow the access switches, not only the role */
 function adminTabs() {
   if (!state.user) return [];
   return [['bookings', 'Bookings', hasMod('BOOKINGS')], ['galas', 'Galas', can('MANAGER') && hasMod('GALA')], ['spa', 'Spa settings', can('MANAGER') && hasMod('SPA')],
-    ['scooter', 'Scooter settings', can('MANAGER') && hasMod('SCOOTER')], ['transport', 'Transport settings', can('MANAGER') && hasMod('TRANSPORT')], ['cancels', 'Cancellations', hasMod('CANCELS')], ['people', 'People', can('ADMIN') || (can('MANAGER') && hasMod('PEOPLE'))],
+    ['scooter', 'Scooter settings', can('MANAGER') && hasMod('SCOOTER')], ['transport', 'Transport settings', can('MANAGER') && hasMod('TRANSPORT')], ['shuttle', 'Shuttle settings', can('MANAGER') && hasMod('SHUTTLE')], ['cancels', 'Cancellations', hasMod('CANCELS')], ['people', 'People', can('ADMIN') || (can('MANAGER') && hasMod('PEOPLE'))],
     ['positions', 'Positions', can('ADMIN')], ['feedback', 'Tell us', can('ADMIN')]].filter(function (t) { return t[2]; });
 }
 function drawNav() {
-  if (secOnly()) { $('nav').innerHTML = ''; return; }
+  if (secOnly() || drvOnly()) { $('nav').innerHTML = ''; return; }
   $('nav').innerHTML = NAV.filter(function (n) { return can(n[2]) && (!n[3] || n[3].split('|').some(hasMod)) && (n[0] !== 'admin' || adminTabs().length); }).map(function (n) {
     var miss = n[0] === 'spa' && state.boot && state.boot.spa && can('STAFF') ? state.boot.spa.missingToday || 0 : 0;
     var trDue = n[0] === 'transport' && state.boot && state.boot.transport && can('STAFF') && hasMod('TRANSPORT') ? state.boot.transport.billDue || 0 : 0;   // 2.12.1
@@ -2090,6 +2173,7 @@ function go(view, opts) {
   if (view === 'admin' && !adminTabs().length) view = 'home';
   if (view === 'gala' && !hasMod('GALA')) view = 'home';
   if (secOnly()) view = 'night';
+  if (drvOnly()) view = 'driver';
   state.view = view;
   rememberView();
   markNav();
@@ -2116,6 +2200,8 @@ VIEWS.home = function (v) {
       book: can('STAFF') ? { label: 'Rent scooter', run: function () { go('scooter'); var w = function () { if (SC && SC.board) scRentForm({}); else setTimeout(w, 150); }; w(); } } : null } : null,
     hasMod('TRANSPORT') ? { key: 'transport', icon: 'car', name: 'Transport', th: 'รถรับส่ง', sub: (state.boot.transport ? state.boot.transport.today + ' trips today' + (state.boot.transport.attention ? ' · ' + state.boot.transport.attention + ' need attention' : '') : 'Airport, van and island taxi'), go: function () { go('transport'); },
       book: can('STAFF') ? { label: 'Book transport', run: function () { go('transport'); var w = function () { if (TR.board) trNewMenu($('trNew') || document.body); else setTimeout(w, 150); }; setTimeout(w, 200); } } : null } : null,
+    hasMod('SHUTTLE') ? { key: 'shuttle', icon: 'van', name: 'Shuttle', th: 'รถรับส่งรีสอร์ท', sub: state.boot.shuttle ? state.boot.shuttle.today + ' pick-up' + (state.boot.shuttle.today === 1 ? '' : 's') + ' today' + (state.boot.shuttle.toAssign ? ' · ' + state.boot.shuttle.toAssign + ' to assign' : '') : 'Free resort vans', go: function () { go('shuttle'); },
+      book: can('STAFF') ? { label: 'New request', run: function () { go('shuttle'); var w = function () { if (SH.board) shForm({}); else setTimeout(w, 150); }; setTimeout(w, 200); } } : null } : null,   // 2.13.0
     hasMod('GALA') ? { key: 'gala', icon: 'gala', name: 'Gala dinners', th: 'งานกาลาดินเนอร์', sub: galas.length ? galas.map(function (g) {
       return shortGala(g.name) + ' ' + g.booked + '/' + g.tables + ' tables'; }).join(' · ') : 'No gala scheduled', go: function () { go('gala'); } } : null,
     hasMod('COMMISSION') || hasMod('TRANSNET') ? { key: 'acc', icon: 'coin', name: 'Accounting', th: 'บัญชี', sub: hasMod('COMMISSION') ? 'Spa commission, voucher history, transport statement' : 'Transport voucher history and vendor statement', go: function () { go('accounting'); } } : null
@@ -2179,7 +2265,7 @@ function refreshStats() {
 }
 
 /* ================= Admin (Bookings · Galas · People) ================= */
-var SERVICES = [['', 'All services'], ['RESTAURANT', 'Gala dinners'], ['SPA', 'Spa'], ['ACTIVITY', 'Outsource activities'], ['TRANSPORT', 'Transportation'], ['SCOOTER', 'Scooter rental']];
+var SERVICES = [['', 'All services'], ['RESTAURANT', 'Gala dinners'], ['SPA', 'Spa'], ['ACTIVITY', 'Outsource activities'], ['TRANSPORT', 'Transportation'], ['SHUTTLE', 'Shuttle'], ['SCOOTER', 'Scooter rental']];
 VIEWS.admin = function (v, opts) {
   var tabs = adminTabs();
   var tab = opts.tab && tabs.some(function (t) { return t[0] === opts.tab; }) ? opts.tab : (state.adminTab || tabs[0][0]);
@@ -3207,14 +3293,14 @@ var HOME_AT = 0;
 /* Home "To do": Spa and Scooter lines together; nothing to do = "All done for now". */
 function homeTodo() {
   var box = $('homeTodo'); if (!box) return;
-  var trOn = hasMod('TRANSPORT') && can('STAFF'), spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function', mgrOn = hasMod('CANCELS');
+  var shOn = hasMod('SHUTTLE') && can('STAFF') && typeof shTodoRows === 'function', trOn = (hasMod('TRANSPORT') && can('STAFF')) || shOn, spaOn = hasMod('SPA') && can('STAFF'), scoOn = hasMod('SCOOTER') && can('STAFF') && typeof scoTodoRows === 'function', mgrOn = hasMod('CANCELS');
   if (!spaOn && !scoOn && !mgrOn && !trOn) { box.hidden = true; return; }
   var T = state.boot.today;
   HOME_AT = Date.now();
-  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : [], typeof fbTodoRows === 'function' ? fbTodoRows() : [], typeof trTodoRows === 'function' ? trTodoRows() : []]).then(function (parts) {
+  return Promise.all([spaOn ? spaTodoRows() : [], scoOn ? scoTodoRows() : [], mgrOn ? mgrTodoRows() : [], typeof fbTodoRows === 'function' ? fbTodoRows() : [], typeof trTodoRows === 'function' ? trTodoRows() : [], shOn ? shTodoRows() : []]).then(function (parts) {
     var box2 = $('homeTodo'); if (state.view !== 'home' || !box2) return;
     // 2.12.3 grouped by service, in its own column on the left (tablet / phone: a bar above the cards opens it)
-    var groups = [['Messages', parts[3]], ['Transport', parts[4]], ['Spa', parts[0]], ['Scooters', parts[1]], ['Manager', parts[2]]].filter(function (g) { return g[1].length; });
+    var groups = [['Messages', parts[3]], ['Shuttle', parts[5]], ['Transport', parts[4]], ['Spa', parts[0]], ['Scooters', parts[1]], ['Manager', parts[2]]].filter(function (g) { return g[1].length; });
     var n = groups.reduce(function (x, g) { return x + g[1].length; }, 0);
     drawNav();
     box2.innerHTML = n ? '<h2>To do <span class="nbadge">' + n + '</span></h2>' + groups.map(function (g) { return '<div class="todo-grp">' + g[0] + '</div>' + g[1].join(''); }).join('') : '';
@@ -3232,6 +3318,7 @@ function homeTodo() {
       if (d === 'mgr-cx') return go('admin', { tab: 'cancels' });
       if (d === 'fb') return go('admin', { tab: 'feedback' });
       if (d === 'tr') return go('transport');
+      if (d === 'sh') return go('shuttle', { date: b.dataset.id });
       go('spa', { date: T, mode: 'day' });
       if (d === 'fill') quickFill();
       else if (d === 'void') voidList();
@@ -5378,7 +5465,9 @@ var GUIDE_LIST = [
   { id: 'gala', icon: 'gala', show: function () { return hasMod('GALA'); } },
   { id: 'cancels', icon: 'x', show: function () { return hasMod('SPA') || hasMod('SCOOTER') || hasMod('CANCELS'); } },
   { id: 'accounting', icon: 'coin', show: function () { return hasMod('COMMISSION') || hasMod('TRANSNET'); } },
+  { id: 'shuttle', icon: 'van', show: function () { return hasMod('SHUTTLE'); } },   // 2.13.0
   { id: 'night', icon: 'scooter', show: function () { return hasMod('SCONIGHT'); } },
+  { id: 'driver', icon: 'van', show: function () { return hasMod('SHUTTLEDRV'); } },
   { id: 'admin', icon: 'crown', show: function () { return adminTabs().length > 0; } }
 ];
 
@@ -5580,6 +5669,38 @@ var GUIDE_EN = {
       'Island taxi: the vendor gets the price ÷ 1.07 − {share}% (resort share), as on his invoice.'] }
   ] },
 
+  shuttle: { tab: 'Shuttle', title: 'Shuttle (free resort vans)', intro: 'The resort\'s own vans and drivers: free, in or out, anywhere on Koh Lanta Yai. A guest who pays goes as an island taxi (Transport).', s: [
+    { id: 'page', who: 'all', h: 'The Shuttle page', b: [
+      { ul: ['Choose the day at the top (Today, Tomorrow, or the calendar). **To assign** = requests without a van yet; other days with requests to assign show next to the date.',
+        '**Vans**: one line per van from 07:00 to 21:00, each van run as a block (leaves · places · people/seats). On a phone the runs show as a list. The red line is now.',
+        '**All requests**: every request of the day with its notice (On time = 3 days or more before, Short notice = 1 to 3 days, Late = under 24 hours, Walk-in) and status.'] }] },
+    { id: 'request', who: 'gsa', h: 'New request (Reservation and GSA)', b: [
+      { ol: ['**New request**. Paste the guest\'s message (from Booking.com, Airbnb, email, WhatsApp…) in the box at the top and tap **Fill in from the message**: GEM fills the date, time, boat, place, people and phone it finds (yellow frame). **Check them.**',
+        'Direction: **In** (place → resort) or **Out** (resort → place). Pick-up place: Saladan Pier, a place from the island list, or Other. For another hotel, type its name and the guest\'s room there.',
+        'Type the **reservation name as in our system** (it goes on the name sign) and the reservation number, so the stay can be traced later.',
+        '**Save request**. GEM then asks which van (next part). Same guest twice on one day: GEM asks first.'] },
+      'Walk-in / called on arrival: tick it. Late requests and walk-ins get the next free van (30-60 minutes), or a taxi the guest pays.'] },
+    { id: 'assign', who: 'gsa', h: 'Put a request on a van', b: [
+      { ol: ['Tap **Assign** on a request. GEM shows when the van should leave (boat time minus the minutes to the place) and the vans already going close to that time (**good match**). Tap one to join it.',
+        'Or make a **new van run**: van, time it leaves the resort, driver (drivers on shift first).',
+        'Too many people for the seats, or the van is already out at that time: GEM asks before saving.'] },
+      'Tap a van run to change its van, time or driver, see its stops, print the **driver sheet** (Thai) or the **name signs**. Take a guest off a van from the request (**Take off the van**); an empty run disappears.'] },
+    { id: 'guest', who: 'gsa', h: 'Guest confirmation', b: [
+      'Open the request › **Copy guest confirmation**: the message is filled with the name, date, time, place, guests, boat and the front desk numbers. Paste it in Booking.com, Airbnb, Expedia, email or WhatsApp.',
+      'The request message (sent after booking) is in Admin › Shuttle settings › **Copy the request message**.'] },
+    { id: 'day', who: 'gsa', h: 'On the day', b: [
+      { ul: ['The driver taps his steps on his phone: left the resort › at the pick-up › guests on board › back at the resort. The van block on the board changes colour; guests on board = **Picked up**, back = **Done**. The GSA can tap the same steps from the van run.',
+        '**No-show**: open the request › No-show (Undo no-show if they turn up).',
+        '**Send a taxi instead (guest pays)**: opens the island taxi form with the details (Transport, LINE to the vendor as usual). Once saved, the request closes as **Taxi instead**.',
+        '**Cancel request** needs a reason.',
+        'Print › **Driver sheets** (one per van, Thai), **Name signs** (one A4 per group, the reservation name very large), or the day\'s list.'] }] },
+    { id: 'settings', who: 'manager', h: 'Shuttle settings (Managers)', b: [
+      { ul: ['**Vans**: name, plate, seats; out of service needs a reason (it cannot be given runs).',
+        '**Driver shifts**: one week at a time, tap a box: Morning › Afternoon › Off › empty, then **Save shifts**. **Copy last week** copies the week before. Drivers are people with the position **Driver** (Admin › People).',
+        '**Places**: minutes from the resort (used to say when the van should leave; empty = {shDefMin}) and the Thai name for the driver sheet. The places are the island taxi list plus Saladan Pier.',
+        'Boat companies, ports, shift times, front desk numbers and the two guest messages (GEM fills in the name, date, time, place, guests, boat and the front desk numbers).'] }] }
+  ] },
+
   gala: { tab: 'Gala', title: 'Gala dinners', intro: 'Table bookings for the Christmas and New Year gala dinners.', s: [
     { id: 'floor', who: 'all', h: 'The floor map', b: [
       { ul: ['Switch Christmas / New Year at the top. Zones as tabs, or **Whole floor**.',
@@ -5628,6 +5749,14 @@ var GUIDE_EN = {
         'Tap **Take a photo** and photograph the scooter. The photo is required.',
         'Tap **Confirm**. GEM saves the time by itself; you cannot change it.'] },
       'The GSA finishes the return in the morning (charge, payment). The list at the bottom shows what you took back today and yesterday.'] }
+  ] },
+  driver: { tab: 'Driver', title: 'Shuttle driver', intro: 'For drivers: your runs and the steps on your phone, in Thai.', s: [
+    { id: 'how', who: 'all', h: 'Your day', b: [
+      { ol: ['Sign in on your phone with your name and PIN (add GEM to the home screen). GEM opens **your runs** (in Thai): today or tomorrow.',
+        'Each run: the time you leave, then each stop: time, place (the other hotel and room), the reservation name, people, big bags, boat. **WhatsApp** / **Call** the guest if you cannot find them.',
+        '**Name sign**: shows the reservation name full screen to hold up at the pier.',
+        'Tap the big button at each step: **left the resort** › **at the pick-up** › **guests on board** › **back at the resort**. The front desk sees it at once.'] },
+      'Only your own runs are shown. A change by the front desk shows when you open the page again.'] }
   ] },
   accounting: { tab: 'Accounting', title: 'Accounting', intro: 'Spa commission, voucher history, the PMS check and scooter money.', s: [
     { id: 'page', who: 'all', h: 'The Accounting page', b: [
@@ -5901,6 +6030,38 @@ var GUIDE_TH = {
       'แท็กซี่: ผู้ให้บริการได้ราคา ÷ 1.07 − {share}% (ส่วนแบ่งรีสอร์ท) ตามใบแจ้งหนี้'] }
   ] },
 
+  shuttle: { tab: 'รถรับส่งรีสอร์ท', title: 'รถรับส่งรีสอร์ท (รถตู้ฟรีของรีสอร์ท)', intro: 'รถตู้และคนขับของรีสอร์ทเอง ฟรี ทั้งขาเข้าและขาออก ทุกที่บนเกาะลันตาใหญ่ ถ้าลูกค้าจ่ายเงิน ให้ใช้แท็กซี่บนเกาะ (หน้ารถรับส่ง)', s: [
+    { id: 'page', who: 'all', h: 'หน้ารถรับส่งรีสอร์ท', b: [
+      { ul: ['เลือกวันด้านบน (วันนี้ พรุ่งนี้ หรือปฏิทิน) **To assign** = คำขอที่ยังไม่มีรถ วันอื่นที่มีคำขอรอจัดรถจะแสดงข้างวันที่',
+        '**Vans**: หนึ่งแถวต่อรถหนึ่งคัน 07:00 ถึง 21:00 แต่ละรอบเป็นกล่อง (เวลาออก · สถานที่ · คน/ที่นั่ง) บนมือถือแสดงเป็นรายการ เส้นสีแดง = ตอนนี้',
+        '**All requests**: คำขอทั้งหมดของวัน พร้อมการแจ้งล่วงหน้า (On time = 3 วันขึ้นไป, Short notice = 1 ถึง 3 วัน, Late = ไม่ถึง 24 ชั่วโมง, Walk-in) และสถานะ'] }] },
+    { id: 'request', who: 'gsa', h: 'คำขอใหม่ (สำรองห้องพักและ GSA)', b: [
+      { ol: ['กด **New request** วางข้อความของลูกค้า (จาก Booking.com, Airbnb, อีเมล, WhatsApp…) ในช่องด้านบน แล้วกด **Fill in from the message** ระบบจะกรอกวันที่ เวลา เรือ สถานที่ จำนวนคน และเบอร์โทรที่หาเจอ (กรอบสีเหลือง) **ตรวจสอบทุกครั้ง**',
+        'ทิศทาง: **In** (สถานที่ → รีสอร์ท) หรือ **Out** (รีสอร์ท → สถานที่) จุดรับ: ท่าเรือศาลาด่าน สถานที่จากรายการบนเกาะ หรือ Other ถ้าเป็นโรงแรมอื่น พิมพ์ชื่อโรงแรมและห้องของลูกค้าที่นั่น',
+        'พิมพ์ **ชื่อการจองตามในระบบของเรา** (ใช้บนป้ายชื่อ) และเลขที่การจอง เพื่อย้อนดูประวัติได้ภายหลัง',
+        'กด **Save request** ระบบจะถามว่าใช้รถคันไหน (หัวข้อถัดไป) ถ้าลูกค้าคนเดิมสองครั้งในวันเดียว ระบบจะถามก่อน'] },
+      'Walk-in / โทรมาตอนถึง: ติ๊กช่องนี้ คำขอที่แจ้งช้าและ walk-in ได้รถคันถัดไปที่ว่าง (30-60 นาที) หรือแท็กซี่ที่ลูกค้าจ่ายเอง'] },
+    { id: 'assign', who: 'gsa', h: 'จัดคำขอขึ้นรถ', b: [
+      { ol: ['กด **Assign** ที่คำขอ ระบบจะบอกเวลาที่รถควรออก (เวลาเรือถึงลบด้วยนาทีไปถึงจุดรับ) และรถที่จะออกใกล้เวลานั้นอยู่แล้ว (**good match**) แตะเพื่อรวมไปคันเดียวกัน',
+        'หรือสร้าง **รอบรถใหม่**: รถ เวลาออกจากรีสอร์ท คนขับ (คนขับที่อยู่ในกะขึ้นก่อน)',
+        'คนเกินที่นั่ง หรือรถคันนั้นออกไปแล้วในเวลานั้น: ระบบจะถามก่อนบันทึก'] },
+      'แตะรอบรถเพื่อเปลี่ยนรถ เวลา หรือคนขับ ดูจุดรับ พิมพ์ **ใบงานคนขับ** (ภาษาไทย) หรือ **ป้ายชื่อ** เอาลูกค้าออกจากรถได้ที่คำขอ (**Take off the van**) รอบที่ไม่มีลูกค้าจะหายไป'] },
+    { id: 'guest', who: 'gsa', h: 'ข้อความยืนยันถึงลูกค้า', b: [
+      'เปิดคำขอ › **Copy guest confirmation** ข้อความจะมีชื่อ วันที่ เวลา สถานที่ จำนวนคน เรือ และเบอร์แผนกต้อนรับครบ วางใน Booking.com, Airbnb, Expedia, อีเมล หรือ WhatsApp',
+      'ข้อความขอรายละเอียด (ส่งหลังจอง) อยู่ที่ Admin › Shuttle settings › **Copy the request message**'] },
+    { id: 'day', who: 'gsa', h: 'ในวันรับส่ง', b: [
+      { ul: ['คนขับกดขั้นตอนในมือถือ: ออกรถ › ถึงจุดรับ › รับลูกค้าแล้ว › ถึงรีสอร์ท กล่องรถบนบอร์ดเปลี่ยนสี รับลูกค้าแล้ว = **Picked up** ถึงรีสอร์ท = **Done** GSA กดขั้นตอนเดียวกันได้ที่รอบรถ',
+        '**No-show**: เปิดคำขอ › No-show (Undo no-show ถ้าลูกค้ามา)',
+        '**Send a taxi instead (guest pays)**: เปิดฟอร์มแท็กซี่บนเกาะพร้อมข้อมูล (หน้ารถรับส่ง ส่ง LINE ถึงผู้ให้บริการตามปกติ) บันทึกแล้วคำขอปิดเป็น **Taxi instead**',
+        '**Cancel request** ต้องใส่เหตุผล',
+        'Print › **Driver sheets** (หนึ่งแผ่นต่อรถ ภาษาไทย), **Name signs** (A4 หนึ่งแผ่นต่อกลุ่ม ชื่อการจองตัวใหญ่) หรือรายการของวัน'] }] },
+    { id: 'settings', who: 'manager', h: 'ตั้งค่ารถรับส่งรีสอร์ท (ผู้จัดการ)', b: [
+      { ul: ['**Vans**: ชื่อ ทะเบียน ที่นั่ง รถที่ใช้ไม่ได้ต้องใส่เหตุผล (จัดรอบให้ไม่ได้)',
+        '**กะคนขับ**: ทีละสัปดาห์ แตะช่อง: เช้า › บ่าย › หยุด › ว่าง แล้วกด **Save shifts** ปุ่ม **Copy last week** คัดลอกสัปดาห์ก่อน คนขับคือพนักงานที่มีตำแหน่ง **Driver** (Admin › People)',
+        '**Places**: นาทีจากรีสอร์ท (ใช้บอกเวลารถควรออก ว่าง = {shDefMin}) และชื่อภาษาไทยสำหรับใบงานคนขับ สถานที่มาจากรายการแท็กซี่บนเกาะ และท่าเรือศาลาด่าน',
+        'บริษัทเรือ ท่าเรือต้นทาง เวลากะ เบอร์แผนกต้อนรับ และข้อความถึงลูกค้าสองแบบ (ระบบกรอกชื่อ วันที่ เวลา สถานที่ จำนวนคน เรือ และเบอร์แผนกต้อนรับให้)'] }] }
+  ] },
+
   gala: { tab: 'กาลาดินเนอร์', title: 'กาลาดินเนอร์', intro: 'การจองโต๊ะงานกาลาดินเนอร์คริสต์มาสและปีใหม่', s: [
     { id: 'floor', who: 'all', h: 'ผังโต๊ะ', b: [
       { ul: ['สลับคริสต์มาส / ปีใหม่ ด้านบน โซนเป็นแท็บ หรือดู **Whole floor** (ทั้งงาน)',
@@ -5949,6 +6110,14 @@ var GUIDE_TH = {
         'แตะ **ถ่ายรูปรถ** แล้วถ่ายรูปรถ ต้องมีรูปทุกครั้ง',
         'แตะ **ยืนยันรับรถคืน** ระบบบันทึกเวลาให้เอง แก้ไขไม่ได้'] },
       'ตอนเช้า GSA จะคิดเงินและปิดรายการเอง รายการด้านล่างแสดงรถที่รับคืนวันนี้และเมื่อวาน'] }
+  ] },
+  driver: { tab: 'คนขับ', title: 'คนขับรถรับส่งรีสอร์ท', intro: 'สำหรับคนขับ: งานของคุณและขั้นตอนในมือถือ เป็นภาษาไทย', s: [
+    { id: 'how', who: 'all', h: 'งานของคุณ', b: [
+      { ol: ['เข้าระบบในมือถือด้วยชื่อและ PIN (เพิ่ม GEM ไว้ที่หน้าจอหลัก) ระบบจะเปิด **งานของคุณ** (ภาษาไทย): วันนี้ หรือ พรุ่งนี้',
+        'แต่ละรอบ: เวลาออกรถ แล้วแต่ละจุด: เวลา สถานที่ (โรงแรมอื่นและห้อง) ชื่อการจอง จำนวนคน กระเป๋าใหญ่ เรือ กด **WhatsApp** / **โทร** หาลูกค้าถ้าหาไม่เจอ',
+        '**ป้ายชื่อ**: แสดงชื่อการจองเต็มหน้าจอ ใช้ถือรอที่ท่าเรือ',
+        'กดปุ่มใหญ่ทุกขั้นตอน: **ออกรถแล้ว** › **ถึงจุดรับแล้ว** › **รับลูกค้าแล้ว** › **ถึงรีสอร์ทแล้ว** แผนกต้อนรับเห็นทันที'] },
+      'แสดงเฉพาะงานของคุณ ถ้าแผนกต้อนรับเปลี่ยนงาน จะเห็นเมื่อเปิดหน้าใหม่'] }
   ] },
   accounting: { tab: 'บัญชี', title: 'บัญชี', intro: 'ค่าคอมมิชชั่นสปา ประวัติวอเชอร์ การตรวจกับ PMS และเงินค่าเช่ารถ', s: [
     { id: 'page', who: 'all', h: 'หน้าบัญชี', b: [
@@ -6026,6 +6195,7 @@ var GUIDE_TH = {
 
 /* What's new (newest first). g = the guides it belongs to. */
 var GUIDE_NEWS = [
+  { ver: '2.13.0', g: ['shuttle', 'driver'], en: 'New Shuttle module: the resort\'s free vans. Requests (paste the guest\'s message), a van planning board, driver shifts, name signs and Thai driver sheets, guest confirmation to copy, and the Driver sign-in with a Thai phone screen.', th: 'โมดูลใหม่ รถรับส่งรีสอร์ท: รถตู้ฟรีของรีสอร์ท คำขอ (วางข้อความลูกค้า) บอร์ดจัดรถ กะคนขับ ป้ายชื่อและใบงานคนขับภาษาไทย ข้อความยืนยันถึงลูกค้า และการเข้าระบบของคนขับด้วยหน้าจอมือถือภาษาไทย' },
   { ver: '2.12.5', g: ['transport'], en: 'Transport LINE: driver details work for several confirmed jobs (GEM asks which job, or the vendor starts with the voucher number); the vendor menu word รอตอบรับ.', th: 'LINE รถรับส่ง: ข้อมูลคนขับใช้ได้เมื่อยืนยันหลายงานพร้อมกัน (ระบบถามว่างานไหน หรือพิมพ์เลขงานนำหน้า) และคำสั่งเมนู รอตอบรับ' },
   { ver: '2.12.4', g: ['transport'], en: 'Transport: two LINE accounts (private van, island taxi) in the vendor\'s groups; daily batch at 17:00 to save LINE messages; after 17:00 vans for tomorrow are phoned first; phoned trips confirmed by the vendor in LINE; pick-up / drop-off photos and driver name on the trip.', th: 'รถรับส่ง: LINE สองบัญชี (รถตู้ แท็กซี่) ในกลุ่มของผู้ให้บริการ ส่งการ์ดรวมรอบ 17:00 เพื่อประหยัดข้อความ หลัง 17:00 รถตู้ของพรุ่งนี้ต้องโทรก่อน งานที่โทรจองให้ผู้ให้บริการกดยืนยันใน LINE รูปรับ-ส่งลูกค้าและชื่อคนขับอยู่ในทริป' },
   { ver: '2.12.3', g: ['start', 'scooter', 'transport', 'accounting'], en: 'Home: To do on the left, services on the right. Scooters: promotion THB off every day, swap with a reason (scooter problem keeps the price), room change and price correction after the return, history without side scrolling, Accounting › Scooters. Vans: price by adults (1-4 / 5-8), children free, 8 seats, All Thai passengers.', th: 'หน้าแรก: สิ่งที่ต้องทำอยู่ซ้าย บริการอยู่ขวา รถจักรยานยนต์: โปรลดทุกวัน เปลี่ยนรถพร้อมเหตุผล (รถเสียใช้ราคาเดิม) เปลี่ยนห้องและแก้ราคาหลังคืนรถ ประวัติไม่ต้องเลื่อนข้าง Accounting › Scooters รถตู้: ราคาตามผู้ใหญ่ (1-4 / 5-8) เด็กไม่คิดเงิน 8 ที่นั่ง All Thai passengers' },
@@ -6058,7 +6228,7 @@ function setGuideLang(l) { try { localStorage.setItem('adlt_glang', l); } catch 
 function guidesForMe() { return GUIDE_LIST.filter(function (x) { return x.show(); }); }
 /** The guide that belongs to the page the person is on. */
 function guideForView() {
-  var m = { home: 'start', spa: 'spa', scooter: 'scooter', night: 'night', transport: 'transport', gala: 'gala', accounting: 'accounting', admin: state.adminTab === 'cancels' ? 'cancels' : 'admin' };   // 2.11.0: People / Positions are in the Admin guide
+  var m = { home: 'start', spa: 'spa', scooter: 'scooter', night: 'night', transport: 'transport', shuttle: 'shuttle', driver: 'driver', gala: 'gala', accounting: 'accounting', admin: state.adminTab === 'cancels' ? 'cancels' : 'admin' };   // 2.11.0: People / Positions are in the Admin guide
   var id = state.view === 'guide' ? HG.g : m[state.view];
   return guidesForMe().some(function (x) { return x.id === id; }) ? id : 'start';
 }
@@ -6069,7 +6239,7 @@ function guideFacts() {
   return { ver: UI_VER, open: s.open || '07:00', close: s.close || '22:00', cap: s.cap || 3, hold: s.hold === undefined ? 10 : s.hold,
     rate: s.rate === undefined ? 30 : s.rate, wht: s.wht === undefined ? 3 : s.wht, lengths: (s.lengths || [30, 60, 90, 120]).join(' / '),
     scoHold: c.hold === undefined ? 30 : c.hold, test: c.test === undefined ? 10 : c.test,
-    urgentH: tr.urgent === undefined ? 4 : tr.urgent, freeH: tr.freeH === undefined ? 24 : tr.freeH, halfH: tr.halfH === undefined ? 12 : tr.halfH, halfPct: tr.halfPct === undefined ? 50 : tr.halfPct,
+    shDefMin: (SH.board && SH.board.settings.defMin) || 30, urgentH: tr.urgent === undefined ? 4 : tr.urgent, freeH: tr.freeH === undefined ? 24 : tr.freeH, halfH: tr.halfH === undefined ? 12 : tr.halfH, halfPct: tr.halfPct === undefined ? 50 : tr.halfPct,
     taxiFee: tr.taxiFee === undefined ? 100 : tr.taxiFee, share: tr.share === undefined ? 15 : tr.share, trWht: tr.wht === undefined ? 3 : tr.wht,
     best: c.best === false ? (th ? 'ปิดอยู่' : 'off') : (th ? 'เปิดอยู่' : 'on'), rates: c.rates || { '125': { hour: 50, half: 25, h12: 250, h24: 400, late: 50 }, '160': { hour: 80, half: 40, h12: 450, h24: 600, late: 80 } } };
 }
@@ -6611,6 +6781,7 @@ function trForm(o) {
   var title = cur ? 'Change ' + cur.vcNo : 'New ' + TR_KIND[kind].toLowerCase();
   var askHow = !cur && kind === 'TAXI';
   if (askHow) { var nd = new Date(), mm = Math.ceil((nd.getHours() * 60 + nd.getMinutes() + 10) / 5) * 5 % 1440; f.pickup = ('0' + Math.floor(mm / 60)).slice(-2) + ':' + ('0' + mm % 60).slice(-2); f.date = state.boot.today; }   // default: in about 10 minutes
+  if (!cur && o.prefill) Object.keys(o.prefill).forEach(function (k) { if (o.prefill[k] !== undefined && o.prefill[k] !== '') f[k] = o.prefill[k]; });   // 2.13.0 from a shuttle request (Send a taxi instead)
   // 2.12.4 when the card goes: now, with the daily batch, or (vans for tomorrow after the batch hour) phone the vendor first
   var S = b.settings || {}, bkkHour = function () { return new Date(Date.now() + 7 * 3600e3).getUTCHours(); };
   var phoneFirst = function () { return !cur && kind !== 'TAXI' && S.batch && f.date === addDays(state.boot.today, 1) && bkkHour() >= S.batchH; };
@@ -6753,6 +6924,7 @@ function trForm(o) {
       m.close();
       if (r.warn) setTimeout(function () { toast(r.warn, true); }, 2600);
       toast((cur ? 'Saved ' : 'Booked ') + r.trip.vcNo + (r.sent ? (r.sent.ok ? ' · sent to the vendor\'s LINE.' : ' · NOT sent to LINE (' + r.sent.why + '): call the vendor.') : r.queued ? ' · goes to the vendor with the daily batch at ' + r.batchH + ':00.' : '.'), r.sent && !r.sent.ok);
+      if (o.onSaved) return o.onSaved(r);   // 2.13.0 the shuttle request is closed as "Taxi instead"; stay on the Shuttle page
       if (state.view === 'transport') trDraw(true); else go('transport');
     }).catch(function (e) { q('#tfErr').textContent = e.message; });
   };
@@ -7059,6 +7231,593 @@ function trTodoRows() {
     return ['<div class="todo-row"><span class="ti">' + IC('car') + '</span><span class="tx"><b>' + n + ' transport trip' + (n > 1 ? 's need' : ' needs') + ' attention</b><small>' +
       [urgent ? urgent + ' not confirmed by the vendor' : '', bills ? bills + ' without a POS bill (today and earlier)' : ''].filter(Boolean).join(' · ') + '</small></span><button type="button" class="btn sm" data-do="tr">Open</button></div>'];
   }).catch(function () { return []; });
+}
+</script>
+
+<script>
+/* ShuttlePage.html
+ * 2.13.0 Shuttle: the resort's free vans. Board (to assign + a time line per van), request form (paste the guest's message),
+ * assign to a van run, run details (driver, time, status), guest confirmation (copy), name signs and driver sheets (print),
+ * "Send a taxi instead" (Transport island taxi), Admin › Shuttle settings, and the driver's Thai phone screen (VIEWS.driver).
+ */
+var SH = { date: null, board: null };
+var SH_NOTICE = { ONTIME: ['rs', 'On time'], SHORT: ['hold', 'Short notice'], LATE: ['ns', 'Late'], WALKIN: ['ns', 'Walk-in'] };
+var SH_STATUS = { NEW: ['hold', 'To assign'], PLANNED: ['rs', 'Planned'], PICKED: ['rs tr-ok', 'Picked up'], DONE: ['done', 'Done'], NOSHOW: ['ns', 'No-show'], CANCELLED: ['done', 'Cancelled'], TAXI: ['done', 'Taxi instead'] };
+var SH_RUNST = { PLANNED: ['Planned', 'ยังไม่ออก'], OUT: ['On the way', 'ออกรถแล้ว'], AT: ['At the pick-up', 'ถึงจุดรับ'], ONBOARD: ['Coming back', 'รับลูกค้าแล้ว'], BACK: ['Back at the resort', 'ถึงรีสอร์ท'] };
+var SH_NEXT = { PLANNED: 'OUT', OUT: 'AT', AT: 'ONBOARD', ONBOARD: 'BACK' };
+var SH_DAY0 = 7 * 60, SH_DAY1 = 21 * 60;   // the time line: 07:00 to 21:00
+
+function shCanBook() { return hasMod('SHUTTLE') && can('STAFF'); }
+function shPill(s) { var x = SH_STATUS[s] || ['done', s]; return '<span class="pill ' + x[0] + '">' + x[1] + '</span>'; }
+function shNoticePill(n) { var x = SH_NOTICE[n]; return x ? '<span class="pill ' + x[0] + '">' + x[1] + '</span>' : ''; }
+function shWhere(r) { return r.dir === 'OUT' ? 'Resort → ' + r.placeName : r.placeName + ' → Resort'; }
+function shPax(r) { return r.pax + ' guest' + (r.pax > 1 ? 's' : '') + (r.children ? ' (' + r.children + ' child' + (r.children > 1 ? 'ren' : '') + ')' : ''); }
+function shMin(t) { var m = String(t || '').match(/^(\d{1,2}):(\d{2})$/); return m ? +m[1] * 60 + +m[2] : -1; }
+function shTime(m) { m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+function shTravel(placeId) { var b = SH.board, p = b && b.places.filter(function (x) { return x.placeId === placeId; })[0]; return p && p.min !== '' ? +p.min : (b ? b.settings.defMin : 30); }
+function shDayLabel(d) { var T = state.boot.today; return d === T ? 'Today' : d === addDays(T, 1) ? 'Tomorrow' : d === addDays(T, -1) ? 'Yesterday' : trDay(d); }
+function shLoad(quiet) { return (quiet ? apiQuiet : api)('getShuttleBoard', SH.date).then(function (b) { SH.board = b; return b; }); }
+
+VIEWS.shuttle = function (v, opts) {
+  if (!hasMod('SHUTTLE')) return go('home');
+  SH.date = opts.date || SH.date || state.boot.today;
+  v.innerHTML = '<div class="page sh-page"><div class="g-head"><div class="spa-title"><h1>Shuttle <span class="th">รถรับส่งรีสอร์ท</span></h1><p>Free resort vans, in or out, anywhere on Koh Lanta Yai.</p></div>' +
+    '<div class="g-tools">' + (shCanBook() ? '<button class="btn primary" id="shNew">' + IC('plus') + 'New request</button>' : '') +
+    '<button class="icon-btn" id="shReload" data-tip="Refresh" aria-label="Refresh">' + IC('refresh') + '</button><button class="btn sm" id="shPrint" aria-haspopup="menu">' + IC('list') + 'Print</button></div></div>' +
+    '<div class="sh-daybar"><button class="icon-btn" id="shPrev" aria-label="Day before">' + IC('left') + '</button><button type="button" class="dd-btn sh-date" id="shDate" aria-haspopup="dialog"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button>' +
+    '<button class="icon-btn" id="shNext" aria-label="Next day">' + IC('right') + '</button><div class="seg sm" id="shQuick"><button type="button" data-d="0">Today</button><button type="button" data-d="1">Tomorrow</button></div><span id="shOther" class="sh-other"></span></div>' +
+    '<div id="shBody" style="min-height:240px;position:relative;margin-top:12px"></div></div>';
+  var setDay = function (d) { SH.date = d; rememberView(); shDraw(false); };
+  $('shPrev').onclick = function () { setDay(addDays(SH.date, -1)); };
+  $('shNext').onclick = function () { setDay(addDays(SH.date, 1)); };
+  $('shDate').onclick = function () { datePicker(this, SH.date, setDay); };
+  $('shQuick').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) setDay(addDays(state.boot.today, +b.dataset.d)); };
+  if ($('shNew')) $('shNew').onclick = function () { shForm({}); };
+  $('shReload').onclick = function () { shDraw(false); };
+  $('shPrint').onclick = function () {
+    var b = SH.board; if (!b) return;
+    menu(this, [{ group: 'Print · ' + shDayLabel(b.date) }, { icon: 'van', label: 'Driver sheets (one per van, Thai)', run: function () { shPrintSheets(b.runs); } },
+      { icon: 'guest', label: 'Name signs for the pier', run: function () { shPrintSigns(b.requests.filter(function (r) { return ['NEW', 'PLANNED'].indexOf(r.status) >= 0; })); } },
+      { icon: 'list', label: 'All requests of the day', run: shPrintList }]);
+  };
+  shDraw(false);
+};
+function shDraw(quiet) {
+  var box = $('shBody'); if (!box) return;
+  $('shDate').querySelector('.v').textContent = shDayLabel(SH.date) + (shDayLabel(SH.date).length < 10 ? ' · ' + fmtDate(SH.date) : '');
+  $('shQuick').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', addDays(state.boot.today, +b.dataset.d) === SH.date); });
+  var done = quiet ? function () {} : secLoad(box, 'load', 'Loading the shuttle');
+  return shLoad(quiet).then(function (b) {
+    if (state.view !== 'shuttle' || !$('shBody') || b.date !== SH.date) return;
+    var other = Object.keys(b.toAssignDays).filter(function (d) { return d !== b.date; }).sort();
+    $('shOther').innerHTML = other.length ? 'To assign: ' + other.slice(0, 4).map(function (d) { return '<button type="button" class="pill hold" data-go="' + d + '">' + esc(shDayLabel(d)) + ' · ' + b.toAssignDays[d] + '</button>'; }).join(' ') : '';
+    $('shOther').onclick = function (e) { var x = e.target.closest('[data-go]'); if (x) { SH.date = x.dataset.go; shDraw(false); } };
+    var todo = b.requests.filter(function (r) { return r.status === 'NEW'; });
+    var html = (todo.length ? '<section class="glass panel sh-todo"><h2 class="tr-h">To assign <span class="th">' + todo.length + '</span></h2>' + todo.map(function (r) { return shRow(r, true); }).join('') + '</section>' : '') +
+      '<section class="glass panel sh-vans" style="margin-top:14px"><h2 class="tr-h">Vans <span class="th">' + b.runs.length + ' run' + (b.runs.length === 1 ? '' : 's') + '</span></h2>' + shTimeline(b) + '</section>' +
+      '<section class="glass panel" style="margin-top:14px"><h2 class="tr-h">All requests <span class="th">' + esc(shDayLabel(b.date)) + '</span></h2>' +
+      (b.requests.length ? b.requests.map(function (r) { return shRow(r, false); }).join('') : '<div class="empty">No shuttle requests ' + (b.date === b.today ? 'today' : 'on this day') + '.</div>') + '</section>';
+    $('shBody').innerHTML = html;
+    $('shBody').onclick = function (e) {
+      var a = e.target.closest('[data-assign]'); if (a) { e.stopPropagation(); return shAssign(shFind(a.dataset.assign)); }
+      var run = e.target.closest('[data-run]'); if (run) return shRunDetails(run.dataset.run);
+      var r = e.target.closest('[data-req]'); if (r) shDetails(shFind(r.dataset.req));
+    };
+  }).catch(function (e) { if (!e.handled && $('shBody')) $('shBody').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+}
+function shFind(id) { return SH.board && SH.board.requests.filter(function (r) { return r.reqId === id; })[0]; }
+function shRun(id) { return SH.board && SH.board.runs.filter(function (r) { return r.runId === id; })[0]; }
+function shRow(r, assign) {
+  var run = r.runId ? shRun(r.runId) : null;
+  var sub = [r.resName, r.roomNo ? 'Rm ' + r.roomNo : '', shPax(r), r.boat ? r.boat + (r.fromPort ? ' from ' + r.fromPort : '') : '', r.otherHotel ? r.otherHotel + (r.otherRoom ? ' rm ' + r.otherRoom : '') : '',
+    run ? run.vanName + ' leaves ' + run.depart + (run.driverName ? ' · ' + run.driverName : '') : ''].filter(Boolean).join(' · ');
+  return '<div class="tr-row' + (['CANCELLED', 'TAXI', 'NOSHOW'].indexOf(r.status) >= 0 ? ' off' : '') + '" data-req="' + esc(r.reqId) + '" role="button" tabindex="0"><span class="tr-time"><b>' + esc(r.time) + '</b><small>' + (r.dir === 'IN' ? 'arrives' : 'leaves') + '</small></span>' +
+    '<span class="tr-what"><b>' + IC(r.dir === 'IN' ? 'home' : 'door2') + esc(shWhere(r)) + '</b><small>' + esc(sub) + '</small></span><span class="tr-tags">' +
+    (r.status === 'NEW' || r.status === 'PLANNED' ? shNoticePill(r.notice) : '') + shPill(r.status) +
+    (assign && shCanBook() ? '<button type="button" class="btn sm primary" data-assign="' + esc(r.reqId) + '">' + IC('van') + 'Assign</button>' : '') + '</span></div>';
+}
+/** One row per van, its runs as blocks on a 07:00-21:00 line (a list on small screens). */
+function shTimeline(b) {
+  var span = SH_DAY1 - SH_DAY0, pct = function (m) { return Math.max(0, Math.min(100, (m - SH_DAY0) / span * 100)); };
+  var hours = ''; for (var h = 7; h <= 21; h += 2) hours += '<span style="left:' + pct(h * 60) + '%">' + ('0' + h).slice(-2) + ':00</span>';
+  var nowM = b.date === b.today ? shMin(b.now.slice(11, 16)) : -1;
+  return '<div class="sh-tl"><div class="sh-tl-head"><span></span><div class="sh-hours">' + hours + '</div></div>' + b.vans.filter(function (v) { return v.active || b.runs.some(function (r) { return r.vanId === v.vanId; }); }).map(function (v) {
+    var runs = b.runs.filter(function (r) { return r.vanId === v.vanId; });
+    var drivers = runs.map(function (r) { return r.driverName; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    return '<div class="sh-van' + (v.active ? '' : ' off') + '"><div class="sh-van-name"><b>' + IC('van') + esc(v.name) + '</b><small>' + esc([v.plate, v.seats + ' seats', v.active ? '' : 'out of service'].filter(Boolean).join(' · ')) + '</small>' +
+      (drivers.length ? '<small class="sh-drv">' + IC('guest') + esc(drivers.join(', ')) + '</small>' : '') + '</div>' +
+      '<div class="sh-track">' + (nowM >= SH_DAY0 && nowM <= SH_DAY1 ? '<i class="sh-now" style="left:' + pct(nowM) + '%"></i>' : '') + runs.map(function (r) {
+        var l = pct(r.startMin), w = Math.max(6, pct(r.endMin) - l), full = r.pax > r.seats;
+        return '<button type="button" class="sh-run st-' + r.status + (full ? ' full' : '') + '" data-run="' + esc(r.runId) + '" style="left:' + l + '%;width:' + w + '%" data-tip="' + esc(r.depart + '–' + r.back + ' · ' + r.stops.map(function (s) { return s.placeName; }).join(', ') + ' · ' + SH_RUNST[r.status][0]) + '">' +
+          '<b>' + esc(r.depart) + '</b><span>' + esc(r.stops.map(function (s) { return s.placeName; }).join(' · ') || 'no stops') + '</span><small>' + r.pax + '/' + r.seats + '</small></button>';
+      }).join('') + '</div>' +
+      '<div class="sh-list">' + (runs.length ? runs.map(function (r) {
+        return '<button type="button" class="sh-li st-' + r.status + '" data-run="' + esc(r.runId) + '"><b>' + esc(r.depart) + '–' + esc(r.back) + '</b><span>' + esc(r.stops.map(function (s) { return s.time + ' ' + s.placeName; }).join(' · ')) + '</span><small>' + r.pax + '/' + r.seats + ' · ' + esc(SH_RUNST[r.status][0]) + (r.driverName ? ' · ' + esc(r.driverName) : '') + '</small></button>';
+      }).join('') : '<small class="sh-free">Free all day</small>') + '</div></div>';
+  }).join('') + '</div>';
+}
+
+/* ---------------- request form (paste the guest's message) ---------------- */
+
+var SH_MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+/** Read a pasted guest message: date, time, boat, place, people, phone. Returns only what it found. */
+function shParse(text, b) {
+  var t = String(text || ''), low = t.toLowerCase(), out = {}, T = state.boot.today, year = +T.slice(0, 4);
+  var iso = function (y, m, d) { var s = y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2); if (!y0 && s < addDays(T, -7)) s = (y + 1) + s.slice(4); return s; }, y0 = false, m;
+  if ((m = t.match(/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})\b/))) { y0 = true; var yy = +m[3] < 100 ? 2000 + +m[3] : +m[3]; out.date = iso(yy > 2400 ? yy - 543 : yy, +m[2], +m[1]); }
+  else if ((m = low.match(/\b(\d{1,2})(?:st|nd|rd|th)?[\s\-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[\s,\-]*(\d{4}))?/))) { y0 = !!m[3]; out.date = iso(m[3] ? +m[3] : year, SH_MONTHS.indexOf(m[2]) + 1, +m[1]); }
+  else if ((m = low.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?/))) { y0 = !!m[3]; out.date = iso(m[3] ? +m[3] : year, SH_MONTHS.indexOf(m[1]) + 1, +m[2]); }
+  else if (/\btomorrow\b|พรุ่งนี้/.test(low)) out.date = addDays(T, 1);
+  else if (/\btoday\b|วันนี้/.test(low)) out.date = T;
+  if ((m = low.match(/\b(\d{1,2})[:.](\d{2})\s*(a\.?m\.?|p\.?m\.?)?/))) { var hh = +m[1]; if (m[3] && /p/.test(m[3]) && hh < 12) hh += 12; if (m[3] && /a/.test(m[3]) && hh === 12) hh = 0; if (hh < 24 && +m[2] < 60) out.time = ('0' + hh).slice(-2) + ':' + m[2]; }
+  else if ((m = low.match(/\b(\d{1,2})\s*(am|pm)\b/))) { var h2 = +m[1] % 12 + (m[2] === 'pm' ? 12 : 0); out.time = ('0' + h2).slice(-2) + ':00'; }
+  else if ((m = t.match(/(\d{1,2})[.:](\d{2})\s*น/))) out.time = ('0' + m[1]).slice(-2) + ':' + m[2];
+  var boat = (b.settings.boats || []).filter(function (x) { return x && low.indexOf(x.toLowerCase()) >= 0; })[0];
+  if (boat) out.boat = boat;
+  else if ((m = t.match(/([A-Z][\w&' ]{1,30}?)\s+(speed\s?boat|ferry|boat)/i))) out.boat = m[1].trim();
+  var port = (b.settings.ports || []).filter(function (x) { return x && new RegExp('\\b' + x.toLowerCase().replace(/[^a-z ]/g, '') + '\\b').test(low); })[0];
+  if (port) out.fromPort = port;
+  if (/sala\s?d[a]?r?n|ศาลาด่าน/.test(low) && /pier|ท่าเรือ|port|jetty/.test(low)) out.placeId = 'PIER';
+  else {
+    var pl = b.places.filter(function (x) { return x.placeId !== 'PIER' && low.indexOf(x.name.toLowerCase().split(/[,(]/)[0].trim()) >= 0; })[0];
+    if (pl) out.placeId = pl.placeId;
+    else if (/pier|ท่าเรือ/.test(low)) out.placeId = 'PIER';
+  }
+  if ((m = low.match(/(\d{1,2})\s*(persons?|pax|people|adults?|guests?|ppl|ท่าน|คน)\b/))) out.adults = +m[1];
+  if ((m = low.match(/(\d{1,2})\s*(kids?|child(?:ren)?|เด็ก)/))) out.children = +m[1];
+  if ((m = t.match(/(\+?\d[\d\s\-()]{7,}\d)/))) out.phone = m[1].replace(/\s{2,}/g, ' ').trim();
+  if ((m = t.match(/(?:room|ห้อง)\s*(?:number|no\.?)?\s*:?\s*([A-Z]?\d{1,4}[A-Z]?)/i))) out.otherRoom = m[1];
+  return out;
+}
+function shForm(o) {
+  var b = SH.board, cur = o.req || null;
+  if (!b) return shLoad(true).then(function () { shForm(o); });
+  var f = cur ? Object.assign({}, cur) : { dir: 'IN', date: SH.date && SH.date >= state.boot.today ? SH.date : state.boot.today, time: '', placeId: 'PIER', placeName: '', otherHotel: '', otherRoom: '', boat: '', fromPort: '',
+    adults: 2, children: 0, bags: 0, phone: '', resName: '', resNo: '', roomNo: '', channel: '', note: '', walkIn: false };
+  if (cur) f.walkIn = cur.notice === 'WALKIN';
+  var opts = b.places.map(function (p) { return { value: p.placeId, label: p.name, sub: (p.min !== '' ? p.min + ' min from the resort' : '') + (p.th ? (p.min !== '' ? ' · ' : '') + p.th : '') }; }).concat([{ value: 'OTHER', label: 'Other place (type it)' }]);
+  var num = function (id, label, val) { return '<div class="tf-step"><small>' + label + '</small><div class="stepper"><button type="button" class="icon-btn" data-n="' + id + ':-1" aria-label="Fewer ' + label + '">−</button><input class="input" id="' + id + '" inputmode="numeric" value="' + val + '" aria-label="' + label + '"><button type="button" class="icon-btn" data-n="' + id + ':1" aria-label="More ' + label + '">' + IC('plus') + '</button></div></div>'; };
+  var m = openModal('<div class="sf-head"><h3>' + (cur ? 'Change shuttle request' : 'New shuttle request') + ' <span class="th">รถรับส่งรีสอร์ท</span></h3><p class="sub">Free, in or out, anywhere on Koh Lanta Yai. A guest who pays goes as an island taxi (Transport).</p></div>' +
+    (!cur ? '<details class="sh-paste" open><summary>' + IC('chat') + 'Paste the guest\'s message <small class="th">fills in what it finds; check before saving</small></summary>' +
+      '<textarea class="input" id="sfPaste" rows="3" placeholder="e.g. Bundhaya speed boat, arrival at 11:30AM on 24-dec, Koh Lanta Saladan Pier, 2 persons, +44 7700 900123 (WhatsApp)"></textarea>' +
+      '<div class="sh-paste-foot"><button type="button" class="btn sm" id="sfFill">' + IC('check') + 'Fill in from the message</button><span id="sfFound" class="sh-found"></span></div></details>' : '') +
+    '<div class="sf-cols"><div class="sf-left">' +
+      '<div class="field"><span>Direction</span><div class="tf-dir" id="sfDir"><button type="button" data-d="IN">' + IC('home') + '<span><b>In</b><small>place → resort</small></span></button><button type="button" data-d="OUT">' + IC('door2') + '<span><b>Out</b><small>resort → place</small></span></button></div></div>' +
+      '<div class="sf-pair"><div class="field"><span>Date</span><button type="button" class="dd-btn" id="sfDate"><span class="v"></span><span class="dd-arrow">' + IC('cal') + '</span></button></div>' +
+        '<label class="field"><span id="sfTimeL">Boat arrives / guest ready at</span><input class="input" id="sfTime" maxlength="5" inputmode="decimal" placeholder="11:30" value="' + esc(f.time) + '"></label></div>' +
+      '<div class="field"><span id="sfPlaceL">Pick-up place</span><div id="sfPlace"></div><input class="input" id="sfPlaceName" maxlength="80" placeholder="Type the place" value="' + esc(f.placeId === 'OTHER' ? f.placeName : '') + '" style="margin-top:6px" hidden></div>' +
+      '<div class="sf-pair" id="sfHotelP"><label class="field"><span>Other hotel</span><input class="input" id="sfHotel" maxlength="80" placeholder="e.g. Lanta Para Hut" value="' + esc(f.otherHotel) + '"></label>' +
+        '<label class="field"><span>Room there</span><input class="input" id="sfORoom" maxlength="20" placeholder="e.g. A3" value="' + esc(f.otherRoom) + '"></label></div>' +
+      '<div class="sf-pair" id="sfBoatP"><label class="field"><span>Boat company</span><input class="input" id="sfBoat" maxlength="60" list="sfBoats" placeholder="e.g. Bundhaya" value="' + esc(f.boat) + '"></label>' +
+        '<label class="field"><span>Coming from</span><input class="input" id="sfPort" maxlength="60" list="sfPorts" placeholder="e.g. Phi Phi" value="' + esc(f.fromPort) + '"></label></div>' +
+      '<datalist id="sfBoats">' + b.settings.boats.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist><datalist id="sfPorts">' + b.settings.ports.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
+    '</div><div class="sf-right">' +
+      '<label class="field"><span>Reservation name <small class="th">as in our system: goes on the name sign</small></span><input class="input" id="sfName" maxlength="80" placeholder="e.g. Lindertje M." value="' + esc(f.resName) + '"></label>' +
+      '<div class="sf-pair"><label class="field"><span>Reservation no.</span><input class="input" id="sfResNo" maxlength="40" placeholder="e.g. 1018" value="' + esc(f.resNo) + '"></label>' +
+        '<label class="field"><span>Our room</span><input class="input" id="sfRoom" maxlength="20" placeholder="if known" value="' + esc(f.roomNo) + '"></label></div>' +
+      '<div class="field"><span>Guests <small class="th" id="sfSeats"></small></span><div class="tf-grid three">' + num('sfAd', 'Adults', f.adults) + num('sfCh', 'Children', f.children) + num('sfBags', 'Big bags', f.bags) + '</div></div>' +
+      '<div class="sf-pair"><label class="field"><span>WhatsApp / phone</span><input class="input" id="sfPhone" maxlength="40" inputmode="tel" placeholder="+44 7700 900123" value="' + esc(f.phone) + '"></label>' +
+        '<div class="field"><span>Booked through</span><div id="sfChan"></div></div></div>' +
+      '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="sfWalk"' + (f.walkIn ? ' checked' : '') + '><i></i></span><span>Walk-in / called on arrival</span></label>' +
+      '<label class="field" style="margin-top:10px"><span>Note</span><textarea class="input" id="sfNote" maxlength="400" rows="2" placeholder="e.g. baby, wheelchair, waits at the 7-Eleven">' + esc(f.note) + '</textarea></label>' +
+    '</div></div><p class="sh-notice" id="sfNotice"></p><p class="err" id="sfErr" role="alert"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="sfSave">' + IC('check') + (cur ? 'Save changes' : 'Save request') + '</button></div>', { wide: true, cls: 'sf sh-form' });
+  var q = function (s) { return m.box.querySelector(s); };
+  var place = dd(q('#sfPlace'), { value: f.placeId, options: opts, onChange: function (v) { f.placeId = v; draw(); } });
+  var chan = dd(q('#sfChan'), { value: f.channel, placeholder: 'Choose', options: b.settings.channels.map(function (c) { return { value: c, label: c }; }) , onChange: function (v) { f.channel = v; } });
+  q('#sfDir').onclick = function (e) { var x = e.target.closest('[data-d]'); if (x) { f.dir = x.dataset.d; draw(); } };
+  q('#sfDate').onclick = function () { datePicker(this, f.date, function (d) { f.date = d; draw(); }); };
+  q('#sfTime').addEventListener('change', function () { var t = normTime(this.value); if (t) this.value = t; draw(); });
+  q('#sfWalk').onchange = draw;
+  m.box.querySelectorAll('[data-n]').forEach(function (x) { x.onclick = function () { var p = x.dataset.n.split(':'), i = q('#' + p[0]); i.value = Math.max(p[0] === 'sfAd' ? 1 : 0, (+i.value || 0) + +p[1]); draw(); }; });
+  ['#sfAd', '#sfCh', '#sfBags'].forEach(function (s) { q(s).addEventListener('input', draw); });
+  function draw() {
+    q('#sfDir').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.d === f.dir); });
+    q('#sfDate .v').textContent = shDayLabel(f.date) + ' · ' + fmtDate(f.date);
+    q('#sfTimeL').textContent = f.dir === 'IN' ? 'Boat arrives / guest ready at' : 'Leave the resort at';
+    q('#sfPlaceL').textContent = f.dir === 'IN' ? 'Pick-up place' : 'Drop-off place';
+    q('#sfPlaceName').hidden = f.placeId !== 'OTHER';
+    q('#sfHotelP').hidden = f.placeId === 'PIER';
+    q('#sfBoatP').hidden = f.dir === 'OUT';
+    var pax = (+q('#sfAd').value || 0) + (+q('#sfCh').value || 0);
+    q('#sfSeats').textContent = pax + ' seat' + (pax === 1 ? '' : 's');
+    var t = normTime(q('#sfTime').value), h = t ? (Date.parse(f.date + 'T' + t + ':00+07:00') - Date.now()) / 3600e3 : null;
+    var n = q('#sfWalk').checked ? 'WALKIN' : h === null ? '' : h >= 72 ? 'ONTIME' : h >= 24 ? 'SHORT' : 'LATE';
+    q('#sfNotice').innerHTML = cur ? '' : n ? 'Notice: ' + shNoticePill(n) + ' <small>' + ({ ONTIME: '3 days or more before', SHORT: '1 to 3 days before', LATE: 'less than 24 hours before: the next free van, or a taxi', WALKIN: 'called on arrival: the next free van, or a taxi' }[n]) + '</small>' : '';
+  }
+  draw();
+  if (q('#sfFill')) q('#sfFill').onclick = function () {
+    var got = shParse(q('#sfPaste').value, b), names = [];
+    var put = function (id, v, label) { if (v === undefined || v === '') return; q(id).value = v; q(id).classList.add('sh-filled'); names.push(label); };
+    if (got.date) { f.date = got.date; names.push('date'); q('#sfDate').classList.add('sh-filled'); }
+    put('#sfTime', got.time, 'time'); put('#sfBoat', got.boat, 'boat'); put('#sfPort', got.fromPort, 'coming from'); put('#sfAd', got.adults, 'people'); put('#sfCh', got.children, 'children'); put('#sfPhone', got.phone, 'phone');
+    if (got.otherRoom && got.placeId !== 'PIER') put('#sfORoom', got.otherRoom, 'room there');
+    if (got.placeId) { f.placeId = got.placeId; place.set(got.placeId); names.push('place'); q('#sfPlace .dd-btn').classList.add('sh-filled'); }
+    if (got.time || got.boat) f.dir = 'IN';
+    draw();
+    q('#sfFound').textContent = names.length ? 'Filled: ' + names.join(', ') + '. Check them, then type the reservation name.' : 'Nothing found: please type the details.';
+  };
+  q('#sfSave').onclick = function () {
+    var btn = this, v = function (s) { return q(s).value.trim(); };
+    var body = { reqId: cur ? cur.reqId : '', date: f.date, dir: f.dir, time: normTime(v('#sfTime')), placeId: f.placeId, placeName: v('#sfPlaceName'), otherHotel: f.placeId === 'PIER' ? '' : v('#sfHotel'), otherRoom: f.placeId === 'PIER' ? '' : v('#sfORoom'),
+      boat: f.dir === 'IN' ? v('#sfBoat') : '', fromPort: f.dir === 'IN' ? v('#sfPort') : '', adults: +v('#sfAd') || 0, children: +v('#sfCh') || 0, bags: +v('#sfBags') || 0, phone: v('#sfPhone'),
+      resName: v('#sfName'), resNo: v('#sfResNo'), roomNo: v('#sfRoom'), channel: f.channel, walkIn: q('#sfWalk').checked, note: v('#sfNote') };
+    var save = function (force) {
+      body.force = !!force;
+      return act(function () { return api('saveShuttleRequest', body); }, btn, 'Saving...').then(function (r) {
+        m.close(); toast((cur ? 'Saved' : 'Request saved') + ' · ' + r.request.resName + ' ' + shDayLabel(r.request.date).toLowerCase() + ' ' + r.request.time + (cur ? '.' : '. Now put it on a van.'));
+        SH.date = r.request.date;
+        if (state.view === 'shuttle') shDraw(true).then(function () { if (!cur && shCanBook()) { var x = shFind(r.request.reqId); if (x) shAssign(x); } }); else go('shuttle', { date: r.request.date });
+      }).catch(function (e) {
+        if (e.code === 'E_SH_DUP') return confirmBox({ title: 'Same guest twice?', body: e.message, yes: 'Save anyway', no: 'Go back' }).then(function (ok) { if (ok) save(true); });
+        q('#sfErr').textContent = e.message;
+      });
+    };
+    save(false);
+  };
+}
+
+/* ---------------- request details ---------------- */
+
+function shDetails(r) {
+  if (!r) return;
+  var b = SH.board, run = r.runId ? shRun(r.runId) : null, open = ['NEW', 'PLANNED'].indexOf(r.status) >= 0, ok = shCanBook();
+  var row = function (k, v) { return v ? '<tr><th>' + k + '</th><td>' + v + '</td></tr>' : ''; };
+  var m = openModal('<div class="dt-head"><h3>' + esc(r.resName) + (r.roomNo ? ' <span class="th">Rm ' + esc(r.roomNo) + '</span>' : '') + '</h3>' + shPill(r.status) + ' ' + shNoticePill(r.notice) + '</div>' +
+    '<table class="sh-kv">' + row('Trip', esc(shWhere(r))) + row(r.dir === 'IN' ? 'Arrives / ready' : 'Leaves', esc(shDayLabel(r.date) + ' · ' + fmtDate(r.date) + ' · ' + r.time)) +
+    row('Guests', esc(shPax(r) + (r.bags ? ' · ' + r.bags + ' big bag' + (r.bags > 1 ? 's' : '') : ''))) + row('Boat', esc([r.boat, r.fromPort ? 'from ' + r.fromPort : ''].filter(Boolean).join(' '))) +
+    row('Other hotel', esc([r.otherHotel, r.otherRoom ? 'room ' + r.otherRoom : ''].filter(Boolean).join(' · '))) +
+    row('WhatsApp / phone', r.phone ? '<a href="https://wa.me/' + esc(r.phone.replace(/[^\d]/g, '')) + '" target="_blank" rel="noopener">' + esc(r.phone) + '</a>' : '') +
+    row('Reservation', esc([r.resNo ? 'no. ' + r.resNo : '', r.channel].filter(Boolean).join(' · '))) + row('Van', run ? esc(run.vanName + ' leaves ' + run.depart + (run.driverName ? ' · driver ' + run.driverName : ' · no driver yet') + ' · ' + SH_RUNST[run.status][0]) : '') +
+    row('Note', esc(r.note)) + row('Requested', esc(fmtDate(r.requestedAt.slice(0, 10)) + ' ' + r.requestedAt.slice(11, 16) + ' by ' + r.createdBy)) +
+    row('Cancelled', r.cancelReason ? esc(r.cancelReason) : '') + row('Picked up / done', r.actualAt ? esc(r.actualAt.slice(11, 16)) : '') + '</table>' +
+    '<div class="sh-acts">' + (ok && open ? '<button class="btn primary" data-a="assign">' + IC('van') + (run ? 'Change van' : 'Assign a van') + '</button>' : '') +
+    '<button class="btn" data-a="copy">' + IC('chat') + 'Copy guest confirmation</button>' +
+    (ok && open ? '<button class="btn" data-a="edit">' + IC('edit') + 'Change</button>' : '') +
+    (ok && run && r.status === 'PLANNED' ? '<button class="btn" data-a="off">' + IC('x') + 'Take off the van</button>' : '') +
+    '<button class="btn" data-a="sign">' + IC('guest') + 'Name sign</button>' +
+    (ok && open && hasMod('TRANSPORT') ? '<button class="btn" data-a="taxi">' + IC('car') + 'Send a taxi instead (guest pays)</button>' : '') +
+    (ok && (open || r.status === 'PICKED') ? '<button class="btn" data-a="noshow">No-show</button>' : '') + (ok && r.status === 'NOSHOW' ? '<button class="btn" data-a="undo">Undo no-show</button>' : '') +
+    (ok && open ? '<button class="btn danger" data-a="cancel">' + IC('trash') + 'Cancel request</button>' : '') +
+    '<button class="btn sm" data-a="log">History</button></div><div id="shLog"></div>', { cls: 'sh-dt' });
+  m.box.querySelector('.sh-acts').onclick = function (e) {
+    var x = e.target.closest('[data-a]'); if (!x) return;
+    var a = x.dataset.a;
+    if (a === 'assign') { m.close(); return shAssign(r); }
+    if (a === 'edit') { m.close(); return shForm({ req: r }); }
+    if (a === 'copy') return shCopy(shConfirmText(r, run), 'Confirmation copied: paste it to the guest.');
+    if (a === 'sign') return shPrintSigns([r]);
+    if (a === 'taxi') { m.close(); return shToTaxi(r); }
+    if (a === 'off') return act(function () { return api('unassignShuttle', r.reqId); }, x, 'Saving...').then(function () { m.close(); toast('Taken off the van: back in To assign.'); shDraw(true); });
+    if (a === 'noshow' || a === 'undo') return act(function () { return api('setShuttleRequestStatus', r.reqId, a === 'undo' ? 'PLANNED' : 'NOSHOW'); }, x, 'Saving...').then(function () { m.close(); toast(a === 'undo' ? 'No-show undone.' : 'Marked as no-show.'); shDraw(true); });
+    if (a === 'cancel') return shCancel(r, m);
+    if (a === 'log') return api('getShuttleLog', r.reqId).then(function (rows) {
+      m.box.querySelector('#shLog').innerHTML = '<div class="sh-log">' + rows.map(function (l) { return '<div><b>' + esc(fmtDate(l.at.slice(0, 10)) + ' ' + l.at.slice(11, 16)) + '</b> ' + esc(l.action.replace(/_/g, ' ').toLowerCase()) + ' · ' + esc(l.byUser) + (l.detail ? ' · ' + esc(l.detail) : '') + '</div>'; }).join('') + '</div>';
+    });
+  };
+}
+function shCancel(r, parent) {
+  var m = openModal('<h3>Cancel the request?</h3><p class="sub">' + esc(r.resName + ' · ' + shWhere(r) + ' · ' + r.time) + '</p>' +
+    '<label class="field"><span>Why</span><input class="input" id="scWhy" maxlength="200" placeholder="e.g. Guest takes a taxi / changed plans"></label><p class="err" id="scErr"></p>' +
+    '<div class="foot"><button class="btn" data-close>Keep it</button><button class="btn primary" id="scGo" style="background:var(--danger)">Cancel request</button></div>');
+  m.box.querySelector('#scGo').onclick = function () {
+    var why = m.box.querySelector('#scWhy').value.trim();
+    if (!why) { m.box.querySelector('#scErr').textContent = 'Please write why.'; return; }
+    act(function () { return api('cancelShuttleRequest', r.reqId, why); }, this, 'Cancelling...').then(function () { m.close(); if (parent) parent.close(); toast('Request cancelled.'); shDraw(true); })
+      .catch(function (e) { m.box.querySelector('#scErr').textContent = e.message; });
+  };
+}
+/** The guest pays an island taxi: the Transport taxi form opens with the details; once it is saved the request is closed as "Taxi instead". */
+function shToTaxi(r) {
+  var routes = (TR.board && TR.board.routes) || [];
+  var pre = { dir: r.dir === 'OUT' ? 'OUT' : 'IN', way: 'ONE', date: r.date, pickup: r.time, guestName: r.resName, roomNo: r.roomNo, phone: r.phone, adults: r.adults, children: r.children,
+    hotel: [r.otherHotel || (r.placeId === 'OTHER' ? r.placeName : ''), r.otherRoom ? 'room ' + r.otherRoom : ''].filter(Boolean).join(' '), request: 'From the shuttle request' + (r.boat ? ' · boat ' + r.boat : '') + (r.note ? ' · ' + r.note : ''), payment: 'CTR' };
+  var go2 = function () {
+    var rt = (TR.board.routes || []).filter(function (x) { return x.kind === 'TAXI' && (x.routeId === r.placeId || (r.placeId === 'PIER' && /saladan/i.test(x.name))); })[0];
+    if (rt) pre.routeId = rt.routeId;
+    trForm({ kind: 'TAXI', prefill: pre, onSaved: function (res) {
+      api('shuttleToTaxi', r.reqId, res.trip.tripId).then(function () { toast('Island taxi ' + res.trip.vcNo + ' booked; the shuttle request is closed as "Taxi instead".'); if (state.view === 'shuttle') shDraw(true); }).catch(function (e) { toast(e.message, true); });
+    } });
+  };
+  if (routes.length) go2(); else trLoad(true).then(go2).catch(function (e) { toast(e.message, true); });
+}
+
+/* ---------------- assign to a van ---------------- */
+
+function shAssign(r) {
+  if (!r) return;
+  var b = SH.board, travel = shTravel(r.placeId), tm = shMin(r.time);
+  var want = r.dir === 'IN' ? tm - travel : tm;   // the van leaves the resort so it is there when the boat comes in
+  var runs = b.runs.filter(function (x) { return x.status !== 'BACK'; }).map(function (x) {
+    var left = x.seats - x.pax - (x.runId === r.runId ? 0 : r.pax), near = Math.abs(shMin(x.depart) - want);
+    return { run: x, left: left, near: near, good: near <= 45 && left >= 0 };
+  }).sort(function (a, c) { return a.near - c.near; });
+  var vans = b.vans.filter(function (v) { return v.active; });
+  var drv = b.drivers.slice().sort(function (a, c) { return (a.shift && a.shift !== 'O' ? 0 : 1) - (c.shift && c.shift !== 'O' ? 0 : 1) || a.name.localeCompare(c.name); });
+  var sh = b.settings.shifts, shiftTxt = function (d) { return d.shift === 'M' ? 'morning ' + sh.M : d.shift === 'A' ? 'afternoon ' + sh.A : d.shift === 'O' ? 'off' : 'no shift set'; };
+  var m = openModal('<h3>Put on a van <span class="th">' + esc(r.resName) + '</span></h3><p class="sub">' + esc(shWhere(r) + ' · ' + (r.dir === 'IN' ? 'arrives ' : 'leaves ') + r.time + ' · ' + shPax(r)) +
+    (r.dir === 'IN' ? ' · ' + travel + ' min from the resort, so the van leaves about <b>' + shTime(want) + '</b>' : '') + '</p>' +
+    (runs.length ? '<h4 class="sh-h4">Join a van that is already going</h4><div class="sh-pick">' + runs.map(function (x) {
+      var R = x.run;
+      return '<button type="button" class="sh-opt' + (x.good ? ' good' : '') + (x.left < 0 ? ' full' : '') + '" data-run="' + esc(R.runId) + '"' + (R.runId === r.runId ? ' disabled' : '') + '><b>' + IC('van') + esc(R.vanName) + ' · leaves ' + esc(R.depart) + '</b>' +
+        '<small>' + esc(R.stops.map(function (s) { return s.time + ' ' + s.placeName; }).join(' · ') || 'no stops yet') + '</small><small>' + (x.left >= 0 ? x.left + ' seat' + (x.left === 1 ? '' : 's') + ' left after this' : 'too full: ' + (-x.left) + ' over') +
+        (R.driverName ? ' · ' + esc(R.driverName) : '') + (R.runId === r.runId ? ' · already on it' : x.good ? ' · <span class="sh-good">good match</span>' : '') + '</small></button>';
+    }).join('') + '</div>' : '') +
+    '<h4 class="sh-h4">' + (runs.length ? 'Or a new van run' : 'New van run') + '</h4><div class="sf-pair"><div class="field"><span>Van</span><div id="saVan"></div></div><label class="field"><span>Leaves the resort</span><input class="input" id="saDep" maxlength="5" inputmode="decimal" value="' + shTime(want) + '"></label></div>' +
+    '<div class="field"><span>Driver</span><div id="saDrv"></div></div><p class="err" id="saErr"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="saGo">' + IC('check') + 'Save new run</button></div>', { cls: 'sh-as' });
+  var q = function (s) { return m.box.querySelector(s); };
+  var van = dd(q('#saVan'), { value: vans.length ? vans[0].vanId : '', options: vans.map(function (v) { return { value: v.vanId, label: v.name, sub: v.seats + ' seats' + (v.plate ? ' · ' + v.plate : '') }; }) });
+  var dv = dd(q('#saDrv'), { value: '', placeholder: 'Choose (or later)', options: [{ value: '', label: 'Not yet' }].concat(drv.map(function (d) { return { value: d.userId, label: d.name, sub: shiftTxt(d) }; })) });
+  var send = function (p, btn) {
+    var go1 = function (force) {
+      p.force = !!force;
+      return act(function () { return api('assignShuttle', r.reqId, p); }, btn, 'Saving...').then(function () { m.close(); toast(r.resName + ' is on the van.'); shDraw(true); })
+        .catch(function (e) {
+          if (/^E_SH_(SEATS|BUSY)$/.test(e.code)) return confirmBox({ title: e.code === 'E_SH_SEATS' ? 'Not enough seats' : 'The van is busy', body: e.message, yes: 'Save anyway', no: 'Go back' }).then(function (ok) { if (ok) go1(true); });
+          q('#saErr').textContent = e.message;
+        });
+    };
+    go1(false);
+  };
+  m.box.querySelectorAll('.sh-opt').forEach(function (x) { x.onclick = function () { send({ runId: x.dataset.run }, x); }; });
+  q('#saGo').onclick = function () {
+    var dep = normTime(q('#saDep').value);
+    if (!van.value) { q('#saErr').textContent = 'Choose a van.'; return; }
+    if (!dep) { q('#saErr').textContent = 'Type when the van leaves, e.g. 10:45.'; return; }
+    send({ vanId: van.value, depart: dep, driverId: dv.value || '' }, this);
+  };
+}
+
+/* ---------------- a van run ---------------- */
+
+function shRunDetails(id) {
+  var R = shRun(id); if (!R) return;
+  var b = SH.board, ok = shCanBook(), next = SH_NEXT[R.status];
+  var drv = b.drivers.slice().sort(function (a, c) { return (a.shift && a.shift !== 'O' ? 0 : 1) - (c.shift && c.shift !== 'O' ? 0 : 1) || a.name.localeCompare(c.name); });
+  var sh = b.settings.shifts, shiftTxt = function (d) { return d.shift === 'M' ? 'morning ' + sh.M : d.shift === 'A' ? 'afternoon ' + sh.A : d.shift === 'O' ? 'off' : 'no shift set'; };
+  var m = openModal('<div class="dt-head"><h3>' + esc(R.vanName) + ' · leaves ' + esc(R.depart) + ' <span class="th">back about ' + esc(R.back) + '</span></h3><span class="pill rs">' + esc(SH_RUNST[R.status][0]) + '</span></div>' +
+    '<p class="sub">' + R.pax + ' of ' + R.seats + ' seats' + (R.pax > R.seats ? ' · <b style="color:var(--danger)">too many people</b>' : '') + '</p>' +
+    '<div class="sh-stops">' + R.stops.map(function (s) {
+      return '<button type="button" class="sh-stop" data-req="' + esc(s.reqId) + '"><b>' + esc(s.time) + '</b><span><b>' + esc(s.resName) + '</b> · ' + esc(shWhere(s)) + '<small>' + esc([shPax(s), s.boat, s.otherHotel ? s.otherHotel + (s.otherRoom ? ' rm ' + s.otherRoom : '') : '', s.phone].filter(Boolean).join(' · ')) + '</small></span>' + shPill(s.status) + '</button>';
+    }).join('') + '</div>' +
+    (ok ? '<div class="sf-pair"><div class="field"><span>Van</span><div id="srVan"></div></div><label class="field"><span>Leaves the resort</span><input class="input" id="srDep" maxlength="5" inputmode="decimal" value="' + esc(R.depart) + '"></label></div>' +
+      '<div class="field"><span>Driver</span><div id="srDrv"></div></div>' : '') +
+    '<p class="err" id="srErr"></p><div class="sh-acts">' + (ok ? '<button class="btn primary" id="srSave">' + IC('check') + 'Save changes</button>' : '') +
+    (ok && next ? '<button class="btn" id="srNext">' + IC('right') + esc(SH_RUNST[next][0]) + '</button>' : '') +
+    '<button class="btn" id="srSheet">' + IC('list') + 'Driver sheet</button><button class="btn" id="srSigns">' + IC('guest') + 'Name signs</button></div>', { cls: 'sh-dt' });
+  var q = function (s) { return m.box.querySelector(s); };
+  m.box.querySelector('.sh-stops').onclick = function (e) { var x = e.target.closest('[data-req]'); if (x) { m.close(); shDetails(shFind(x.dataset.req)); } };
+  q('#srSheet').onclick = function () { shPrintSheets([R]); };
+  q('#srSigns').onclick = function () { shPrintSigns(R.stops.filter(function (s) { return s.dir === 'IN'; })); };
+  if (!ok) return;
+  var van = dd(q('#srVan'), { value: R.vanId, options: b.vans.filter(function (v) { return v.active || v.vanId === R.vanId; }).map(function (v) { return { value: v.vanId, label: v.name, sub: v.seats + ' seats' }; }) });
+  var dv = dd(q('#srDrv'), { value: R.driverId, placeholder: 'Choose', options: [{ value: '', label: 'Not yet' }].concat(drv.map(function (d) { return { value: d.userId, label: d.name, sub: shiftTxt(d) }; })) });
+  q('#srSave').onclick = function () {
+    var btn = this, dep = normTime(q('#srDep').value);
+    if (!dep) { q('#srErr').textContent = 'Type when the van leaves, e.g. 10:45.'; return; }
+    var go1 = function (force) {
+      return act(function () { return api('saveShuttleRun', R.runId, { vanId: van.value, depart: dep, driverId: dv.value || '', force: !!force }); }, btn, 'Saving...').then(function () { m.close(); toast('Van run saved.'); shDraw(true); })
+        .catch(function (e) {
+          if (/^E_SH_(SEATS|BUSY)$/.test(e.code)) return confirmBox({ title: 'Check the van', body: e.message, yes: 'Save anyway', no: 'Go back' }).then(function (y) { if (y) go1(true); });
+          q('#srErr').textContent = e.message;
+        });
+    };
+    go1(false);
+  };
+  if (q('#srNext')) q('#srNext').onclick = function () {
+    act(function () { return api('setShuttleRunStatus', R.runId, next); }, this, 'Saving...').then(function () { m.close(); toast(R.vanName + ': ' + SH_RUNST[next][0].toLowerCase() + '.'); shDraw(true); });
+  };
+}
+
+/* ---------------- guest message, copy ---------------- */
+
+function shConfirmText(r, run) {
+  var b = SH.board, d = parseD(r.date), when = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  var place = r.placeId === 'PIER' ? 'Saladan Pier, at the arrival exit' : [r.otherHotel || r.placeName, r.otherHotel ? 'at the reception' : ''].filter(Boolean).join(', ');
+  var t = b.settings.tplConf;
+  return t.replace(/\{name\}/g, r.resName).replace(/\{date\}/g, when).replace(/\{time\}/g, r.time).replace(/\{place\}/g, r.dir === 'OUT' ? 'From the resort lobby to ' + r.placeName : place)
+    .replace(/\{guests\}/g, r.pax + ' guest' + (r.pax > 1 ? 's' : '')).replace(/\{boat\}/g, r.boat ? ', arriving on ' + r.boat + (/(boat|ferry)/i.test(r.boat) ? '' : ' boat') : '')
+    .replace(/\{phones\}/g, b.settings.phones || '(front desk number)');
+}
+function shCopy(text, msg) {
+  var done = function () { toast(msg || 'Copied.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(done, function () { shCopyBox(text); });
+  shCopyBox(text);
+}
+function shCopyBox(text) {
+  var m = openModal('<h3>Copy this message</h3><p class="sub">Select all, copy, then paste it to the guest.</p><textarea class="input" rows="12" id="ccT" style="width:100%">' + esc(text) + '</textarea><div class="foot"><button class="btn primary" data-close>Done</button></div>');
+  var t = m.box.querySelector('#ccT'); t.focus(); t.select();
+}
+
+/* ---------------- printing ---------------- */
+
+function shPrintSigns(list) {
+  if (!list.length) return toast('No guests to make a sign for.', true);
+  printHtml(list.map(function (r) {
+    return '<div class="sh-sign"><div class="sh-sign-top">Anda Lanta Resort</div><div class="sh-sign-name">' + esc(r.resName) + '</div>' +
+      '<div class="sh-sign-sub">' + (r.pax > 1 ? esc(r.pax + ' guests') : '') + '</div><div class="sh-sign-th">' + esc([r.boat ? 'เรือ ' + r.boat : '', r.time + ' น.', r.pax + ' คน', r.placeName].filter(Boolean).join(' · ')) + '</div></div>';
+  }).join(''), 'landscape signs');
+}
+function shPrintSheets(runs) {
+  if (!runs.length) return toast('No van runs on this day.', true);
+  var b = SH.board, th = function (p) { var x = b.places.filter(function (y) { return y.placeId === p.placeId; })[0]; return (x && x.th) || p.placeName; };
+  var byVan = {};
+  runs.forEach(function (r) { (byVan[r.vanId] = byVan[r.vanId] || []).push(r); });
+  printHtml(Object.keys(byVan).map(function (v) {
+    var rs = byVan[v];
+    return '<div class="sheet sh-sheet"><h2>ใบงานคนขับ · ' + esc(rs[0].vanName) + '</h2><p>' + esc(fmtThaiDate(b.date)) + (rs[0].driverName ? ' · คนขับ ' + esc(rs[0].driverName) : '') + ' · พิมพ์ ' + esc(new Date().toLocaleString('th-TH')) + '</p>' +
+      '<table><thead><tr><th>ออกรถ</th><th>เวลา</th><th>รับที่ / ส่งที่</th><th>ลูกค้า</th><th>คน</th><th>เรือ / หมายเหตุ</th><th>โทร</th></tr></thead><tbody>' +
+      rs.map(function (r) {
+        return r.stops.map(function (s, i) {
+          return '<tr>' + (i === 0 ? '<td rowspan="' + r.stops.length + '"><b>' + esc(r.depart) + '</b></td>' : '') + '<td><b>' + esc(s.time) + '</b></td><td>' + (s.dir === 'IN' ? 'รับที่ ' : 'ส่งที่ ') + esc(th(s)) + (s.otherHotel ? ' · ' + esc(s.otherHotel) : '') + (s.otherRoom ? ' (ห้อง ' + esc(s.otherRoom) + ')' : '') +
+            '</td><td class="sh-big">' + esc(s.resName) + (s.roomNo ? '<br><small>ห้อง ' + esc(s.roomNo) + '</small>' : '') + '</td><td>' + s.pax + (s.bags ? '<br><small>กระเป๋าใหญ่ ' + s.bags + '</small>' : '') + '</td><td>' + esc([s.boat ? 'เรือ ' + s.boat : '', s.fromPort ? 'จาก ' + s.fromPort : '', s.note].filter(Boolean).join(' · ')) + '</td><td>' + esc(s.phone) + '</td></tr>';
+        }).join('');
+      }).join('') + '</tbody></table></div>';
+  }).join(''), 'sh-sheets');
+}
+function shPrintList() {
+  var b = SH.board;
+  printHtml('<div class="sheet"><h2>Shuttle · ' + esc(shDayLabel(b.date) + ' ' + fmtDate(b.date)) + '</h2><p>' + b.requests.length + ' requests · printed ' + esc(new Date().toLocaleString('en-GB')) + '</p>' +
+    '<table><thead><tr><th>Time</th><th>Trip</th><th>Reservation name</th><th>Res. no. / room</th><th>Guests</th><th>Boat</th><th>Van</th><th>Notice</th><th>Status</th></tr></thead><tbody>' +
+    b.requests.map(function (r) {
+      var run = r.runId ? shRun(r.runId) : null;
+      return '<tr><td>' + esc(r.time) + '</td><td>' + esc(shWhere(r)) + '</td><td>' + esc(r.resName) + '</td><td>' + esc([r.resNo, r.roomNo].filter(Boolean).join(' / ')) + '</td><td>' + r.pax + '</td><td>' + esc(r.boat) + '</td><td>' + esc(run ? run.vanName + ' ' + run.depart : '') +
+        '</td><td>' + esc((SH_NOTICE[r.notice] || [0, ''])[1]) + '</td><td>' + esc((SH_STATUS[r.status] || [0, r.status])[1]) + '</td></tr>';
+    }).join('') + '</tbody></table></div>', 'landscape');
+}
+
+/* ---------------- Home To do ---------------- */
+
+function shTodoRows() {
+  if (!hasMod('SHUTTLE') || !can('STAFF')) return Promise.resolve([]);
+  var s = state.boot.shuttle;
+  return apiQuiet('getShuttleBoard', state.boot.today).then(function (b) {
+    var T = b.today, tm = addDays(T, 1), n0 = b.toAssignDays[T] || 0, n1 = b.toAssignDays[tm] || 0;
+    if (s) s.toAssign = Object.keys(b.toAssignDays).reduce(function (x, d) { return x + b.toAssignDays[d]; }, 0);
+    var rows = [];
+    if (n0) rows.push('<div class="todo-row"><span class="ti">' + IC('van') + '</span><span class="tx"><b>' + n0 + ' shuttle request' + (n0 > 1 ? 's' : '') + ' today without a van</b><small>Put each one on a van run</small></span><button type="button" class="btn sm" data-do="sh" data-id="' + T + '">Open</button></div>');
+    if (n1) rows.push('<div class="todo-row"><span class="ti">' + IC('van') + '</span><span class="tx"><b>' + n1 + ' shuttle request' + (n1 > 1 ? 's' : '') + ' tomorrow without a van</b><small>Plan tomorrow\'s vans</small></span><button type="button" class="btn sm" data-do="sh" data-id="' + tm + '">Open</button></div>');
+    return rows;
+  }).catch(function () { return []; });
+}
+
+/* ---------------- Admin › Shuttle settings ---------------- */
+
+ADMIN.shuttle = function (box) {
+  var done = secLoad(box, 'load', 'Loading shuttle settings');
+  box.style.minHeight = '200px';
+  api('getShuttleSettings').then(function (s) { shSettingsDraw(box, s); }).catch(function (e) { if (!e.handled) box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+};
+function shSettingsDraw(box, s) {
+  box.innerHTML = '<section class="glass panel"><h2 class="tr-h">Vans <span class="th">plates and seats</span></h2><div id="ssVans"></div><button class="btn sm" id="ssVanAdd" style="margin-top:8px">' + IC('plus') + 'Add a van</button></section>' +
+    '<section class="glass panel" style="margin-top:14px"><h2 class="tr-h">Driver shifts <span class="th">one week at a time</span></h2><div id="ssRoster" style="min-height:120px;position:relative"></div></section>' +
+    '<section class="glass panel" style="margin-top:14px"><h2 class="tr-h">Places <span class="th">minutes from the resort (empty = ' + s.defMin + ') and Thai name for the driver</span></h2>' +
+      '<div class="scroll-x"><table class="data sh-places"><thead><tr><th>Place</th><th>Minutes</th><th>Thai name (driver sheet)</th></tr></thead><tbody>' + s.places.map(function (p) {
+        return '<tr data-p="' + esc(p.placeId) + '"><td>' + esc(p.name) + '</td><td><input class="input sm" data-k="min" inputmode="numeric" maxlength="3" value="' + esc(p.min) + '" placeholder="' + s.defMin + '" aria-label="Minutes to ' + esc(p.name) + '"></td><td><input class="input sm" data-k="th" maxlength="60" value="' + esc(p.th) + '" aria-label="Thai name of ' + esc(p.name) + '"></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="sf-pair" style="margin-top:10px"><label class="field"><span>Minutes when a place has none</span><input class="input" id="ssDef" inputmode="numeric" maxlength="3" value="' + s.defMin + '"></label><span></span></div>' +
+      '<p class="sub">Places are the island taxi list (Admin › Transport settings) plus Saladan Pier.</p></section>' +
+    '<section class="glass panel" style="margin-top:14px"><h2 class="tr-h">Lists and messages</h2><div class="sf-pair">' +
+      '<label class="field"><span>Boat companies <small class="th">one per line</small></span><textarea class="input" id="ssBoats" rows="4">' + esc(s.boats.join('\n')) + '</textarea></label>' +
+      '<label class="field"><span>Coming from (ports) <small class="th">one per line</small></span><textarea class="input" id="ssPorts" rows="4">' + esc(s.ports.join('\n')) + '</textarea></label></div>' +
+      '<div class="sf-pair"><label class="field"><span>Morning shift</span><input class="input" id="ssM" maxlength="11" value="' + esc(s.shifts.M) + '" placeholder="07:00-15:00"></label><label class="field"><span>Afternoon shift</span><input class="input" id="ssA" maxlength="11" value="' + esc(s.shifts.A) + '" placeholder="13:00-22:00"></label></div>' +
+      '<label class="field"><span>Front desk numbers <small class="th">used as {phones} in the confirmation</small></span><input class="input" id="ssPh" maxlength="200" value="' + esc(s.phones) + '" placeholder="+66 75 xxx xxx or +66 8x xxx xxxx (WhatsApp)"></label>' +
+      '<label class="field"><span>Guest confirmation <small class="th">{name} {date} {time} {place} {guests} {boat} {phones}</small></span><textarea class="input" id="ssConf" rows="9">' + esc(s.tplConf) + '</textarea></label>' +
+      '<label class="field"><span>Request message (sent after booking) <small class="th">Reservation copies it</small></span><textarea class="input" id="ssReq" rows="7">' + esc(s.tplReq) + '</textarea></label>' +
+      '<div class="sh-acts"><button class="btn primary" id="ssSave">' + IC('check') + 'Save places, lists and messages</button><button class="btn" id="ssCopyReq">' + IC('chat') + 'Copy the request message</button></div></section>';
+  var vans = function (list) {
+    $('ssVans').innerHTML = '<div class="scroll-x"><table class="data"><thead><tr><th>Van</th><th>Plate</th><th>Seats</th><th>Status</th><th></th></tr></thead><tbody>' + list.map(function (v) {
+      return '<tr><td><b>' + esc(v.name) + '</b></td><td>' + esc(v.plate || '–') + '</td><td>' + v.seats + '</td><td>' + (v.active ? '<span class="pill rs">In service</span>' : '<span class="pill ns">Out of service</span> ' + esc(v.offReason)) + '</td><td><button class="btn sm" data-v="' + esc(v.vanId) + '">' + IC('edit') + 'Edit</button></td></tr>';
+    }).join('') + '</tbody></table></div>';
+    $('ssVans').onclick = function (e) { var b = e.target.closest('[data-v]'); if (b) shVanForm(list.filter(function (x) { return x.vanId === b.dataset.v; })[0], vans); };
+  };
+  vans(s.vans);
+  $('ssVanAdd').onclick = function () { shVanForm(null, vans); };
+  shRosterDraw($('ssRoster'), state.boot.today);
+  $('ssCopyReq').onclick = function () { shCopy($('ssReq').value, 'Request message copied.'); };
+  $('ssSave').onclick = function () {
+    var places = {};
+    box.querySelectorAll('.sh-places tr[data-p]').forEach(function (tr) { places[tr.dataset.p] = { min: tr.querySelector('[data-k="min"]').value.trim(), th: tr.querySelector('[data-k="th"]').value.trim() }; });
+    var p = { places: places, defMin: $('ssDef').value.trim(), boats: $('ssBoats').value, ports: $('ssPorts').value, shifts: { M: $('ssM').value, A: $('ssA').value }, phones: $('ssPh').value, tplConf: $('ssConf').value, tplReq: $('ssReq').value };
+    act(function () { return api('saveShuttleSettings', p); }, this, 'Saving...').then(function () { toast('Shuttle settings saved.'); SH.board = null; });
+  };
+}
+function shVanForm(v, after) {
+  var m = openModal('<h3>' + (v ? 'Change ' + esc(v.name) : 'Add a van') + '</h3><div class="sf-pair"><label class="field"><span>Name</span><input class="input" id="vfN" maxlength="30" value="' + esc(v ? v.name : '') + '" placeholder="Van 4"></label>' +
+    '<label class="field"><span>Plate</span><input class="input" id="vfP" maxlength="20" value="' + esc(v ? v.plate : '') + '" placeholder="e.g. นข 5045"></label></div>' +
+    '<div class="sf-pair"><label class="field"><span>Seats for guests</span><input class="input" id="vfS" inputmode="numeric" maxlength="2" value="' + (v ? v.seats : 10) + '"></label><span></span></div>' +
+    '<label class="switch-wrap"><span class="switch"><input type="checkbox" id="vfOn"' + (!v || v.active ? ' checked' : '') + '><i></i></span><span>In service</span></label>' +
+    '<label class="field" id="vfWhyF" style="margin-top:10px"><span>Out of service: why</span><input class="input" id="vfWhy" maxlength="120" value="' + esc(v ? v.offReason : '') + '" placeholder="e.g. at the garage until Friday"></label><p class="err" id="vfE"></p>' +
+    '<div class="foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="vfGo">' + IC('check') + 'Save</button></div>');
+  var q = function (s) { return m.box.querySelector(s); };
+  var show = function () { q('#vfWhyF').hidden = q('#vfOn').checked; };
+  q('#vfOn').onchange = show; show();
+  q('#vfGo').onclick = function () {
+    var p = { vanId: v ? v.vanId : '', name: q('#vfN').value, plate: q('#vfP').value, seats: q('#vfS').value, active: q('#vfOn').checked, offReason: q('#vfWhy').value };
+    act(function () { return api('saveShuttleVan', p); }, this, 'Saving...').then(function (r) { m.close(); toast('Van saved.'); after(r.vans); SH.board = null; }).catch(function (e) { q('#vfE').textContent = e.message; });
+  };
+}
+/** One week of driver shifts: tap a cell to go Morning → Afternoon → Off → empty. */
+function shRosterDraw(box, from) {
+  var done = secLoad(box, 'load', 'Loading shifts');
+  api('getShuttleRoster', from).then(function (r) {
+    var days = []; for (var i = 0; i < 7; i++) days.push(addDays(r.from, i));
+    var cells = Object.assign({}, r.cells), changed = {};
+    var lab = { M: 'Morning', A: 'Afternoon', O: 'Off', '': '–' };
+    box.innerHTML = '<div class="sh-rbar"><button class="icon-btn" data-w="-7" aria-label="Week before">' + IC('left') + '</button><b>' + esc(trDay(r.from) + ' – ' + trDay(r.to)) + '</b><button class="icon-btn" data-w="7" aria-label="Next week">' + IC('right') + '</button>' +
+      '<button class="btn sm" id="rsCopy">Copy last week</button><button class="btn sm primary" id="rsSave">' + IC('check') + 'Save shifts</button></div>' +
+      (r.drivers.length ? '<div class="scroll-x"><table class="data sh-roster"><thead><tr><th>Driver</th>' + days.map(function (d) { return '<th>' + esc(trDay(d)) + '</th>'; }).join('') + '</tr></thead><tbody>' + r.drivers.map(function (dr) {
+        return '<tr><td><b>' + esc(dr.name) + '</b></td>' + days.map(function (d) { var v = cells[d + '|' + dr.userId] || ''; return '<td><button type="button" class="sh-cell s-' + (v || 'x') + '" data-c="' + d + '|' + dr.userId + '">' + lab[v] + '</button></td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div><p class="sub">Morning ' + esc(r.shifts.M) + ' · Afternoon ' + esc(r.shifts.A) + '. Tap a box to change it.</p>' :
+        '<div class="empty">No drivers yet. Add each driver in Admin › People with the position <b>Driver</b>.</div>');
+    box.onclick = function (e) {
+      var w = e.target.closest('[data-w]'); if (w) return shRosterDraw(box, addDays(r.from, +w.dataset.w));
+      var c = e.target.closest('[data-c]'); if (!c) return;
+      var order = ['M', 'A', 'O', ''], v = cells[c.dataset.c] || '', nv = order[(order.indexOf(v) + 1) % 4];
+      cells[c.dataset.c] = nv; changed[c.dataset.c] = 1; c.className = 'sh-cell s-' + (nv || 'x'); c.textContent = lab[nv];
+    };
+    var save = function (list, btn) { return act(function () { return api('saveShuttleRoster', list); }, btn, 'Saving...').then(function () { toast('Shifts saved.'); shRosterDraw(box, r.from); }); };
+    if ($('rsSave')) $('rsSave').onclick = function () { save(Object.keys(changed).map(function (k) { var p = k.split('|'); return { date: p[0], driverId: p[1], shift: cells[k] || '' }; }), this); };
+    if ($('rsCopy')) $('rsCopy').onclick = function () {
+      var btn = this;
+      api('getShuttleRoster', addDays(r.from, -7)).then(function (prev) {
+        var list = [];
+        r.drivers.forEach(function (dr) { days.forEach(function (d) { list.push({ date: d, driverId: dr.userId, shift: prev.cells[addDays(d, -7) + '|' + dr.userId] || '' }); }); });
+        save(list, btn);
+      });
+    };
+  }).catch(function (e) { if (!e.handled) box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }).then(done);
+}
+
+/* ---------------- the driver's Thai phone screen ---------------- */
+
+var DRV = { day: 0 };
+VIEWS.driver = function (v) {
+  if (!hasMod('SHUTTLEDRV')) return go('home');
+  v.innerHTML = '<div class="page ng-page dv-page" lang="th"><div class="ng-head"><h1>งานรถรับส่ง</h1><p id="dvSub">งานของคุณ: แตะปุ่มเมื่อออกรถ ถึงจุดรับ รับลูกค้า และกลับถึงรีสอร์ท</p></div>' +
+    '<div class="seg dv-tabs" id="dvTabs"><button type="button" data-d="0">งานวันนี้</button><button type="button" data-d="1">งานพรุ่งนี้</button></div>' +
+    '<div id="dvBody" style="min-height:200px;position:relative;margin-top:12px"></div></div>';
+  $('dvTabs').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b) { DRV.day = +b.dataset.d; dvDraw(false); } };
+  dvDraw(false);
+};
+var DV_BTN = { OUT: 'ออกรถแล้ว', AT: 'ถึงจุดรับแล้ว', ONBOARD: 'รับลูกค้าแล้ว', BACK: 'ถึงรีสอร์ทแล้ว' };
+function dvDraw(quiet) {
+  var box = $('dvBody'); if (!box) return;
+  $('dvTabs').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.d === DRV.day); });
+  var done = quiet ? function () {} : secLoad(box, 'load', 'กำลังโหลด');
+  return apiQuiet('getDriverDay', addDays(state.boot.today, DRV.day)).then(function (d) {
+    if (!$('dvBody')) return;
+    DRV.data = d;
+    $('dvSub').textContent = fmtThaiDate(d.date) + (d.shiftTime ? ' · กะ ' + ({ M: 'เช้า', A: 'บ่าย', O: 'หยุด' }[d.shift] || '') + ' ' + d.shiftTime : '');
+    $('dvBody').innerHTML = d.runs.length ? d.runs.map(function (r) {
+      var next = SH_NEXT[r.status];
+      return '<section class="dv-run st-' + r.status + '"><div class="dv-run-h"><b>' + esc(r.depart) + '</b><span>' + esc(r.vanName) + ' · ' + r.pax + ' คน</span><small>' + esc(SH_RUNST[r.status][1]) + '</small></div>' +
+        r.stops.map(function (s) {
+          return '<div class="dv-stop"><div class="dv-stop-t"><b>' + esc(s.time) + '</b><small>' + (s.dir === 'IN' ? 'รับที่' : 'ส่งที่') + '</small></div><div class="dv-stop-w">' +
+            '<b>' + esc(s.placeTh || s.placeName) + (s.otherHotel ? ' · ' + esc(s.otherHotel) : '') + (s.otherRoom ? ' (ห้อง ' + esc(s.otherRoom) + ')' : '') + '</b>' +
+            '<span class="dv-name">' + esc(s.resName) + '</span><small>' + esc([s.pax + ' คน', s.bags ? 'กระเป๋าใหญ่ ' + s.bags : '', s.boat ? 'เรือ ' + s.boat : '', s.note].filter(Boolean).join(' · ')) + '</small>' +
+            '<div class="dv-acts"><button type="button" class="btn sm" data-sign="' + esc(s.reqId) + '">' + IC('guest') + 'ป้ายชื่อ</button>' +
+            (s.phone ? '<a class="btn sm" href="https://wa.me/' + esc(s.phone.replace(/[^\d]/g, '')) + '" target="_blank" rel="noopener">' + IC('chat') + 'WhatsApp</a><a class="btn sm" href="tel:' + esc(s.phone.replace(/[^\d+]/g, '')) + '">' + IC('phone') + 'โทร</a>' : '') + '</div></div></div>';
+        }).join('') +
+        (next && DRV.day === 0 ? '<button type="button" class="btn primary dv-next" data-run="' + esc(r.runId) + '" data-st="' + next + '">' + IC('check') + esc(DV_BTN[next]) + '</button>' : '') + '</section>';
+    }).join('') : '<div class="empty">' + (DRV.day ? 'ยังไม่มีงานพรุ่งนี้' : 'ไม่มีงานวันนี้') + '</div>';
+    $('dvBody').onclick = function (e) {
+      var s = e.target.closest('[data-sign]');
+      if (s) { var st = null; d.runs.forEach(function (r) { r.stops.forEach(function (x) { if (x.reqId === s.dataset.sign) st = x; }); }); return dvSign(st); }
+      var b = e.target.closest('[data-run]'); if (!b) return;
+      act(function () { return api('setShuttleRunStatus', b.dataset.run, b.dataset.st); }, b, 'กำลังบันทึก').then(function () { toast('บันทึกแล้ว: ' + DV_BTN[b.dataset.st]); dvDraw(true); });
+    };
+  }).catch(function (e) { if (!e.handled && $('dvBody')) $('dvBody').innerHTML = '<div class="empty">โหลดไม่ได้ ลองใหม่อีกครั้ง</div>'; }).then(done);
+}
+/** Full screen name sign to hold up at the pier. */
+function dvSign(s) {
+  if (!s) return;
+  var ov = document.createElement('div');
+  ov.className = 'dv-sign'; ov.setAttribute('role', 'dialog');
+  ov.innerHTML = '<div class="dv-sign-top">Anda Lanta Resort</div><div class="dv-sign-name">' + esc(s.resName) + '</div><div class="dv-sign-sub">' + (s.pax > 1 ? esc(s.pax + ' guests') : '') + '</div><button type="button" class="btn dv-sign-x">ปิด</button>';
+  document.body.appendChild(ov);
+  ov.onclick = function () { ov.remove(); };
 }
 </script>
 
