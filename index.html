@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ADLT GEM 2.13.1 · built 2026-12-24 16:11 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
+<!-- ADLT GEM 2.13.2 · built 2026-12-24 16:28 UTC from the private repo. Do not edit here: edit src/ in adlt-gem and push. -->
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,7 +23,7 @@
 <style>
 /* ===== Theme tokens: iridescent pastel (pale yellow, soft green, light blue, creamy white) ===== */
 :root{
-  --styles-build:"2.13.1";
+  --styles-build:"2.13.2";
   --bg:#FFFDF6;
   --blob-a:#F8F0B6; --blob-b:#CDEBD5; --blob-c:#C7E2F7; --blob-d:#DCD8F5; --blob-e:#FFFBEA;
   --surface:rgba(255,255,255,.60); --surface-2:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
@@ -1353,7 +1353,7 @@ html[data-dark="1"] .sh-cell.s-M{background:#1E3A33;color:#9FE0CC}html[data-dark
 <!-- App.html -->
 <script>
 var GS = window.google && window.google.script;   // keep a reference before other Google scripts load
-var UI_VER = '2.13.1';
+var UI_VER = '2.13.2';
 
 /* ================= Icons ================= */
 var IC = (function () {
@@ -1392,7 +1392,8 @@ var IC = (function () {
   var f = {
     spa: '<path fill="currentColor" fill-rule="evenodd" d="M3.932 2.905a3.126 3.126 0 0 1 6.136 0q.213-.03.432-.03a3.125 3.125 0 0 1 1.542 5.843A3.125 3.125 0 0 1 7 12.408a3.125 3.125 0 0 1-5.042-3.69a3.125 3.125 0 0 1 1.974-5.814M7 1.625A1.875 1.875 0 0 0 5.132 3.66a.625.625 0 0 1-.876.624A1.875 1.875 0 1 0 3.18 7.848a.625.625 0 0 1 .258 1.125a1.875 1.875 0 1 0 2.944 1.795a.625.625 0 0 1 1.238 0a1.876 1.876 0 1 0 2.944-1.795a.625.625 0 0 1 .257-1.125a1.876 1.876 0 1 0-1.076-3.564a.625.625 0 0 1-.876-.624A1.875 1.875 0 0 0 7 1.625M7 5a2 2 0 1 0 0 4a2 2 0 0 0 0-4" clip-rule="evenodd"/>',
     car: '<path fill="currentColor" fill-rule="evenodd" d="M6 .875a.625.625 0 0 0-.625.625v1.375H4.159c-.65 0-1.237.387-1.493.985L1.588 6.375C.708 6.395 0 7.115 0 8v2c0 .888.713 1.61 1.598 1.625a2.002 2.002 0 0 0 3.802 0h3.198a2.002 2.002 0 0 0 3.802 0A1.625 1.625 0 0 0 14 10V8c0-.897-.727-1.625-1.625-1.625h-1.963L9.334 3.86a1.63 1.63 0 0 0-1.493-.985H6.625V1.5A.625.625 0 0 0 6 .875m-1.84 3.25h3.68c.15 0 .286.09.345.227l1.24 2.894c.099.23.325.379.575.379h2.375c.207 0 .375.168.375.375v2a.375.375 0 0 1-.35.374a2.002 2.002 0 0 0-3.803.001H5.401a2.002 2.002 0 0 0-3.804-.001A.375.375 0 0 1 1.25 10V8c0-.207.168-.375.375-.375H2c.25 0 .476-.149.574-.379l1.24-2.894a.38.38 0 0 1 .345-.227m.234 3.5a.5.5 0 0 1-.46-.697l.59-1.375a.5.5 0 0 1 .46-.303h2.032c.2 0 .381.12.46.303l.59 1.375a.5.5 0 0 1-.46.697z" clip-rule="evenodd"/>',
-    van: '<path fill="currentColor" fill-rule="evenodd" d="M.25 3c0-.897.728-1.625 1.625-1.625h8.5C11.273 1.375 12 2.103 12 3v3.375h.125c.898 0 1.625.728 1.625 1.625v2.5c0 .898-.727 1.625-1.625 1.625h-.35a2.002 2.002 0 0 1-3.802 0H5.275a2.002 2.002 0 0 1-3.82-.055A1.626 1.626 0 0 1 .25 10.5zm7.722 7.875H5.276a2.002 2.002 0 0 0-3.73-.193a.4.4 0 0 1-.046-.182V3c0-.207.168-.375.375-.375h8.5c.207 0 .375.168.375.375v4c0 .345.28.625.625.625h.75c.207 0 .375.168.375.375v2.5a.375.375 0 0 1-.375.375h-.35a2.002 2.002 0 0 0-3.803 0M9.25 7h-2.5V4h2.5a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5M3 4h2.5v3H3a.5.5 0 0 1-.5-.5v-2A.5.5 0 0 1 3 4" clip-rule="evenodd"/>',
+    pvan: '<path fill="currentColor" fill-rule="evenodd" d="M.25 3c0-.897.728-1.625 1.625-1.625h8.5C11.273 1.375 12 2.103 12 3v3.375h.125c.898 0 1.625.728 1.625 1.625v2.5c0 .898-.727 1.625-1.625 1.625h-.35a2.002 2.002 0 0 1-3.802 0H5.275a2.002 2.002 0 0 1-3.82-.055A1.626 1.626 0 0 1 .25 10.5zm7.722 7.875H5.276a2.002 2.002 0 0 0-3.73-.193a.4.4 0 0 1-.046-.182V3c0-.207.168-.375.375-.375h8.5c.207 0 .375.168.375.375v4c0 .345.28.625.625.625h.75c.207 0 .375.168.375.375v2.5a.375.375 0 0 1-.375.375h-.35a2.002 2.002 0 0 0-3.803 0M9.25 7h-2.5V4h2.5a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5M3 4h2.5v3H3a.5.5 0 0 1-.5-.5v-2A.5.5 0 0 1 3 4" clip-rule="evenodd"/>',   // 2.13.2 car = island taxi (and Transport), pvan = airport and private van, van = the resort's shuttle
+    van: '<path fill="currentColor" fill-rule="evenodd" d="M3 .375c-.897 0-1.625.728-1.625 1.625v2.875h-.75a.625.625 0 1 0 0 1.25h.75V10.5c0 .812.596 1.486 1.375 1.606V13a.75.75 0 0 0 1.5 0v-.875h5.5V13a.75.75 0 0 0 1.5 0v-.894a1.625 1.625 0 0 0 1.375-1.606V6.125h.75a.625.625 0 1 0 0-1.25h-.75V2c0-.897-.727-1.625-1.625-1.625zM11.375 5.5V2A.375.375 0 0 0 11 1.625H3A.375.375 0 0 0 2.625 2v8.5c0 .207.168.375.375.375h8a.375.375 0 0 0 .375-.375zm-7.5 1a.5.5 0 0 0 .5.5h5.25a.5.5 0 0 0 .5-.5V3.375a.5.5 0 0 0-.5-.5h-5.25a.5.5 0 0 0-.5.5zM3.625 9a1 1 0 1 0 2 0a1 1 0 0 0-2 0m4.75 0a1 1 0 1 0 2 0a1 1 0 0 0-2 0" clip-rule="evenodd"/>',
     gala: '<path fill="currentColor" fill-rule="evenodd" d="M4.026.18a.625.625 0 0 0-.747.386l-1.926 5.19A2.903 2.903 0 0 0 2.736 9.34l-.729 2.722l-.845-.227a.625.625 0 1 0-.324 1.207l1.437.385l.012.004l.013.003l1.436.385a.625.625 0 1 0 .324-1.208l-.845-.226l.729-2.721a2.903 2.903 0 0 0 2.99-2.414l.927-5.457a.625.625 0 0 0-.454-.708zm-.603 3.591l.83-2.236l2.28.61l-.399 2.353zm4.159 4.705c.158-.326.274-.68.338-1.057l.523-3.075l2.135-.573l-.83-2.236l-.185.05A.625.625 0 1 1 9.24.376L9.974.18a.625.625 0 0 1 .748.386l1.925 5.19a2.903 2.903 0 0 1-1.383 3.585l.73 2.722l.844-.227a.625.625 0 0 1 .324 1.207l-1.437.385l-.012.004l-.012.003l-1.437.385a.625.625 0 0 1-.323-1.207l.845-.227l-.73-2.721a2.91 2.91 0 0 1-2.474-1.19" clip-rule="evenodd"/>',
     cash: '<path fill="currentColor" fill-rule="evenodd" d="M1.635 2.25a.36.36 0 0 0-.375.346v6.558c0 .174.15.346.375.346h8.5a.36.36 0 0 0 .375-.346V2.596a.36.36 0 0 0-.375-.346zM.01 2.596C.01 1.698.755 1 1.635 1h8.5c.88 0 1.625.698 1.625 1.596v.654h.615c.88 0 1.625.698 1.625 1.596v6.558c0 .898-.744 1.596-1.625 1.596h-8.5c-.88 0-1.625-.698-1.625-1.596v-.654h-.615c-.88 0-1.625-.698-1.625-1.596zm1.9 3.279A.875.875 0 1 0 2.785 5a.875.875 0 0 0-.875.875m6.2 0A.875.875 0 1 0 8.985 5a.875.875 0 0 0-.875.875m-2.225-1.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3" clip-rule="evenodd"/>',
     gift: '<path fill="currentColor" fill-rule="evenodd" d="M2.047 3.167a3 3 0 0 1-.112-.425c-.105-.569-.042-1.272.464-1.833C2.896.357 3.66.125 4.557.125C5.671.125 6.497.84 7 1.518C7.503.84 8.33.125 9.443.125c.896 0 1.66.232 2.159.784c.505.56.568 1.264.463 1.833a3 3 0 0 1-.112.425H12c.898 0 1.625.727 1.625 1.625v1.1c0 .565-.288 1.062-.724 1.353V12c0 .898-.728 1.625-1.625 1.625H2.724A1.625 1.625 0 0 1 1.1 12V7.245a1.62 1.62 0 0 1-.724-1.353v-1.1c0-.898.728-1.625 1.625-1.625zm2.007 0q-.03-.03-.063-.068a1.5 1.5 0 0 1-.335-.674c-.041-.223.013-.311.042-.344c.038-.042.227-.206.86-.206c.323 0 .704.224 1.06.718c.14.195.249.394.328.574zm4 0h1.892q.03-.03.063-.068a1.5 1.5 0 0 0 .335-.674c.041-.223-.013-.311-.042-.344c-.038-.042-.227-.206-.86-.206c-.323 0-.704.224-1.06.718c-.14.195-.249.394-.328.574M2.349 12V7.517h3.526v4.858h-3.15A.375.375 0 0 1 2.348 12m5.776.375V7.517h3.526V12a.375.375 0 0 1-.375.375zm-6.5-7.583c0-.207.168-.375.375-.375h10c.207 0 .375.168.375.375v1.1a.375.375 0 0 1-.375.375H2a.375.375 0 0 1-.375-.375z" clip-rule="evenodd"/>',
@@ -6220,6 +6221,7 @@ var GUIDE_TH = {
 
 /* What's new (newest first). g = the guides it belongs to. */
 var GUIDE_NEWS = [
+  { ver: '2.13.2', g: ['transport', 'shuttle', 'driver', 'accounting'], en: 'Island taxi, private van (airport and other routes) and Shuttle now each have their own icon.', th: 'แท็กซี่บนเกาะ รถตู้ส่วนตัว (สนามบินและเส้นทางอื่น) และรถรับส่งรีสอร์ท มีไอคอนของตัวเองแล้ว' },
   { ver: '2.13.1', g: ['start', 'spa', 'scooter', 'transport', 'shuttle', 'gala', 'accounting', 'night', 'driver', 'admin'], en: 'New icons for the services, printing, settings, cash and Sign out. The buttons work as before.', th: 'ไอคอนใหม่ของบริการต่าง ๆ การพิมพ์ การตั้งค่า เงินสด และ Sign out ปุ่มทั้งหมดใช้งานเหมือนเดิม' },
   { ver: '2.13.0', g: ['shuttle', 'driver'], en: 'New Shuttle module: the resort\'s free vans. Requests (paste the guest\'s message), a van planning board, driver shifts, name signs and Thai driver sheets, guest confirmation to copy, and the Driver sign-in with a Thai phone screen.', th: 'โมดูลใหม่ รถรับส่งรีสอร์ท: รถตู้ฟรีของรีสอร์ท คำขอ (วางข้อความลูกค้า) บอร์ดจัดรถ กะคนขับ ป้ายชื่อและใบงานคนขับภาษาไทย ข้อความยืนยันถึงลูกค้า และการเข้าระบบของคนขับด้วยหน้าจอมือถือภาษาไทย' },
   { ver: '2.12.5', g: ['transport'], en: 'Transport LINE: driver details work for several confirmed jobs (GEM asks which job, or the vendor starts with the voucher number); the vendor menu word รอตอบรับ.', th: 'LINE รถรับส่ง: ข้อมูลคนขับใช้ได้เมื่อยืนยันหลายงานพร้อมกัน (ระบบถามว่างานไหน หรือพิมพ์เลขงานนำหน้า) และคำสั่งเมนู รอตอบรับ' },
@@ -6687,8 +6689,8 @@ VIEWS.transport = function (v, opts) {
   trDraw(false);
 };
 function trNewMenu(anchor) {
-  menu(anchor, [{ group: 'New trip' }, { icon: 'car', label: 'Airport transfer', run: function () { trForm({ kind: 'AIRPORT' }); } },
-    { icon: 'car', label: 'Van · other route', run: function () { trForm({ kind: 'VAN' }); } },
+  menu(anchor, [{ group: 'New trip' }, { icon: 'pvan', label: 'Airport transfer', run: function () { trForm({ kind: 'AIRPORT' }); } },
+    { icon: 'pvan', label: 'Van · other route', run: function () { trForm({ kind: 'VAN' }); } },
     { icon: 'car', label: 'Island taxi', run: function () { trForm({ kind: 'TAXI' }); } }]);   // 2.12.2 one taxi form: phoned or LINE request
 }
 function trDraw(quiet) {
@@ -6730,7 +6732,7 @@ function trRow(t) {
   var sub = [t.vcNo, t.paxTxt, t.roomNo ? 'Rm ' + t.roomNo : '', t.guestName, t.flightNo ? t.flightNo + ' ' + (t.dir === 'IN' ? 'lands ' : 'departs ') + t.flightTime : '', t.seatTxt || '', t.driver ? 'driver ' + t.driver : ''].filter(Boolean).join(' · ');
   return '<div class="tr-row' + (t.status === 'CANCELLED' ? ' off' : '') + '" data-trip="' + esc(t.tripId) + '" role="button" tabindex="0"><span class="tr-time"><b>' + esc(t.pickup) + '</b>' +
     (TR.mode !== 'week' || t.attention ? '<small>' + esc(t.date === state.boot.today ? 'today' : trDay(t.date)) + '</small>' : '') + '</span>' +
-    '<span class="tr-what"><b>' + IC('car') + esc(t.where) + '</b><small>' + esc(sub) + '</small></span><span class="tr-tags">' +
+    '<span class="tr-what"><b>' + IC(t.kind === 'TAXI' ? 'car' : 'pvan') + esc(t.where) + '</b><small>' + esc(sub) + '</small></span><span class="tr-tags">' +
     (t.urgent && t.status === 'REQUESTED' && !t.queued ? '<span class="pill ns">URGENT</span>' : '') +
     (t.queued ? '<span class="pill rs" data-tip="Goes to the vendor with the daily batch">' + esc('At ' + ((TR.board && TR.board.settings.batchH) || 17) + ':00') + '</span>' : '') +   // 2.12.4
     (t.status === 'CONFIRMED' && /^phone/.test(t.confirmedBy || '') && !t.vendorAckAt ? '<span class="pill hold" data-tip="Booked by phone; the vendor has not tapped Confirm in LINE yet">Phoned · no LINE ✓</span>' : '') +
@@ -7087,7 +7089,7 @@ function trStatement() {
       var one = function (title, rows, tot) {
         printHtml('<div class="sheet"><h2>' + title + ' · statement ' + esc(lbl()) + '</h2><p>Anda Lanta Resort · from GEM · ' + rows.length + ' lines</p>' + tb(title, rows, tot) + '</div>', '');
       };
-      menu(this, [{ group: 'Print / PDF' }, { icon: 'car', label: 'Private van (airport and other routes) · ' + S.van.length, run: function () { one('Private van', S.van, S.totals.van); } },
+      menu(this, [{ group: 'Print / PDF' }, { icon: 'pvan', label: 'Private van (airport and other routes) · ' + S.van.length, run: function () { one('Private van', S.van, S.totals.van); } },
         { icon: 'car', label: 'Island taxi · ' + S.taxi.length, run: function () { one('Island taxi', S.taxi, S.totals.taxi); } }]);
     };
     var tb = function (title, rows, tot) {
